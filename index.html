@@ -4534,7 +4534,7 @@ function ktHTML(){
     <div class="q-prog"><span>Pytanie ${KT.i+1} z ${n}</span><span>wynik: ${KT.score}</span></div>
     <div class="q-bar"><i style="width:${(KT.i+(p!==null?1:0))/n*100}%"></i></div>
     <p class="q-ask">Z którym władcą wiąże się to wydarzenie?</p>
-    <div class="q-ev"><div class="y">${q.y}</div><div class="t${String(q.t).length>70?" long":""}">${esc(q.t)}</div></div>
+    <div class="q-ev"><div class="y">${q.y}</div><div class="t long">${esc(q.t)}</div></div>
     <div class="opts">${q.opts.map((o,i)=>{
       let c="opt"; if(p!==null && o===q.r) c+=" ok"; else if(p===i) c+=" bad";
       return `<button type="button" class="${c}" data-o="${i}" ${p!==null?"disabled":""}>${esc(o.n)}${p!==null?`<small>${reignTxt(o)}</small>`:""}</button>`;}).join("")}</div>
@@ -4787,7 +4787,7 @@ function mcMake(opt){
       <div class="q-prog"><span>Pytanie ${S.i+1} z ${n}</span><span>wynik: ${S.score}</span></div>
       <div class="q-bar"><i style="width:${(S.i+(p!==null?1:0))/n*100}%"></i></div>
       <p class="q-ask">${esc(q.ask)}</p>
-      <div class="q-ev"><div class="t${String(q.ev).length>70?" long":""}" style="${String(q.ev).length>70?"":`font-size:${q.big?28:22}px`}">${esc(q.ev)}</div></div>
+      <div class="q-ev"><div class="t long">${esc(q.ev)}</div></div>
       <div class="opts ${q.cols?"cols2":""}">${q.opts.map((o,k)=>{ let c="opt"; if(p!==null&&k===q.correct) c+=" ok"; else if(p===k) c+=" bad"; return `<button type="button" class="${c}" data-mc="${k}" ${p!==null?"disabled":""}>${esc(o)}</button>`; }).join("")}</div>
       ${p!==null?`<div class="explain">${p===q.correct?"<b>Dobrze.</b> ":"<b class=\"no\">Niestety nie.</b> "}${esc(q.explain)}</div>
         <button type="button" class="btn primary" id="z-${id}-next" style="margin-top:14px">${S.i+1>=n?"Zobacz wynik":"Następne pytanie"}</button>`:""}
