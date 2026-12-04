@@ -2431,6 +2431,104 @@ body::before{ content:""; position:fixed; inset:0 0 auto; height:env(safe-area-i
 .tm-pg i{font-style:normal;font-size:.75rem;font-weight:600;padding:3px 8px;border-radius:99px;background:#eef0f4;color:#374151}
 .tm-pg i.ok{background:#e3f1ea;color:#2f7a55}
 
+
+/* --- obrazki działów i tematów (jak w aplikacji WOS) --- */
+.pic{position:relative;flex:none;display:inline-block;border-radius:16px;overflow:hidden;background:radial-gradient(circle at 78% 18%,color-mix(in srgb,#fff 35%,transparent) 0 18%,transparent 19%),radial-gradient(circle at 12% 92%,color-mix(in srgb,#000 14%,transparent) 0 26%,transparent 27%),linear-gradient(140deg,color-mix(in srgb,var(--c) 78%,#fff) 0%,var(--c) 100%);box-shadow:inset 0 0 0 1px color-mix(in srgb,#000 10%,transparent)}
+.pic>span{position:absolute;line-height:1;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
+.pic .p1{left:50%;top:52%;transform:translate(-50%,-50%);font-size:calc(var(--s)*.5)}
+.pic .p2{left:8%;top:8%;font-size:calc(var(--s)*.26);transform:rotate(-12deg)}
+.pic .p3{right:7%;top:8%;font-size:calc(var(--s)*.26);transform:rotate(10deg)}
+.pic .pn{left:5px;bottom:5px;top:auto;filter:none;font:700 12px/1 var(--f-body,system-ui);color:#fff;background:rgba(0,0,0,.28);padding:3px 6px;border-radius:999px}
+.pic-s{--s:44px;width:44px;height:44px;border-radius:11px}
+.pic-s .p2,.pic-s .p3{display:none}
+.pic-s .p1{font-size:22px;top:46%}
+.pic-s .pn{font-size:9.5px;padding:2px 4px;left:3px;bottom:3px}
+.pic-m{--s:76px;width:76px;height:76px}
+.pic-l{--s:128px;width:128px;height:128px;border-radius:22px}
+#v-tematy .tm-ep .pic{margin-bottom:6px}
+#v-tematy .tm-hero.hp>.pic{position:relative;z-index:1;margin-bottom:12px}
+#v-tematy .gw-ch .pic{flex:none}
+#v-tematy .gw-ch small{color:var(--dc,var(--tc))}
+#v-tematy .gw-dzh.hp{align-items:center}
+#v-tematy .gw-dzh.hp .pic{flex:none}
+#v-tematy .gw-dzh.hp .rn{flex-basis:calc(100% - 100px)}
+#v-tematy .tm-card.hp,#v-tematy .tm-card.hp.nn{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:start}
+#v-tematy .tm-card.hp>.pic{grid-row:1/span 6;align-self:center}
+#v-tematy .tm-card.hp>:not(.pic){grid-column:2}
+#v-tematy .tm-card.hp.nn .zk{order:0}
+@media (max-width:700px){
+ .pic-l{--s:92px;width:92px;height:92px;border-radius:18px}
+ .pic-m{--s:60px;width:60px;height:60px;border-radius:13px}
+ #v-tematy .tm-card.hp{gap:4px 12px;padding:14px 14px 14px 12px}
+ #v-tematy .tm-card.hp h3{font-size:19px}
+}
+#v-tematy .tm-hero.hp>.pic{display:block}
+#v-tematy .tm-card.hp .zk{justify-self:start!important;align-self:start!important;text-align:left!important;margin-left:0!important}
+
+/* --- strona startowa jak w aplikacji WOS --- */
+.st-cta{display:flex;flex-direction:column;gap:12px;margin:22px 0 4px;max-width:520px}
+.st-cta button{width:100%;padding:17px 20px;border-radius:999px;font:700 17px/1 var(--f-body,system-ui);cursor:pointer}
+.st-cta .cta1{background:var(--s-gold);color:#1b2030;border:0;box-shadow:0 8px 22px -10px rgba(0,0,0,.6)}
+.st-cta .cta2{background:rgba(255,255,255,.06);color:inherit;border:1.5px solid rgba(255,255,255,.35)}
+.st-cta button:hover{filter:brightness(1.07)}
+.st-cont{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--s-bar);border:2px solid var(--s-gold);border-radius:16px;padding:14px 16px;margin:4px 0 18px;cursor:pointer;color:var(--s-ink);font:inherit}
+.st-cont-i{width:40px;height:40px;border-radius:50%;background:var(--s-gold);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;flex:none}
+.st-cont>span:nth-child(2){flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.st-cont small{font:700 12px/1 var(--f-body,system-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--s-gold)}
+.st-cont b{font:700 19px/1.2 var(--f-display)}
+.st-cont em{font-style:normal;font-size:13.5px;color:var(--s-muted)}
+.st-arr{font-size:20px;color:var(--s-muted)}
+.st-tm{background:var(--s-bar);border:2px solid var(--s-gold);border-radius:20px;padding:20px 18px 18px;margin:4px 0 26px;box-shadow:0 8px 24px color-mix(in srgb,var(--s-gold) 18%,transparent)}
+.st-tm-ey{display:inline-block;font:700 12.5px/1 var(--f-body,system-ui);letter-spacing:.08em;text-transform:uppercase;color:#7a5a12;background:color-mix(in srgb,var(--s-gold) 20%,transparent);padding:6px 10px;border-radius:999px}
+.st-tm h2{font:700 36px/1.05 var(--f-display);margin:10px 0 6px}
+.st-tm-h p{margin:0 0 14px;color:var(--s-muted);font-size:16px}
+.st-dz{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.st-dzb{display:flex;align-items:center;gap:12px;text-align:left;background:color-mix(in srgb,var(--s-line) 25%,var(--s-bar));border:1px solid var(--s-line);border-left:5px solid var(--c);border-radius:12px;padding:11px 12px;cursor:pointer;color:var(--s-ink);font:inherit}
+.st-dzb:hover{border-color:var(--c)}
+.st-dzt{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.st-dzt b{font-size:16px;line-height:1.2}
+.st-dzp{display:flex;align-items:center;gap:8px}
+.st-dzp .bar{flex:1;height:6px;border-radius:3px;background:var(--s-line);overflow:hidden}
+.st-dzp .bar i{display:block;height:100%;background:var(--c);border-radius:3px}
+.st-dzp small{font-size:12.5px;color:var(--s-muted);min-width:34px;text-align:right}
+.st-tm-all{width:100%;margin-top:14px;padding:15px;border:0;border-radius:999px;background:var(--s-gold);color:#1b2030;font:700 16px/1 var(--f-body,system-ui);cursor:pointer}
+.st-extra-h{display:flex;align-items:center;gap:12px;margin:10px 0 12px;font:500 14px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--s-muted)}
+.st-extra-h::after{content:"";flex:1;height:1px;background:var(--s-line)}
+#v-start .st-mini{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))!important;gap:8px!important;margin-bottom:24px}
+#v-start .st-mini .st-card{flex-direction:row!important;align-items:center;gap:10px!important;padding:10px 12px!important;border-radius:12px}
+#v-start .st-mini .st-card .st-ic{position:static!important;transform:scale(.8);flex:none}
+#v-start .st-mini .st-card .n,#v-start .st-mini .st-card p,#v-start .st-mini .st-card .stat{display:none!important}
+#v-start .st-mini .st-card h2{font:700 15px/1.2 var(--f-body,system-ui)!important;margin:0!important}
+@media (max-width:700px){
+ .st-hero{padding-top:150px!important}
+ .st-map{height:165px!important}
+ .st-hero h1{font-size:40px!important;margin:6px 0 10px!important}
+ .st-hero p{font-size:17px!important}
+ .st-tm{padding:16px 14px}
+ .st-tm h2{font-size:30px}
+ #v-start .st-mini{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+#v-start .st-mini .st-card{min-width:0!important;width:auto!important;max-width:100%}
+#v-start .st-mini .st-card h2{padding:0!important;max-width:none!important;flex:1;min-width:0;overflow-wrap:normal;hyphens:manual}
+#v-start .st-mini .st-card{padding-right:10px!important}
+@media (max-width:700px){#v-start .st-mini .st-card h2{font-size:14px!important}#v-start .st-mini .st-card{gap:8px!important}}
+.pic-x{--s:58px;width:58px;height:58px;border-radius:14px}
+#v-start .st-mini .st-card .st-ic{display:none!important}
+#v-start .st-mini .st-card{border-left:4px solid var(--mc,var(--s-line))!important;padding:10px 10px 10px 10px!important}
+@media (max-width:700px){.pic-x{--s:52px;width:52px;height:52px;border-radius:12px}}
+/* --- grafiki w listach modułów --- */
+.pic-t{--s:48px;width:48px;height:48px;border-radius:12px}
+.pic-t .pn{font-size:9.5px;padding:2px 5px;left:3px;bottom:3px}
+.hp-b{align-items:center!important}
+.hp-b>.pic{flex:none;margin-right:4px}
+.sg-chip.hp-b{display:grid!important;grid-template-columns:auto 1fr;column-gap:12px;row-gap:2px;align-items:start!important}
+.sg-chip.hp-b>.pic{grid-row:1/span 4;align-self:center;margin:0}
+.sg-chip.hp-b>:not(.pic){grid-column:2}
+.hp-b:not(.sg-chip){display:flex!important;flex-direction:row!important;gap:12px!important;grid-template-columns:none!important;padding-left:12px!important;text-indent:0!important}
+.hp-b:not(.sg-chip)>span:not(.pic){flex:1;min-width:0;margin:0!important;padding-left:0!important;position:static!important}
+.hp-b:not(.sg-chip)>span.count{flex:none}
+.hp-b:not(.sg-chip)>span.yy{flex:none;min-width:84px}
+.hp-b::before{display:none!important}
 </style>
 </head>
 <body>
@@ -2552,14 +2650,14 @@ addEventListener("load", function(){
     <div class="st-hero">
       <span class="st-eyebrow">Historia · poziom rozszerzony</span>
       <h1>Historia <em>Polski</em> i&nbsp;świata</h1>
-      <p>Interaktywna aplikacja do nauki historii na poziomie rozszerzonym: chronologia, biogramy władców i postaci, zagadnienia maturalne, mapa zmian granic, style w architekturze oraz ćwiczenia z automatycznym losowaniem pytań.</p>
-      <div class="st-pick"><span class="st-pick-t">Wybierz, czego chcesz się dziś uczyć</span><div class="st-chips" id="st-chips"></div></div>
+      <p>Wszystko do nauki historii na poziomie rozszerzonym w jednym miejscu: tematy z notatkami, chronologia, postaci, mapy i ćwiczenia, które za każdym razem losują się od nowa.</p>
+      <div class="st-cta"><button type="button" class="cta1" data-go="tematy">Zacznij od tematów</button><button type="button" class="cta2" data-go="zadania">Sprawdź się w zadaniach</button></div><div class="st-chips" id="st-chips" hidden></div>
     </div>
     <div class="st-tl" role="list" aria-label="Najważniejsze daty"><button type="button" class="tl-d w" data-go="chrono"><b>476</b><span>upadek Rzymu</span></button><button type="button" class="tl-d p" data-go="chrono"><b>966</b><span>chrzest Polski</span></button><button type="button" class="tl-d p" data-go="chrono"><b>1410</b><span>Grunwald</span></button><button type="button" class="tl-d w" data-go="chrono"><b>1492</b><span>Kolumb w Ameryce</span></button><button type="button" class="tl-d p" data-go="chrono"><b>1569</b><span>unia lubelska</span></button><button type="button" class="tl-d w" data-go="chrono"><b>1789</b><span>rewolucja francuska</span></button><button type="button" class="tl-d p" data-go="chrono"><b>1791</b><span>Konstytucja 3 maja</span></button><button type="button" class="tl-d p" data-go="chrono"><b>1918</b><span>niepodległość</span></button><button type="button" class="tl-d w" data-go="chrono"><b>1945</b><span>koniec II wojny</span></button><button type="button" class="tl-d p" data-go="chrono"><b>1989</b><span>wybory 4 czerwca</span></button></div>
   </div>
-  <div class="st-nums" id="st-nums"></div>
-  <div class="st-grid">
-    <button type="button" class="st-card" data-go="tematy"><span class="n">01</span><h2>Tematy na maturę</h2><p>100 zagadnień z historii Polski i powszechnej w sześciu epokach: przyczyny, przebieg, skutki, kluczowe postaci i pojęcia oraz odnośniki do innych działów.</p></button><button type="button" class="st-card" data-go="chrono"><span class="n">02</span><h2>Chronologia</h2><p>Najważniejsze wydarzenia Polski i świata w ośmiu epokach, od starożytności po III RP. Każde wydarzenie można rozwinąć i przeczytać, o co w nim chodziło; filtr pozwala wybrać tylko Polskę lub tylko świat.</p><span class="stat" data-stat="chrono"></span></button>
+  <div id="st-tm-box"></div><div class="st-nums" id="st-nums"></div>
+  <h2 class="st-extra-h">Moduły dodatkowe</h2><div class="st-grid st-mini">
+    <button type="button" class="st-card" data-go="chrono"><span class="n">02</span><h2>Chronologia</h2><p>Najważniejsze wydarzenia Polski i świata w ośmiu epokach, od starożytności po III RP. Każde wydarzenie można rozwinąć i przeczytać, o co w nim chodziło; filtr pozwala wybrać tylko Polskę lub tylko świat.</p><span class="stat" data-stat="chrono"></span></button>
     <button type="button" class="st-card" data-go="poczet"><span class="n">03</span><h2>Poczet władców</h2><p>Od Mieszka I do Stanisława Augusta Poniatowskiego: dynastie, biogramy, oś życia i panowania, najważniejsze wydarzenia i ciekawostki.</p><span class="stat" data-stat="poczet"></span></button>
     <button type="button" class="st-card" data-go="granice"><span class="n">04</span><h2>Mapy Polski</h2><p>Interaktywna mapa zmian terytorium państwa polskiego w kolejnych epokach, z bitwami i miastami.</p></button><button type="button" class="st-card" data-go="europa"><span class="n">05</span><h2>Mapy Europy</h2><p>Mapy polityczne Europy od imperium rzymskiego do dziś: państwa, stolice, opisy i pytania.</p></button>
     <button type="button" class="st-card" data-go="postaci"><span class="n">06</span><h2>Ważne postaci</h2><p>Biogramy ludzi, którzy zmieniali bieg dziejów, pogrupowane według epok: od Peryklesa po współczesnych polityków.</p><span class="stat" data-stat="postaci"></span></button>
@@ -5871,6 +5969,11 @@ const W = root.querySelector(".tmw");
 const esc = t => String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 const md = s => esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
 const EP = id => EPS.find(e=>e.id===id);
+const OB={"ep": {"starozytnosc": ["🏛️", "📜", "🏺"], "sredniowiecze": ["🏰", "⚔️", "⛪"], "nowozytnosc": ["⛵", "👑", "📜"], "xix": ["🏭", "🚂", "🎩"], "1914-1945": ["🪖", "✈️", "💣"], "po1945": ["🌍", "🚀", "🧱"]}, "epc": {"starozytnosc": "#b5612b", "sredniowiecze": "#6a4c93", "nowozytnosc": "#2c6e8f", "xix": "#7a5a1f", "1914-1945": "#8e3b3b", "po1945": "#2f7d5b"}, "dz": {"starozytnosc": [["🐪", "🌾", "🏺"], ["🏛️", "🦉", "🏺"], ["🦅", "⚖️", "🛡️"]], "sredniowiecze": [["☦️", "🕌", "⚔️"], ["🏰", "⚔️", "🛡️"], ["👑", "✝️", "🛡️"], ["🏰", "👑", "⚔️"]], "nowozytnosc": [["⛵", "🧭", "📖"], ["👑", "🌾", "📜"], ["⚔️", "🐎", "🔥"], ["💡", "⚖️", "🏭"]], "xix": [["🎖️", "🗺️", "👑"], ["🏭", "🚂", "⚙️"], ["🦅", "⛓️", "📚"]], "1914-1945": [["🪖", "🇵🇱", "💥"], ["🏦", "📉", "📢"], ["🇵🇱", "🏛️", "⚓"], ["✈️", "🌍", "💥"], ["🇵🇱", "⚔️", "🕯️"]], "po1945": [["🌍", "☢️", "🧱"], ["🚩", "🏭", "✊"], ["🗳️", "🇪🇺", "💻"]]}, "dzc": {"starozytnosc": ["#b5612b", "#2c5f93", "#a33d3d"], "sredniowiecze": ["#7a4f9a", "#8a6d1f", "#b4232f", "#3a4fa8"], "nowozytnosc": ["#0f7f8c", "#b8641e", "#7a3d6b", "#2f7d5b"], "xix": ["#3a4fa8", "#56606f", "#b4232f"], "1914-1945": ["#8a6d1f", "#7a4f9a", "#c0392b", "#2c5f93", "#a33d3d"], "po1945": ["#2f6d8a", "#b4232f", "#2f7d5b"]}, "t": {"t5": ["🌾", "🔥", "🏹"], "t6": ["🏺", "📜", "⚖️"], "t7": ["🔺", "🐫", "☥"], "t8": ["✡️", "📜", "🕯️"], "t9": ["🐉", "🧘", "🏯"], "t10": ["🏛️", "⛵", "🫒"], "t11": ["🛡️", "⚔️", "🗡️"], "t12": ["🏛️", "🗳️", "🏺"], "t13": ["⚔️", "🚢", "🛡️"], "t14": ["🐎", "🗺️", "📚"], "t18": ["🏺", "🎭", "🏅"], "t15": ["🦅", "⚔️", "🛡️"], "t16": ["🗡️", "🏛️", "👑"], "t17": ["👑", "🏛️", "🔥"], "t131": ["🏠", "🍇", "🛁"], "t130": ["⚖️", "🏟️", "📜"], "t19": ["✝️", "🐟", "🕯️"], "t20": ["☦️", "🕌", "🏰"], "t21": ["🕌", "🌙", "🐪"], "t22": ["👑", "⚔️", "📖"], "t23": ["👑", "⛪", "⚔️"], "t24": ["⛵", "✝️", "🪓"], "t25": ["⚔️", "✝️", "🛡️"], "t26": ["🏰", "🌾", "🏘️"], "t27": ["💀", "🔥", "⚔️"], "t28": ["🌙", "🏰", "⚔️"], "t29": ["📖", "🎓", "⛪"], "t30": ["✝️", "👑", "🌲"], "t31": ["👑", "⚔️", "🛡️"], "t32": ["🛡️", "🔥", "👑"], "t33": ["🗺️", "🏹", "🐎"], "t34": ["🏘️", "🌾", "🪙"], "t35": ["👑", "🏰", "🎓"], "t36": ["👑", "🤝", "🌲"], "t37": ["⚔️", "🛡️", "🏰"], "t39": ["📜", "👑", "🛡️"], "np40": ["⛵", "🧭", "🌍"], "np41": ["🔺", "🌽", "⚔️"], "np42": ["🪙", "🏦", "🌾"], "np43": ["🎨", "🔭", "📚"], "np44": ["⛪", "📜", "🔥"], "np45": ["👑", "⚓", "⚔️"], "np46": ["👑", "🏰", "🎨"], "np128": ["📜", "🗳️", "🛡️"], "np47": ["🤝", "👑", "🌲"], "np48": ["⛪", "☦️", "✡️"], "np49": ["🌾", "⛵", "🪙"], "np50": ["👑", "🗳️", "⚔️"], "np51": ["☀️", "👑", "⚖️"], "np52": ["⚔️", "⛪", "🔥"], "np53": ["🐎", "⚔️", "🛡️"], "np54": ["🔥", "⚔️", "🌊"], "np55": ["🐎", "🌙", "⚔️"], "np56": ["🎨", "🗡️", "⛪"], "np57": ["💡", "📚", "⚖️"], "np129": ["👑", "💡", "⚔️"], "np58": ["🏭", "⚙️", "🐑"], "np59": ["🗽", "📜", "⚔️"], "np60": ["🇫🇷", "⚖️", "🔥"], "np61": ["👑", "🗺️", "✂️"], "np62": ["📜", "🏛️", "🎓"], "t63": ["🇫🇷", "👑", "⚔️"], "t64": ["🎖️", "🇵🇱", "🎶"], "t65": ["🤝", "👑", "🗺️"], "t66": ["🏛️", "👑", "📚"], "t67": ["⚔️", "🇵🇱", "🖋️"], "t68": ["🔥", "🏳️", "📢"], "t69": ["⚡", "🏭", "🚂"], "t70": ["💭", "📕", "⚖️"], "t72": ["🦅", "🇮🇹", "🤝"], "t73": ["🗽", "⚔️", "⛓️"], "t74": ["🌍", "⚓", "🐘"], "t71": ["⚔️", "🗺️", "💣"], "t75": ["🌲", "⚔️", "🇵🇱"], "t76": ["📚", "🏫", "🦅"], "t77": ["🏭", "🌾", "🔨"], "t78": ["🗳️", "📢", "✊"], "t79": ["✊", "📢", "🏫"], "t80": ["🎨", "🔬", "🎹"], "t81": ["🪖", "💥", "🌺"], "t82": ["🚩", "⭐", "✊"], "t83": ["🇵🇱", "🎖️", "🕊️"], "t84": ["🗺️", "⚓", "🗳️"], "t85": ["⚔️", "🇵🇱", "🐎"], "t86": ["🕊️", "📜", "🌍"], "t87": ["📉", "🏦", "💸"], "t88": ["🇮🇹", "📢", "⚫"], "t89": ["🦅", "📢", "⛓️"], "t90": ["🚩", "⛓️", "🌾"], "t91": ["💣", "🗺️", "🤝"], "t92": ["🏛️", "🗳️", "⚔️"], "t93": ["🏛️", "📜", "🎖️"], "t94": ["⚓", "🏭", "📚"], "t95": ["🤝", "🗺️", "🛡️"], "t96": ["✈️", "💥", "🗼"], "t97": ["❄️", "⚔️", "⚓"], "t98": ["🌊", "✈️", "💥"], "t99": ["🕯️", "⛓️", "🌹"], "t100": ["🤝", "🗺️", "🌍"], "t101": ["🇵🇱", "⚔️", "✈️"], "t102": ["⛓️", "📜", "🕯️"], "t103": ["🕯️", "🌾", "🔥"], "t104": ["⚓", "💥", "🇵🇱"], "t105": ["🎖️", "✈️", "🌍"], "t106": ["⚖️", "🕊️", "📜"], "t107": ["🧱", "✈️", "📦"], "t108": ["🚀", "☢️", "⚔️"], "t124": ["🐉", "🚩", "🏭"], "t109": ["✊", "⛓️", "🚩"], "t110": ["🌍", "✊", "🕊️"], "t126": ["✡️", "🕌", "⚔️"], "t111": ["🇪🇺", "🤝", "⛪"], "t125": ["🛢️", "📉", "💼"], "t112": ["🗺️", "🚂", "🚩"], "t113": ["🚩", "⛓️", "🏭"], "t114": ["🔥", "✊", "📢"], "t115": ["✊", "🚗", "📺"], "t127": ["🏢", "🛒", "📺"], "t116": ["✊", "⚓", "🇵🇱"], "t117": ["🪖", "❄️", "🕯️"], "t118": ["🧱", "🔨", "🚩"], "t119": ["🗳️", "🤝", "🇵🇱"], "t120": ["🇪🇺", "🛡️", "🤝"], "t121": ["🌍", "⚔️", "🗽"], "t122": ["💻", "📱", "🌱"], "t123": ["📉", "🌍", "⚔️"]}};
+const RN=["I","II","III","IV","V","VI","VII"];
+const pic=(e,c,sz,num)=>{ e=e||["📘","📗","📙"]; return `<span class="pic pic-${sz}" style="--c:${c}" aria-hidden="true"><span class="p1">${e[0]}</span><span class="p2">${e[1]}</span><span class="p3">${e[2]}</span>${num?`<span class="pn">${num}</span>`:""}</span>`; };
+const tCol=t=>(t.dz!=null&&OB.dzc[t.ep]&&OB.dzc[t.ep][t.dz])||OB.epc[t.ep];
+window.HOB={OB,pic};
 const of = (ep,sc) => TM.filter(t=>t.ep===ep && (!sc || t.sc===sc));
 const scopes = ep => [...new Set(of(ep).map(t=>t.sc))].sort((a,b)=>a==="pl"?-1:1);
 const svg = p => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
@@ -5915,16 +6018,16 @@ function go(h){ if(location.hash.slice(1)!==h) location.hash=h; else route(); }
 function home(){
   W.innerHTML = `<header class="tm-head"><span class="tm-eyebrow" style="--tc:var(--s-gold)">Zagadnienia maturalne</span><h1>Tematy</h1><p>Najważniejsze zagadnienia z historii Polski i historii powszechnej, epoka po epoce – z przyczynami, przebiegiem, skutkami i odnośnikami do innych działów aplikacji.</p></header>
   <div class="tm-eps">${EPS.map(e=>{ const n=of(e.id).length, pl=of(e.id,"pl").length, pw=of(e.id,"pw").length;
-    return `<button type="button" class="tm-ep" data-ep="${e.id}" data-rn="${e.rn}"><span class="tm-eyebrow">Epoka ${e.rn}</span><h2>${esc(e.n)}</h2><span class="rg">${esc(e.rg)}</span><p class="bl">${esc(e.bl)}</p>
+    return `<button type="button" class="tm-ep" data-ep="${e.id}" data-rn="${e.rn}">${pic(OB.ep[e.id],OB.epc[e.id],"m",e.rn)}<span class="tm-eyebrow">Epoka ${e.rn}</span><h2>${esc(e.n)}</h2><span class="rg">${esc(e.rg)}</span><p class="bl">${esc(e.bl)}</p>
       <span class="cnt">${GD(e.id).length?`<span class="tm-tag">${GD(e.id).length} ${GD(e.id).length<5?"działy":"działów"}</span><span class="tm-tag">tematy <b>${n}</b></span>`:pl?`<span class="tm-tag">${svg(IC.pl)}Polska <b>${pl}</b></span>`:""}${!GD(e.id).length&&pw?`<span class="tm-tag">Powszechna <b>${pw}</b></span>`:""}${!n?`<span class="tm-tag">w przygotowaniu</span>`:""}</span></button>`; }).join("")}</div>`;
   W.querySelectorAll(".tm-ep").forEach(b=>b.onclick=()=>go("tematy-"+b.dataset.ep));
 }
 function hero(e, extra){ return `<button type="button" class="tm-back" data-h="tematy">← Wszystkie epoki</button>
-  <div class="tm-hero" data-rn="${e.rn}"><span class="tm-eyebrow">Epoka ${e.rn} · ${esc(e.rg)}</span><h1>${esc(e.n)}</h1><p class="ld">${esc(e.bl)}</p>${extra||""}</div>`; }
+  <div class="tm-hero hp" data-rn="${e.rn}">${pic(OB.ep[e.id],OB.epc[e.id],"l",e.rn)}<span class="tm-eyebrow">Epoka ${e.rn} · ${esc(e.rg)}</span><h1>${esc(e.n)}</h1><p class="ld">${esc(e.bl)}</p>${extra||""}</div>`; }
 function gwoEpoch(id){
   const e=EP(id), ch=k=>of(id).filter(t=>t.dz===k);
   W.innerHTML=`<div data-ep="${id}">${hero(e, zakH(({starozytnosc:"3500 p.n.e. – 476",po1945:"1945–2026"})[id]||e.rg, id, ({starozytnosc:"do 476 r.",po1945:"od 1945 r."})[id]))}
-   <div class="tm-choices gw-choices">${GD(id).map((d,k)=>`<button type="button" class="tm-choice gw-ch" data-k="${k}"><span class="ic gw-rn">${esc(d[1])}</span><span><h3>${esc(d[0])}</h3><p>${ch(k).length} ${ch(k).length<5?"tematy":"tematów"}</p></span></button>`).join("")}</div>
+   <div class="tm-choices gw-choices">${GD(id).map((d,k)=>`<button type="button" class="tm-choice gw-ch" data-k="${k}" style="--dc:${OB.dzc[id][k]}">${pic(OB.dz[id][k],OB.dzc[id][k],"m",RN[k])}<span><small>Dział ${RN[k]} · ${esc(d[1])}</small><h3>${esc(d[0])}</h3><p>${ch(k).length} ${ch(k).length<5?"tematy":"tematów"}</p></span></button>`).join("")}</div>
    <div class="tmx tm-epx"><h2 class="tm-epx-h">Powtórka z całej epoki</h2><div class="tmx-tabs" role="tablist"><button type="button" data-p="z" aria-selected="false">🎯 Zadania z epoki</button><button type="button" data-p="f" aria-selected="false">🃏 Fiszki</button><button type="button" data-p="g" aria-selected="false">🧩 Gry</button></div>
    <div class="tmx-p" data-p="z" hidden></div><div class="tmx-p" data-p="f" hidden></div><div class="tmx-p" data-p="g" hidden></div></div></div>`;
   bindCommon();
@@ -5935,7 +6038,7 @@ function gwoEpoch(id){
 }
 function gwoDzial(id,k){
   const e=EP(id), d=GD(id)[k], T=of(id).filter(t=>t.dz===k);
-  listT(id, T, d[0], `${id}-d${k}`, `<button type="button" class="tm-back" data-h="tematy-${id}">← ${esc(e.n)} – wszystkie działy</button>`, `<div class="gw-dzh"><span class="rn">${esc(d[1])}</span><h2>${esc(d[0])}</h2></div>`);
+  listT(id, T, d[0], `${id}-d${k}`, `<button type="button" class="tm-back" data-h="tematy-${id}">← ${esc(e.n)} – wszystkie działy</button>`, `<div class="gw-dzh hp">${pic(OB.dz[id][k],OB.dzc[id][k],"m",RN[k])}<span class="rn">Dział ${RN[k]} · ${esc(d[1])}</span><h2>${esc(d[0])}</h2></div>`);
 }
 function epoch(id){
   const e=EP(id), sc=scopes(id);
@@ -5952,7 +6055,7 @@ function listT(id, T, lab, key, back, head, s, only){
   W.innerHTML = `<div data-ep="${id}">${back?back+`<div class="tm-hero" data-rn="${e.rn}"><span class="tm-eyebrow">Epoka ${e.rn} · ${esc(e.rg)}</span><h1>${esc(e.n)}</h1></div>`+(head||""):hero(e)}
     ${only||!s?"":`<div class="tm-seg" role="group" aria-label="Zakres">${sc.map(x=>`<button type="button" data-sc="${x}" aria-pressed="${x===s}">${SC[x]}</button>`).join("")}</div>`}
     <div class="tmx"><div class="tmx-tabs" role="tablist"><button type="button" data-p="t" aria-selected="true">📚 Tematy</button><button type="button" data-p="z" aria-selected="false">🎯 Zadania z działu</button><button type="button" data-p="f" aria-selected="false">🃏 Fiszki</button><button type="button" data-p="g" aria-selected="false">🧩 Gry</button></div>
-    <div class="tm-list tmx-p" data-p="t">${T.map((t,i)=>`<button type="button" class="tm-card${t.dz!=null?" nn":""}${window.HPROG&&HPROG.isDone(t.id)?" done":""}" data-id="${t.id}" data-sc="${t.sc}">${t.dz!=null?"":`<span class="nr">${String(i+1).padStart(2,"0")}</span>`}<h3>${esc(t.t)}</h3>${pgBadge(t.id)}<span class="zk">${esc(t.zak)}</span><p class="ex">${esc(t.op || String(t.lead).replace(/\*\*/g,""))}</p></button>`).join("")}</div>
+    <div class="tm-list tmx-p" data-p="t">${T.map((t,i)=>`<button type="button" class="tm-card hp${t.dz!=null?" nn":""}${window.HPROG&&HPROG.isDone(t.id)?" done":""}" data-id="${t.id}" data-sc="${t.sc}">${pic(OB.t[t.id],tCol(t),"m",String(i+1).padStart(2,"0"))}<h3>${esc(t.t)}</h3>${pgBadge(t.id)}<span class="zk">${esc(t.zak)}</span><p class="ex">${esc(t.op || String(t.lead).replace(/\*\*/g,""))}</p></button>`).join("")}</div>
     <div class="tmx-p" data-p="z" hidden></div><div class="tmx-p" data-p="f" hidden></div><div class="tmx-p" data-p="g" hidden></div></div></div>`;
   bindCommon();
   const uq=(a,k)=>{ const m=new Map(); a.forEach(x=>{ if(!m.has(x[k])) m.set(x[k],x); }); return [...m.values()]; };
@@ -5967,7 +6070,7 @@ function topic(tid){
   const t=TM.find(x=>x.id===tid), e=EP(t.ep), G=t.dz!=null, sib=G?of(t.ep).filter(x=>x.dz!=null):of(t.ep,t.sc), k=sib.indexOf(t), pr=sib[k-1], nx=sib[k+1];
   const back = G ? `tematy-${t.ep}-d${t.dz}` : scopes(t.ep).length>1 ? `tematy-${t.ep}-${t.sc}` : `tematy-${t.ep}`;
   W.innerHTML = `<div data-ep="${t.ep}"><button type="button" class="tm-back" data-h="${back}">← ${G?esc(GD(t.ep)[t.dz][0]):esc(e.n)+(scopes(t.ep).length>1?" · "+SC[t.sc]:"")}</button>
-   <div class="tm-hero" data-rn="${e.rn}"><span class="tm-eyebrow">${G?`${esc(e.n)} · ${esc(GD(t.ep)[t.dz][0])}`:esc(e.n)+" · "+SC[t.sc]}</span><h1>${esc(t.t)}</h1>${zakH(t.zak, t.ep)}<p class="ld">${md(t.lead)}</p></div>
+   <div class="tm-hero hp" data-rn="${e.rn}">${pic(OB.t[t.id],tCol(t),"l")}<span class="tm-eyebrow">${G?`${esc(e.n)} · ${esc(GD(t.ep)[t.dz][0])}`:esc(e.n)+" · "+SC[t.sc]}</span><h1>${esc(t.t)}</h1>${zakH(t.zak, t.ep)}<p class="ld">${md(t.lead)}</p></div>
    <div class="tmx"><div class="tmx-tabs" role="tablist"><button type="button" data-p="t" aria-selected="true">📖 Temat</button><button type="button" data-p="z" aria-selected="false">🎯 Zadania</button><button type="button" data-p="f" aria-selected="false">🃏 Fiszki</button><button type="button" data-p="g" aria-selected="false">🧩 Gry</button></div><div class="tm-page tmx-p" data-p="t"><div>
      <section class="tm-key"><h2>Najważniejsze w skrócie</h2><ul>${t.key.map(x=>`<li>${md(x)}</li>`).join("")}</ul></section>
      ${t.s.map(([h,pts],i)=>`<section class="tm-sec"><h2><span class="n">${i+1}</span><span class="t">${esc(h)}</span></h2><ul>${pts.map(p=>`<li>${md(p)}</li>`).join("")}</ul></section>`).join("")}
@@ -6420,6 +6523,94 @@ render();
     } catch (e) {}
   })();
   addEventListener("hashchange", route);
+})();
+
+</script>
+<script>
+(function(){
+ const box=document.getElementById('st-tm-box'); if(!box||!window.HOB||!window.TM_LIST||!window.TM_EPS) return;
+ const {OB,pic}=window.HOB, esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+ const goH=x=>{ location.hash=x; scrollTo({top:0}); };
+ function render(){
+   let L=null; try{ L=JSON.parse(localStorage.getItem('hps-last')||'null'); }catch(e){}
+   const Lt=L&&TM_LIST.find(x=>x.id===L.id), Le=Lt&&TM_EPS.find(e=>e.id===Lt.ep);
+   const done=id=>!!(window.HPROG&&HPROG.isDone(id));
+   const n=TM_LIST.length;
+   box.innerHTML=(Lt?`<button type="button" class="st-cont" data-h="temat-${Lt.id}"><span class="st-cont-i" aria-hidden="true">▶</span><span><small>Kontynuuj naukę</small><b>${esc(Lt.t)}</b><em>${esc(Le?Le.n:"")}</em></span><span class="st-arr" aria-hidden="true">→</span></button>`:"")+
+   `<section class="st-tm"><div class="st-tm-h"><span class="st-tm-ey">📚 Tu zaczynasz naukę</span><h2>Tematy</h2><p>6 epok i ${n} tematów z notatkami, kalendarium, postaciami i zadaniami – to serce aplikacji. Wybierz epokę:</p></div>
+    <div class="st-dz">${TM_EPS.map(e=>{ const T=TM_LIST.filter(t=>t.ep===e.id), r=T.filter(t=>done(t.id)).length, c=OB.epc[e.id];
+      return `<button type="button" class="st-dzb" data-h="tematy-${e.id}" style="--c:${c}">${pic(OB.ep[e.id],c,"s",e.rn)}<span class="st-dzt"><b>${esc(e.n)}</b><span class="st-dzp"><span class="bar"><i style="width:${T.length?Math.round(100*r/T.length):0}%"></i></span><small>${r}/${T.length}</small></span></span></button>`; }).join("")}</div>
+    <button type="button" class="st-tm-all" data-h="tematy">Wszystkie tematy →</button></section>`;
+   box.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>goH(b.dataset.h));
+ }
+ function track(){ const m=location.hash.match(/^#temat-(.+)$/); if(!m) return; const t=TM_LIST.find(x=>x.id===m[1]); if(t){ try{ localStorage.setItem('hps-last',JSON.stringify({id:t.id})); }catch(e){} } }
+ addEventListener('hashchange',()=>{ track(); if(!location.hash||location.hash==="#") render(); });
+ track(); render();
+ new MutationObserver(()=>{ const v=document.getElementById('v-start'); if(v&&!v.hidden) render(); }).observe(document.getElementById('v-start'),{attributes:true,attributeFilter:['hidden']});
+})();
+(function(){
+ if(!window.HOB) return; const {pic}=window.HOB;
+ const M={chrono:[["⏳","📅","📜"],"#2c6e8f"],poczet:[["👑","🏰","📜"],"#b8641e"],granice:[["🗺️","🇵🇱","📍"],"#b4232f"],europa:[["🌍","🏰","🗺️"],"#3a4fa8"],
+  postaci:[["🎓","🖋️","⭐"],"#7a4f9a"],pojecia:[["📖","🔤","💡"],"#0f7f8c"],ustroj:[["🏛️","📜","⚖️"],"#8a6d1f"],gospodarka:[["🌾","🏭","🪙"],"#2f7d5b"],
+  zrodla:[["📜","🔍","🖼️"],"#a33d6b"],wojny:[["⚔️","🕊️","🗺️"],"#8e3b3b"],sztuka:[["🎨","🏛️","⛪"],"#c0392b"],zadania:[["🎯","🧩","🃏"],"#56606f"]};
+ document.querySelectorAll('#v-start .st-mini .st-card').forEach(c=>{ const m=M[c.dataset.go]; if(!m||c.querySelector('.pic')) return; c.insertAdjacentHTML('afterbegin',pic(m[0],m[1],"x")); c.style.setProperty('--mc',m[1]); });
+})();
+
+</script>
+<script>
+(function(){
+ if(!window.HOB) return; const {pic}=window.HOB;
+ const C={ant:"#b5612b",sr:"#6a4c93",now:"#2c6e8f",xix:"#7a5a1f",xx:"#8e3b3b",ww:"#5b4a3a",prl:"#b4232f",po:"#2f7d5b"};
+ const yr=s=>{ s=String(s||""); const m=s.match(/(\d{1,4})/); if(!m) return null; let y=+m[1]; if(/p\.n\.e/.test(s)&&!/n\.e\.\s*$/.test(s.split("–")[0]||"")) y=-y; if(/p\.n\.e/.test(s.split(/[–-]/)[0])) y=-Math.abs(y); return y; };
+ const ec=y=>y==null?"#56606f":y<476?C.ant:y<1492?C.sr:y<1795?C.now:y<1914?C.xix:y<1939?C.xx:y<1945?C.ww:y<1989?C.prl:C.po;
+ const MAP={
+  chrono:{sel:".ep-btn",hide:".ep-num",key:b=>b.dataset.i,m:{"0":[["🏛️","📜","🏺"],C.ant],"1":[["🏰","⚔️","⛪"],C.sr],"2":[["⛵","👑","📜"],C.now],"3":[["🏭","🚂","🎩"],C.xix],"4":[["🪖","💥","🇵🇱"],C.xx],"5":[["✈️","💣","🕯️"],C.ww],"6":[["🧱","🚩","🌍"],C.prl],"7":[["🗳️","🇪🇺","💻"],C.po]},num:b=>(b.querySelector(".ep-num")||{}).textContent},
+  poczet:{sel:".dyn-btn",hide:".mono",key:b=>b.dataset.k,m:{piast:[["👑","🦅","🏰"],"#b4232f"],przem:[["👑","🦁","⚔️"],"#7a4f9a"],andeg:[["👑","⚜️","🏰"],"#2c5f93"],jag:[["👑","🌲","⚔️"],"#2f7d5b"],elek:[["👑","🗳️","📜"],"#8a6d1f"]}},
+  postaci:{sel:".dyn-btn",hide:".mono",key:b=>b.dataset.k,m:{st:[["🏛️","🦉","📜"],C.ant],sr:[["🏰","✝️","⚔️"],C.sr],nz:[["🎨","👑","⛵"],C.now],xix:[["🎩","🏭","🖋️"],C.xix],mw:[["🪖","🇵🇱","🏛️"],C.xx],ww:[["✈️","🕯️","🎖️"],C.ww],prl:[["🚩","✊","🏭"],C.prl],po:[["🗳️","🇪🇺","🇵🇱"],C.po]}},
+  ustroj:{sel:".r-btn:not(.zb)",key:b=>(b.querySelector("b")||b).textContent.trim(),m:{
+   "Monarchia patrymonialna":[["👑","🌲","🏰"],"#8a5a2b"],"Rozbicie dzielnicowe":[["🗺️","⚔️","👑"],"#7a4f9a"],"Monarchia stanowa":[["👑","📜","🛡️"],"#2c5f93"],
+   "Demokracja szlachecka":[["🗳️","📜","🛡️"],"#b8641e"],"Oligarchia magnacka":[["🏰","🪙","⚔️"],"#7a3d6b"],"Reformy i Konstytucja 3 maja":[["📜","💡","🏛️"],"#0f7f8c"],
+   "II Rzeczpospolita":[["🇵🇱","🏛️","🗳️"],"#b4232f"],"Polska Ludowa (PRL)":[["🚩","🏭","⛓️"],"#8e3b3b"],"III Rzeczpospolita":[["🗳️","🇪🇺","🏛️"],"#2f7d5b"]},def:[["📜","🏛️","⚖️"],"#8a6d1f"]},
+  sztuka:{sel:".s-btn",hide:":scope>i",key:b=>b.dataset.id,m:{przeglad:[["🗺️","⏳","🏛️"],"#56606f"],antyk:[["🏛️","🏺","🦉"],"#9c3d2e"],romanski:[["⛪","🧱","🏰"],"#8a5a2b"],gotycki:[["⛪","✨","🗡️"],"#2c5f93"],renesans:[["🎨","📐","🏛️"],"#2f7d5b"],barok:[["👼","🎻","⛪"],"#b8862b"],klasycyzm:[["🏛️","📐","🎭"],"#56606f"],quiz:[["🔍","🏛️","❓"],"#b4232f"]}},
+  zadania:{sel:".t-btn",hide:".t-ico",key:b=>b.dataset.t,m:{os:[["⏳","📅","🔢"],"#2c6e8f"],fiszki:[["🃏","📅","💡"],"#7a4f9a"],kto:[["🤝","👤","❓"],"#b8641e"],wl:[["👑","📜","❓"],"#b4232f"],pf:[["⚖️","✅","❌"],"#2f7d5b"],pary:[["🔗","🧩","📖"],"#0f7f8c"],mapa:[["🗺️","📍","❓"],"#3a4fa8"],epoka:[["⏳","🗂️","📜"],"#8a6d1f"],qm:[["🎓","📝","✅"],"#a33d6b"],priv:[["📜","🛡️","❓"],"#8a5a2b"],tq:[["📜","🕊️","🤝"],"#2c5f93"],bq:[["⚔️","💥","🚩"],"#8e3b3b"],pq:[["📖","🔤","💡"],"#0f7f8c"],kq:[["🎭","👤","❓"],"#7a4f9a"],zrodla:[["📜","🔍","🖼️"],"#a33d6b"],wq:[["⚔️","🛡️","🗺️"],"#8e3b3b"],rq:[["🔥","✊","🏳️"],"#c0392b"],uq:[["🏛️","📜","⚖️"],"#8a6d1f"],zq:[["🦅","⛓️","📚"],"#56606f"],gq:[["🌾","🏭","🪙"],"#2f7d5b"]}},
+  wojny:{sel:".w-btn",hide:":scope>i",key:b=>(b.querySelector("b")||b).textContent.trim(),m:{
+   "Wojny grecko-perskie":["⚔️","🛡️","🏛️"],"Wojna peloponeska":["🛡️","⚔️","🏺"],"Podboje Aleksandra Wielkiego":["🐎","🗺️","👑"],"Wojny punickie":["🐘","⛵","⚔️"],"Wojny domowe w republice rzymskiej":["🗡️","🦅","🏛️"],
+   "Wyprawy krzyżowe":["✝️","⚔️","🛡️"],"Wojna stuletnia":["🏹","🏰","⚜️"],"Wielka wojna z zakonem krzyżackim":["⚔️","🛡️","🏰"],"Wojna trzynastoletnia":["🏰","⚓","⚔️"],
+   "Wojna o Inflanty – wyprawy Stefana Batorego":["🐎","🏰","👑"],"Wojny polsko-szwedzkie 1600–1629":["🐎","⚓","⚔️"],"Wojna polsko-rosyjska 1609–1634":["🐎","🏰","👑"],"Wojna trzydziestoletnia":["⚔️","⛪","🔥"],
+   "Wojna polsko-turecka 1620–1621":["🌙","🐎","🛡️"],"Powstanie Chmielnickiego":["🔥","⚔️","🌾"],"Wojna polsko-rosyjska 1654–1667":["🐎","⚔️","🏰"],"Potop szwedzki":["🌊","⚔️","⛪"],"Wojny z Turcją 1672–1699":["🌙","🐎","🏰"],
+   "Wielka wojna północna":["❄️","⚔️","⚓"],"Wojna siedmioletnia":["⚔️","🗺️","👑"],"Wojny napoleońskie":["🇫🇷","⚔️","🎖️"],"Powstanie listopadowe":["⚔️","🇵🇱","🌙"],"Powstanie styczniowe":["🌲","⚔️","🇵🇱"],
+   "Wojna krymska":["⚓","💥","⛵"],"Wojna secesyjna":["⚔️","⛓️","🗽"],"Wojna francusko-pruska":["🪖","🇫🇷","🦅"],"Wojna rosyjsko-japońska":["⚓","💥","🌅"],"I wojna światowa":["🪖","💥","🌺"],
+   "Wojna polsko-bolszewicka":["🐎","🇵🇱","⚔️"],"Kampania wrześniowa":["🇵🇱","✈️","⚔️"],"II wojna światowa":["✈️","💣","🌍"],"Wojna koreańska":["🪖","✈️","⚔️"],"Wojna wietnamska":["🚁","🌴","💥"],
+   "Kryzys kubański":["🚀","☢️","🌴"],"Wojny izraelsko-arabskie":["✡️","☪️","⚔️"]},col:b=>ec(yr((b.querySelector("small")||{}).textContent)),def:["⚔️","🛡️","🗺️"]},
+  zrodla:{sel:".r-btn.zb",hide:".zi",key:b=>{ const s=(b.querySelector("small")||{}).textContent||""; return (s.split("·").pop()||"").trim(); },m:{
+   "Tekst źródłowy":[["📜","🖋️","📖"],"#2c5f93"],"Zestawienie dwóch źródeł":[["📑","🔍","📜"],"#8a6d1f"],"Obraz":[["🖼️","🎨","🔍"],"#a33d6b"],"Karykatura":[["✏️","🎭","🖼️"],"#b8641e"],"Plakat":[["📢","🖼️","🚩"],"#b4232f"],"Fotografia":[["📷","🖼️","🔍"],"#56606f"],"Symbol":[["🏳️","⭐","🦅"],"#7a4f9a"],"Mapa":[["🗺️","📍","🔍"],"#2f7d5b"]},
+   fuzzy:true,def:[["📜","🔍","🖼️"],"#56606f"]},
+  gospodarka:{sel:".sg-chip",key:b=>(b.querySelector("b")||b).textContent.trim(),m:{
+   "Państwo pierwszych Piastów":["👑","🌾","🌲"],"Rozbicie dzielnicowe i kolonizacja":["🏘️","🌾","🪙"],"Monarchia stanowa":["👑","🏰","🪙"],"Rzeczpospolita szlachecka: folwark i pańszczyzna":["🌾","⛵","🪙"],"Wiek XVIII: kryzys i reformy":["📜","🏭","💡"],
+   "Ziemie polskie pod zaborami":["🏭","🌾","🚂"],"II Rzeczpospolita":["⚓","🏭","🌾"],"Okupacja 1939–1945":["⛓️","🕯️","🎫"],"Polska Ludowa":["🏭","🚩","🛒"],"III Rzeczpospolita":["🏦","🛒","🇪🇺"],"Polska w XXI wieku":["💻","🏠","🇪🇺"],
+   "Społeczeństwo i gospodarka starożytności":["🏺","⛓️","🌾"],"Feudalizm":["🏰","🌾","🛡️"],"Odrodzenie miast i handlu":["🏘️","🪙","⚖️"],"Kryzys XIV wieku":["💀","🌾","🔥"],"Wielkie odkrycia i początki kapitalizmu":["⛵","🪙","🏦"],
+   "Absolutyzm i merkantylizm":["👑","🪙","⚓"],"Rewolucja przemysłowa":["🏭","⚙️","🚂"],"Kwestia społeczna i emancypacja":["✊","👩","🏭"],"Wojny światowe i wielki kryzys":["📉","🪖","🏭"],"Po 1945: państwo dobrobytu i globalizacja":["🌍","🏦","🛒"],"Świat w XXI wieku":["💻","🌍","🏠"]},
+   col:b=>b.classList.contains("s-pl")?"#b4232f":"#2c5f93"}
+ };
+ function deco(){
+  Object.values(MAP).forEach(M=>{
+   document.querySelectorAll(M.sel).forEach(b=>{
+    if(b.dataset.pic) return;
+    const k=M.key(b); let v=M.m[k];
+    if(!v&&M.fuzzy){ const kk=Object.keys(M.m).find(x=>String(k).startsWith(x)||String(k).includes(x)); v=kk&&M.m[kk]; }
+    if(!v) v=M.def; if(!v) return;
+    let em=v, col;
+    if(Array.isArray(v[0])){ em=v[0]; col=v[1]; }
+    if(M.col) col=M.col(b)||col; if(!col) col="#56606f";
+    b.dataset.pic="1"; b.classList.add("hp-b");
+    if(M.hide) b.querySelectorAll(M.hide).forEach(x=>x.style.display="none");
+    const num=M.num?M.num(b):null;
+    b.insertAdjacentHTML("afterbegin",pic(em,col,"t",num&&num.trim()));
+   });
+  });
+ }
+ let t=null; new MutationObserver(()=>{ clearTimeout(t); t=setTimeout(deco,30); }).observe(document.body,{childList:true,subtree:true});
+ deco();
 })();
 
 </script>
