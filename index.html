@@ -2677,6 +2677,21 @@ body::before{ content:""; position:fixed; inset:0 0 auto; height:env(safe-area-i
 .hp-b:not(.sg-chip)>span.count{flex:none}
 .hp-b:not(.sg-chip)>span.yy{flex:none;min-width:84px}
 .hp-b::before{display:none!important}
+
+/* --- nagłówek epoki: grafika po prawej, mniejszy prostokąt --- */
+#v-tematy .tm-hero.hp{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;align-items:center;padding:20px 26px;margin:6px 0 18px}
+#v-tematy .tm-hero.hp>*{grid-column:1}
+#v-tematy .tm-hero.hp>.pic{grid-column:2;grid-row:1/span 3;align-self:center;margin:0;--s:104px;width:104px;height:104px;border-radius:20px}
+#v-tematy .tm-hero.hp>:nth-child(n+5){grid-column:1/-1}
+#v-tematy .tm-hero.hp::after{display:none}
+#v-tematy .tm-hero.hp h1{margin:6px 0 4px}
+#v-tematy .tm-hero.hp p.ld{margin-top:6px}
+#v-tematy .tm-hero.tm-hdz h1{font-size:clamp(26px,3.6vw,38px);line-height:1.1;max-width:none}
+#v-tematy .tm-hero.tm-hdz>.pic{--s:88px;width:88px;height:88px;border-radius:18px}
+#v-tematy .gw-dzh.hp{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:18px;row-gap:6px;align-items:center}
+#v-tematy .gw-dzh.hp>*{grid-column:1}
+#v-tematy .gw-dzh.hp>.pic{grid-column:2;grid-row:1/span 2}
+@media (max-width:700px){#v-tematy .tm-hero.hp{padding:16px 16px;column-gap:12px}#v-tematy .tm-hero.hp>.pic{--s:68px;width:68px;height:68px;border-radius:15px;align-self:start}#v-tematy .tm-hero.hp p.ld{grid-column:1/-1;font-size:16px}#v-tematy .tm-hero.hp>.pic .p2,#v-tematy .tm-hero.hp>.pic .p3{font-size:16px}}
 </style>
 </head>
 <body>
@@ -6609,7 +6624,7 @@ function gwoEpoch(id){
 }
 function gwoDzial(id,k){
   const e=EP(id), d=GD(id)[k], T=of(id).filter(t=>t.dz===k);
-  listT(id, T, d[0], `${id}-d${k}`, `<button type="button" class="tm-back" data-h="tematy-${id}">← ${esc(e.n)} – wszystkie działy</button>`, `<div class="gw-dzh hp">${pic(OB.dz[id][k],OB.dzc[id][k],"m",RN[k])}<span class="rn">Dział ${RN[k]} · ${esc(d[1])}</span><h2>${esc(d[0])}</h2></div>`);
+  listT(id, T, d[0], `${id}-d${k}`, `<button type="button" class="tm-back" data-h="tematy-${id}">← ${esc(e.n)} – wszystkie działy</button>`, `<div class="tm-hero hp tm-hdz" data-rn="${e.rn}">${pic(OB.dz[id][k],OB.dzc[id][k],"l",RN[k])}<span class="tm-eyebrow">Epoka ${e.rn} · ${esc(e.n)} · Dział ${RN[k]} · ${esc(d[1])}</span><h1>${esc(d[0])}</h1></div>`);
 }
 function epoch(id){
   const e=EP(id), sc=scopes(id);
@@ -6623,7 +6638,7 @@ function epoch(id){
 function list(id, s, only){ return listT(id, of(id,s), SC[s], `${id}-${s}`, null, null, s, only); }
 function listT(id, T, lab, key, back, head, s, only){
   const e=EP(id), sc=scopes(id);
-  W.innerHTML = `<div data-ep="${id}">${back?back+`<div class="tm-hero" data-rn="${e.rn}"><span class="tm-eyebrow">Epoka ${e.rn} · ${esc(e.rg)}</span><h1>${esc(e.n)}</h1></div>`+(head||""):hero(e)}
+  W.innerHTML = `<div data-ep="${id}">${back?back+(head&&head.includes("tm-hdz")?head:`<div class="tm-hero" data-rn="${e.rn}"><span class="tm-eyebrow">Epoka ${e.rn} · ${esc(e.rg)}</span><h1>${esc(e.n)}</h1></div>`+(head||"")):hero(e)}
     ${only||!s?"":`<div class="tm-seg" role="group" aria-label="Zakres">${sc.map(x=>`<button type="button" data-sc="${x}" aria-pressed="${x===s}">${SC[x]}</button>`).join("")}</div>`}
     <div class="tmx"><div class="tmx-tabs" role="tablist"><button type="button" data-p="t" aria-selected="true">📚 Tematy</button><button type="button" data-p="z" aria-selected="false">🎯 Zadania z działu</button><button type="button" data-p="f" aria-selected="false">🃏 Fiszki</button><button type="button" data-p="g" aria-selected="false">🧩 Gry</button></div>
     <div class="tm-list tmx-p" data-p="t">${T.map((t,i)=>`<button type="button" class="tm-card hp${t.dz!=null?" nn":""}${window.HPROG&&HPROG.isDone(t.id)?" done":""}" data-id="${t.id}" data-sc="${t.sc}">${pic(OB.t[t.id],tCol(t),"m",String(i+1).padStart(2,"0"))}<h3>${esc(t.t)}</h3>${pgBadge(t.id)}<span class="zk">${esc(t.zak)}</span><p class="ex">${esc(t.op || String(t.lead).replace(/\*\*/g,""))}</p></button>`).join("")}</div>
