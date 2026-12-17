@@ -2872,7 +2872,7 @@ body::before{ content:""; position:fixed; inset:0 0 auto; height:env(safe-area-i
   <nav class="tabs" role="tablist" aria-label="Moduły">
     <button type="button" role="tab" data-v="start" aria-selected="true">Start</button><button type="button" role="tab" data-v="tematy" aria-selected="false">Tematy na maturę</button>
     <button type="button" role="tab" data-v="chrono" aria-selected="false">Chronologia</button>
-    <button type="button" role="tab" data-v="poczet" aria-selected="false">Poczet władców</button>
+    <button type="button" role="tab" data-v="poczet" aria-selected="false">Poczet władców</button><button type="button" role="tab" data-v="dynastie" aria-selected="false">Dynastie Europy</button>
     <button type="button" role="tab" data-v="granice" aria-selected="false">Mapy Polski</button><button type="button" role="tab" data-v="europa" aria-selected="false">Mapy Europy</button>
     <button type="button" role="tab" data-v="postaci" aria-selected="false">Ważne postaci</button>
     
@@ -2958,7 +2958,7 @@ window.PICK=(t,d)=>`<div class="pick-empty"><span class="pe-ic" aria-hidden="tru
 
 <script>
 addEventListener("load", function(){
-  const I={ustroj:'<path d="M3 21h18M4 10h16M12 3 3 8h18z"/><path d="M6 10v8M10 10v8M14 10v8M18 10v8"/>',zabory:'<path d="M9 7a3 3 0 0 1 0 6H7a3 3 0 0 1 0-6zM17 11a3 3 0 0 1 0 6h-2a3 3 0 0 1 0-6z"/><path d="M10 10h4"/>',gospodarka:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/>',symbole:'<path d=\"M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z\"/><path d=\"M9 11l3-3 3 3M12 8v8\"/>',zrodla:'<path d="M7 7H4v6h4v-1c0 2-1 4-3 5"/><path d="M17 7h-3v6h4v-1c0 2-1 4-3 5"/>',chrono:'<path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="8.5"/>',poczet:'<path d="M4 17h16l1-9-5 4-4-6-4 6-5-4z"/><path d="M4 20h16"/>',granice:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',europa:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/>',postaci:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6.5 8-6.5s7 2 8 6.5"/>',tematy:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3.5 2.5 8.5 2.5 12 0v-5M22 9v6"/>',pojecia:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/>',przywileje:'<path d="M6 3h11a2 2 0 0 1 2 2v12"/><path d="M6 3a2 2 0 0 0-2 2v2h4V5a2 2 0 0 0-2-2zM8 5v14a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-2H10"/><circle cx="14" cy="11" r="2.5"/>',wojny:'<path d="M4 4l10 10M14 14l-2 2 4 4 2-2-4-4M20 4 10 14M10 14l2 2-4 4-2-2 4-4"/>',sztuka:'<path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M3 10l9-6 9 6z"/>',zadania:'<path d="M9 11l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 17h8"/>'};
+  const I={dynastie:'<circle cx="12" cy="4.5" r="2"/><circle cx="5" cy="19.5" r="2"/><circle cx="12" cy="19.5" r="2"/><circle cx="19" cy="19.5" r="2"/><path d="M12 6.5v6M5 17.5V12.5h14v5M12 12.5v5"/>',ustroj:'<path d="M3 21h18M4 10h16M12 3 3 8h18z"/><path d="M6 10v8M10 10v8M14 10v8M18 10v8"/>',zabory:'<path d="M9 7a3 3 0 0 1 0 6H7a3 3 0 0 1 0-6zM17 11a3 3 0 0 1 0 6h-2a3 3 0 0 1 0-6z"/><path d="M10 10h4"/>',gospodarka:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/>',symbole:'<path d=\"M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z\"/><path d=\"M9 11l3-3 3 3M12 8v8\"/>',zrodla:'<path d="M7 7H4v6h4v-1c0 2-1 4-3 5"/><path d="M17 7h-3v6h4v-1c0 2-1 4-3 5"/>',chrono:'<path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="8.5"/>',poczet:'<path d="M4 17h16l1-9-5 4-4-6-4 6-5-4z"/><path d="M4 20h16"/>',granice:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',europa:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/>',postaci:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6.5 8-6.5s7 2 8 6.5"/>',tematy:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3.5 2.5 8.5 2.5 12 0v-5M22 9v6"/>',pojecia:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/>',przywileje:'<path d="M6 3h11a2 2 0 0 1 2 2v12"/><path d="M6 3a2 2 0 0 0-2 2v2h4V5a2 2 0 0 0-2-2zM8 5v14a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-2H10"/><circle cx="14" cy="11" r="2.5"/>',wojny:'<path d="M4 4l10 10M14 14l-2 2 4 4 2-2-4-4M20 4 10 14M10 14l2 2-4 4-2-2 4-4"/>',sztuka:'<path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M3 10l9-6 9 6z"/>',zadania:'<path d="M9 11l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 17h8"/>'};
   const ch=document.getElementById("st-chips"); if(ch){ const T=[...document.querySelectorAll('.topbar .tabs button[role="tab"]')].filter(t=>t.dataset.v!=="start"); ch.innerHTML=T.map(t=>'<button type="button" data-v="'+t.dataset.v+'">'+t.textContent+'</button>').join(""); ch.onclick=e=>{ const b=e.target.closest("button"); if(!b) return; const t=T.find(x=>x.dataset.v===b.dataset.v); if(t){ t.click(); scrollTo({top:0}); } }; }
   document.querySelectorAll("#v-start .st-card").forEach(c=>{ const g=I[c.dataset.go]; if(g && !c.querySelector(".st-ic")) c.insertAdjacentHTML("afterbegin",'<span class="st-ic" aria-hidden="true"><svg viewBox="0 0 24 24">'+g+'</svg></span>'); });
   const st=k=>{ const e=document.querySelector('[data-stat="'+k+'"]'); const m=e&&e.textContent.match(/\d+/g); return m?m:null; };
@@ -2993,16 +2993,17 @@ addEventListener("load", function(){
   <h2 class="st-extra-h">Moduły dodatkowe</h2><div class="st-grid st-mini">
     <button type="button" class="st-card" data-go="chrono"><span class="n">01</span><h2>Chronologia</h2><p>Najważniejsze wydarzenia Polski i świata w ośmiu epokach, od starożytności po III RP. Każde wydarzenie można rozwinąć i przeczytać, o co w nim chodziło; filtr pozwala wybrać tylko Polskę lub tylko świat.</p><span class="stat" data-stat="chrono"></span></button>
     <button type="button" class="st-card" data-go="poczet"><span class="n">02</span><h2>Poczet władców</h2><p>Od Mieszka I do Stanisława Augusta Poniatowskiego: dynastie, biogramy, oś życia i panowania, najważniejsze wydarzenia i ciekawostki.</p><span class="stat" data-stat="poczet"></span></button>
-    <button type="button" class="st-card" data-go="granice"><span class="n">03</span><h2>Mapy Polski</h2><p>Interaktywna mapa zmian terytorium państwa polskiego w kolejnych epokach, z bitwami i miastami.</p></button><button type="button" class="st-card" data-go="europa"><span class="n">04</span><h2>Mapy Europy</h2><p>Mapy polityczne Europy od imperium rzymskiego do dziś: państwa, stolice, opisy i pytania.</p></button>
-    <button type="button" class="st-card" data-go="postaci"><span class="n">05</span><h2>Ważne postaci</h2><p>Biogramy ludzi, którzy zmieniali bieg dziejów, pogrupowane według epok: od Peryklesa po współczesnych polityków.</p><span class="stat" data-stat="postaci"></span></button>
+    <button type="button" class="st-card" data-go="dynastie"><span class="n">03</span><h2>Dynastie Europy</h2><p>Drzewa genealogiczne rodów panujących w Polsce i w Europie – od Piastów i Karolingów po Habsburgów i Romanowów – ze związkami między dynastiami i zadaniami.</p><span class="stat" data-stat="dynastie"></span></button>
+    <button type="button" class="st-card" data-go="granice"><span class="n">04</span><h2>Mapy Polski</h2><p>Interaktywna mapa zmian terytorium państwa polskiego w kolejnych epokach, z bitwami i miastami.</p></button><button type="button" class="st-card" data-go="europa"><span class="n">05</span><h2>Mapy Europy</h2><p>Mapy polityczne Europy od imperium rzymskiego do dziś: państwa, stolice, opisy i pytania.</p></button>
+    <button type="button" class="st-card" data-go="postaci"><span class="n">06</span><h2>Ważne postaci</h2><p>Biogramy ludzi, którzy zmieniali bieg dziejów, pogrupowane według epok: od Peryklesa po współczesnych polityków.</p><span class="stat" data-stat="postaci"></span></button>
     
-    <button type="button" class="st-card" data-go="pojecia"><span class="n">06</span><h2>Pojęcia</h2><p>Słowniczek najważniejszych terminów podzielony na epoki, z wyszukiwarką i trybem nauki, w którym definicje są ukryte do kliknięcia.</p><span class="stat" data-stat="pojecia"></span></button>
-    <button type="button" class="st-card" data-go="ustroj"><span class="n">07</span><h2>Historia ustroju Polski</h2><p>Etapy ustroju od monarchii patrymonialnej po III RP, konstytucje od artykułów henrykowskich po 1997 r., instytucje Rzeczypospolitej szlacheckiej i przywileje szlacheckie.</p><span class="stat" data-stat="ustroj">9 etapów · 8 konstytucji · 11 instytucji · 9 przywilejów</span></button><button type="button" class="st-card" data-go="gospodarka"><span class="n">08</span><h2>Społeczeństwo i gospodarka</h2><p>Polska i świat epoka po epoce: społeczeństwo, wieś, miasta i handel – od Piastów i starożytności po transformację i globalizację. Porównania wątków i ćwiczenia.</p><span class="stat">20 epok · 7 wątków · 3 ćwiczenia</span></button><button type="button" class="st-card" data-go="symbole"><span class="n">09</span><h2>Symbole, plakaty, karykatury</h2><p>Herby, godła, symbole, postacie państw i słynne karykatury z opisami, cechami rozpoznawczymi i tłumaczeniem napisów.</p><span class="stat" data-stat="symbole"></span></button>
-    <button type="button" class="st-card" data-go="wojny"><span class="n">10</span><h2>Wojny i dyplomacja</h2><p>Wojny z mapami z epoki, przyczynami, przebiegiem i skutkami, połączone z ich bitwami i traktatami pokojowymi. Bitwy i traktaty otworzysz jednym kliknięciem prosto z wojny.</p><span class="stat" data-stat="wojny"></span></button>
-    <button type="button" class="st-card" data-go="sztuka"><span class="n">11</span><h2>Kultura i sztuka</h2><p>Style w architekturze od romańskiego po klasycyzm: ramy czasowe, cechy rozpoznawcze ze schematami, przykłady z Polski i świata ze zdjęciami oraz ćwiczenie „Rozpoznaj styl”.</p><span class="stat" data-stat="sztuka"></span></button>
-    <button type="button" class="st-card" data-go="zrodla"><span class="n">12</span><h2>Analiza źródeł</h2><p>Teksty źródłowe, obrazy, karykatury, plakaty i fotografie z pytaniami jak na maturze i odpowiedziami.</p><span class="stat">66 źródeł (20 ikonograficznych) i 21 zestawień</span></button>
-    <button type="button" class="st-card" data-go="zadania"><span class="n">13</span><h2>Quizy i fiszki</h2><p>Ćwiczenia: oś do układania, fiszki, „Z kim to się wiąże?”, „Prawda czy fałsz”, dopasowywanie pojęć, rozpoznawanie map i epok, quiz maturalny, rozpoznawanie przywilejów i traktatów, pytania o bitwy, pojęcia, postaci oraz analiza źródeł z pytaniami jak na maturze. Zestawy są losowane za każdym razem inaczej.</p><span class="stat" data-stat="zadania"></span></button>
-    <button type="button" class="st-card" data-go="zm"><span class="n">14</span><h2>Zadania maturalne</h2><p>Zadania jak w arkuszu CKE: wiązki poleceń do źródeł z punktacją, zasadami oceniania i przykładowymi rozwiązaniami.</p><span class="stat">150 zadań · kolejne epoki wkrótce</span></button>
+    <button type="button" class="st-card" data-go="pojecia"><span class="n">07</span><h2>Pojęcia</h2><p>Słowniczek najważniejszych terminów podzielony na epoki, z wyszukiwarką i trybem nauki, w którym definicje są ukryte do kliknięcia.</p><span class="stat" data-stat="pojecia"></span></button>
+    <button type="button" class="st-card" data-go="ustroj"><span class="n">08</span><h2>Historia ustroju Polski</h2><p>Etapy ustroju od monarchii patrymonialnej po III RP, konstytucje od artykułów henrykowskich po 1997 r., instytucje Rzeczypospolitej szlacheckiej i przywileje szlacheckie.</p><span class="stat" data-stat="ustroj">9 etapów · 8 konstytucji · 11 instytucji · 9 przywilejów</span></button><button type="button" class="st-card" data-go="gospodarka"><span class="n">09</span><h2>Społeczeństwo i gospodarka</h2><p>Polska i świat epoka po epoce: społeczeństwo, wieś, miasta i handel – od Piastów i starożytności po transformację i globalizację. Porównania wątków i ćwiczenia.</p><span class="stat">20 epok · 7 wątków · 3 ćwiczenia</span></button><button type="button" class="st-card" data-go="symbole"><span class="n">10</span><h2>Symbole, plakaty, karykatury</h2><p>Herby, godła, symbole, postacie państw i słynne karykatury z opisami, cechami rozpoznawczymi i tłumaczeniem napisów.</p><span class="stat" data-stat="symbole"></span></button>
+    <button type="button" class="st-card" data-go="wojny"><span class="n">11</span><h2>Wojny i dyplomacja</h2><p>Wojny z mapami z epoki, przyczynami, przebiegiem i skutkami, połączone z ich bitwami i traktatami pokojowymi. Bitwy i traktaty otworzysz jednym kliknięciem prosto z wojny.</p><span class="stat" data-stat="wojny"></span></button>
+    <button type="button" class="st-card" data-go="sztuka"><span class="n">12</span><h2>Kultura i sztuka</h2><p>Style w architekturze od romańskiego po klasycyzm: ramy czasowe, cechy rozpoznawcze ze schematami, przykłady z Polski i świata ze zdjęciami oraz ćwiczenie „Rozpoznaj styl”.</p><span class="stat" data-stat="sztuka"></span></button>
+    <button type="button" class="st-card" data-go="zrodla"><span class="n">13</span><h2>Analiza źródeł</h2><p>Teksty źródłowe, obrazy, karykatury, plakaty i fotografie z pytaniami jak na maturze i odpowiedziami.</p><span class="stat">66 źródeł (20 ikonograficznych) i 21 zestawień</span></button>
+    <button type="button" class="st-card" data-go="zadania"><span class="n">14</span><h2>Quizy i fiszki</h2><p>Ćwiczenia: oś do układania, fiszki, „Z kim to się wiąże?”, „Prawda czy fałsz”, dopasowywanie pojęć, rozpoznawanie map i epok, quiz maturalny, rozpoznawanie przywilejów i traktatów, pytania o bitwy, pojęcia, postaci oraz analiza źródeł z pytaniami jak na maturze. Zestawy są losowane za każdym razem inaczej.</p><span class="stat" data-stat="zadania"></span></button>
+    <button type="button" class="st-card" data-go="zm"><span class="n">15</span><h2>Zadania maturalne</h2><p>Zadania jak w arkuszu CKE: wiązki poleceń do źródeł z punktacją, zasadami oceniania i przykładowymi rozwiązaniami.</p><span class="stat">150 zadań · kolejne epoki wkrótce</span></button>
   </div>
   <div class="st-how">
     <h2>Jak korzystać</h2>
@@ -3041,6 +3042,808 @@ addEventListener("load", function(){
   <main class="col col-bio bio" id="colBio" aria-live="polite"></main>
 </div>
 </section>
+<style id="dy-css">#v-dynastie .dyz{--panel:#ffffff;--panel2:#f5f6f8;--ink:#171c2b;--muted:#5d6477;--line:#dcdfe6;--acc:#2c5f93;--ok:#1f7a55;--ok-soft:#e3f2ea;--bad:#b4232f;--bad-soft:#f8e4e6;--warn:#a07d22;--warn-soft:#f6eed9;--ln:#b9bfcc;--f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+ max-width:1120px;margin:0 auto;padding:26px 20px 70px;color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.5}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #v-dynastie .dyz{--panel:#181c27;--panel2:#1d2230;--ink:#e8eaf1;--muted:#a3a9b9;--line:#2c3243;--acc:#6aa6dc;--ok:#52b98c;--ok-soft:#163327;--bad:#e5606b;--bad-soft:#3a1d22;--warn:#d6b25a;--warn-soft:#352c16;--ln:#4a5266}}
+:root[data-theme="dark"] #v-dynastie .dyz{--panel:#181c27;--panel2:#1d2230;--ink:#e8eaf1;--muted:#a3a9b9;--line:#2c3243;--acc:#6aa6dc;--ok:#52b98c;--ok-soft:#163327;--bad:#e5606b;--bad-soft:#3a1d22;--warn:#d6b25a;--warn-soft:#352c16;--ln:#4a5266}
+#v-dynastie .dyz *{box-sizing:border-box}
+#v-dynastie .dyz button{font:inherit;color:inherit;cursor:pointer}
+#v-dynastie .dyz h1,#v-dynastie .dyz h2{font-family:var(--f-display);font-weight:700;line-height:1.1;margin:0}
+#v-dynastie .dy-ey{font:500 11.5px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+#v-dynastie .dy-vhead{margin-bottom:8px}
+#v-dynastie .dy-vhead h1{font-size:clamp(34px,5vw,48px);margin:4px 0 8px}
+#v-dynastie .dy-vhead p{margin:0;color:var(--muted);max-width:780px}
+#v-dynastie .dy-grp{margin-top:28px}
+#v-dynastie .dy-grp h2{font-size:30px}
+#v-dynastie .dy-grp-s{margin:4px 0 14px;color:var(--muted)}
+#v-dynastie .dy-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
+#v-dynastie .dy-tile{display:flex;gap:14px;align-items:flex-start;text-align:left;background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:14px;padding:16px;transition:transform .12s,box-shadow .12s}
+#v-dynastie .dy-tile:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.08)}
+#v-dynastie .dy-tb{display:flex;flex-direction:column;gap:3px;min-width:0}
+#v-dynastie .dy-tb b{font:700 24px/1.1 var(--f-display)}
+#v-dynastie .dy-tb small{font:500 12px var(--f-mono);color:var(--c);letter-spacing:.02em}
+#v-dynastie .dy-tb>span{font-size:15px;color:var(--muted);line-height:1.4}
+#v-dynastie .dy-modes{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+#v-dynastie .dy-mode{display:flex;gap:12px;align-items:center;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 18px;min-width:260px}
+#v-dynastie .dy-mode[aria-pressed="true"]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
+#v-dynastie .dy-mode b{display:block;font-size:17px}#v-dynastie .dy-mode small{color:var(--muted);font-size:14px}
+#v-dynastie .dy-mi{font-size:28px}
+#v-dynastie .dy-back{background:none;border:0;padding:0;color:var(--acc);font-weight:500;font-size:15px}
+#v-dynastie .dy-hero{display:flex;gap:18px;align-items:center;background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:16px;padding:18px 20px;margin:14px 0 18px}
+#v-dynastie .dy-hero h1{font-size:clamp(30px,4.6vw,44px);margin:4px 0}
+#v-dynastie .dy-hero p{margin:6px 0 0;color:var(--muted)}
+#v-dynastie .dy-range{font:500 14px var(--f-mono);color:var(--c)}
+#v-dynastie .dy-sec{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:16px}
+#v-dynastie .dy-sec h2{font-size:26px;margin-bottom:10px}
+#v-dynastie .dy-pts{margin:0;padding-left:20px}#v-dynastie .dy-pts li{margin:6px 0}
+#v-dynastie .dy-zw{border-left:5px solid var(--c);background:color-mix(in srgb,var(--c) 7%,var(--panel))}
+#v-dynastie .dy-zw ul{margin:0;padding-left:20px}#v-dynastie .dy-zw li{margin:5px 0}
+#v-dynastie .dy-end p{margin:0}
+#v-dynastie .dy-leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:var(--muted);margin-bottom:10px}
+#v-dynastie .dy-leg span{display:inline-flex;align-items:center;gap:6px}
+#v-dynastie .dy-leg i{width:18px;height:12px;border-radius:3px;border:1.5px solid var(--line);background:var(--panel)}
+#v-dynastie .dy-leg i.r{border-color:var(--dc);border-top-width:4px}
+#v-dynastie .dy-leg i.x{background:var(--panel2);border-style:solid;border-color:var(--muted)}
+#v-dynastie .dy-leg i.g{border-style:dashed}
+#v-dynastie .dy-hint{font-size:13.5px;color:var(--muted);margin:8px 0 10px}
+#v-dynastie .dy-tw{overflow-x:auto;padding:6px 4px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}
+#v-dynastie .dy-tree,#v-dynastie .dy-tree ul{display:flex;justify-content:center;margin:0;padding:0;list-style:none}
+#v-dynastie .dy-tree{width:max-content;min-width:100%;padding:8px 0}
+#v-dynastie .dy-tree ul{position:relative;padding-top:18px}
+#v-dynastie .dy-tree li{position:relative;padding:18px 4px 0;display:flex;flex-direction:column;align-items:center}
+#v-dynastie .dy-tree>li{padding-top:0}
+#v-dynastie .dy-tree li::before,#v-dynastie .dy-tree li::after{content:"";position:absolute;top:0;right:50%;width:50%;height:18px;border-top:2px solid var(--ln)}
+#v-dynastie .dy-tree li::after{right:auto;left:50%;border-left:2px solid var(--ln)}
+#v-dynastie .dy-tree li:only-child{padding-top:0}
+#v-dynastie .dy-tree li:only-child::before,#v-dynastie .dy-tree li:only-child::after,#v-dynastie .dy-tree>li::before,#v-dynastie .dy-tree>li::after{display:none}
+#v-dynastie .dy-tree li:first-child::before,#v-dynastie .dy-tree li:last-child::after{border:0}
+#v-dynastie .dy-tree li:last-child::before{border-right:2px solid var(--ln);border-radius:0 7px 0 0}
+#v-dynastie .dy-tree li:first-child::after{border-radius:7px 0 0 0}
+#v-dynastie .dy-tree ul::before{content:"";position:absolute;top:0;left:50%;height:18px;border-left:2px solid var(--ln)}
+#v-dynastie .dy-n{display:flex;flex-direction:column;align-items:center;gap:1px;width:136px;padding:6px 7px;background:var(--panel);border:1.5px solid var(--line);border-radius:10px;text-align:center;line-height:1.2;position:relative;z-index:1}
+#v-dynastie .dy-n b{font-size:14px}#v-dynastie .dy-n .pl{font-size:11px}
+#v-dynastie .dy-n small{font-size:11px;color:var(--muted)}
+#v-dynastie .dy-n i{font-size:11px;font-style:normal;color:var(--muted)}
+#v-dynastie .dy-n em{font-size:11px;font-style:normal;color:var(--acc);font-weight:500}
+#v-dynastie .dy-n.r{border-color:var(--dc);border-top-width:4px}
+#v-dynastie .dy-n.x{background:var(--panel2);border-color:var(--muted)}
+#v-dynastie .dy-n.g{border-style:dashed;background:transparent;width:auto;max-width:190px;cursor:default}
+#v-dynastie .dy-n.g span{font-weight:700;color:var(--muted);line-height:.6}
+#v-dynastie .dy-n.g small{font-style:italic}
+#v-dynastie button.dy-n:hover{box-shadow:0 3px 10px rgba(0,0,0,.12)}
+#v-dynastie .dy-n[aria-pressed="true"]{box-shadow:0 0 0 3px var(--dc)}
+#v-dynastie .dy-cp{display:flex;align-items:center;gap:4px;position:relative;z-index:1}
+#v-dynastie .dy-amp{font-weight:700;color:var(--muted)}
+#v-dynastie .dy-info{position:relative;margin-top:12px;border:1px solid var(--line);border-left:5px solid var(--c);border-radius:12px;padding:12px 40px 12px 16px;background:var(--panel)}
+#v-dynastie .dy-info.empty{border-left-color:var(--line);color:var(--muted);font-size:15px;padding-right:16px}
+#v-dynastie .dy-info>b{font:700 22px/1.15 var(--f-display);display:block}
+#v-dynastie .dy-info .t{font:500 12.5px var(--f-mono);color:var(--muted)}
+#v-dynastie .dy-info p{margin:6px 0 0}
+#v-dynastie .dy-info .dy-sp,#v-dynastie .dy-info .dy-par,#v-dynastie .dy-info .dy-no{font-size:15px;color:var(--muted)}
+#v-dynastie .dy-info .x{position:absolute;top:8px;right:10px;border:0;background:none;font-size:22px;line-height:1;color:var(--muted)}
+#v-dynastie .dy-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#v-dynastie .dy-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:6px 14px;font-size:15px;color:var(--ink);text-decoration:none}
+#v-dynastie .dy-btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+#v-dynastie .dy-btn:disabled{opacity:.45;cursor:default}
+#v-dynastie .dy-qz{max-width:760px}
+#v-dynastie .dy-qh{display:flex;justify-content:space-between;font:500 12px var(--f-mono);color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+#v-dynastie .dy-qq{font-size:16.5px;font-weight:400;margin:8px 0 12px}
+#v-dynastie .dy-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#v-dynastie .dy-opts button,#v-dynastie .dy-ord button,#v-dynastie .dy-pr button{text-align:left;font-size:16px;background:var(--panel2);border:1.5px solid var(--line);border-radius:10px;padding:9px 12px}
+#v-dynastie .dy-opts button:not(:disabled):hover,#v-dynastie .dy-ord button:not(:disabled):hover,#v-dynastie .dy-pr button:not(:disabled):hover{border-color:var(--acc)}
+#v-dynastie .dyz .ok{border-color:var(--ok)!important;background:var(--ok-soft)!important}
+#v-dynastie .dyz .bad{border-color:var(--bad)!important;background:var(--bad-soft)!important}
+#v-dynastie .dyz .warn{border-color:var(--warn)!important;background:var(--warn-soft)!important}
+#v-dynastie .dyz button:disabled{cursor:default;color:var(--ink)}
+#v-dynastie .dy-ord{display:grid;gap:8px}
+#v-dynastie .dy-ord button{display:flex;align-items:center;gap:10px}
+#v-dynastie .dy-ord .nr{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px dashed var(--muted);display:inline-flex;align-items:center;justify-content:center;font:700 14px var(--f-mono)}
+#v-dynastie .dy-ord button[aria-pressed="true"] .nr{border:0;background:var(--acc);color:#fff}
+#v-dynastie .dy-ordb{display:flex;gap:8px;margin-top:10px}
+#v-dynastie .dy-pr{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#v-dynastie .dy-pr>div{display:grid;gap:8px;align-content:start}
+#v-dynastie .dy-pr .l button[aria-pressed="true"]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
+#v-dynastie .dy-fb p{margin:12px 0 8px;font-size:15.5px}
+#v-dynastie .dy-fb p.ok b{color:var(--ok)}#v-dynastie .dy-fb p.bad b{color:var(--bad)}
+#v-dynastie .dy-fb p.ok,#v-dynastie .dy-fb p.bad{background:none!important;border:0!important}
+#v-dynastie .dy-res{text-align:center;padding:8px 0}
+#v-dynastie .dy-big{font:700 44px var(--f-display)}
+#v-dynastie .dy-res p{margin:4px 0 12px;color:var(--muted)}
+#v-dynastie .dy-gq:empty{display:none}
+#v-dynastie .dy-gq{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+#v-dynastie .dy-pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+#v-dynastie .dy-pager button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;text-align:left}
+#v-dynastie .dy-pager button:last-child{align-items:flex-end;text-align:right}
+#v-dynastie .dy-pager small{color:var(--muted);font-size:13px}
+#v-dynastie .dy-pager button:disabled{opacity:.4;cursor:default}
+@media (max-width:640px){#v-dynastie .dyz{padding:18px 12px 60px}#v-dynastie .dy-hero{flex-direction:column;align-items:flex-start}#v-dynastie .dy-opts,#v-dynastie .dy-pr{grid-template-columns:1fr}#v-dynastie .dy-sec{padding:14px}#v-dynastie .dy-n{width:128px}#v-dynastie .dy-hero .pic-l{--s:64px;width:64px;height:64px}}
+#v-dynastie .dy-tile .pic-m{--s:64px;width:64px;height:64px;border-radius:14px}
+#v-dynastie .dy-hero .pic-l{--s:88px;width:88px;height:88px;border-radius:18px}
+</style>
+<section id="v-dynastie" class="usv" hidden><div class="dyz" aria-live="polite"></div></section>
+<script>
+window.APPS = window.APPS || {};
+(function(){
+const P=(n,t,x,c)=>Object.assign({n,t,c:c||[]},x||{});
+const G=(n,c)=>({n,g:1,c:c||[]});
+const DYD=[
+/* ================= NA TRONIE POLSKIM ================= */
+{id:"piast",gr:"pl",n:"Piastowie",kraj:"Polska",y:"ok. 960–1138",e:["🦅","👑","🛡️"],c:"#b4232f",
+ lead:"Pierwsza dynastia Polski – twórcy państwa i Kościoła, którzy do 1138 r. rządzili całym krajem.",
+ pts:["Mieszko I przyjął **chrzest (966)** i podporządkował sobie większość ziem polskich.",
+  "Bolesław Chrobry uzyskał **arcybiskupstwo w Gnieźnie (1000)** i jako pierwszy koronował się na króla (1025).",
+  "Po kryzysie lat 30. XI w. Kazimierz Odnowiciel odbudował państwo i uczynił Kraków główną siedzibą władcy.",
+  "Bolesław Krzywousty w **testamencie (1138)** podzielił państwo między synów – zaczęło się rozbicie dzielnicowe."],
+ zt:"Związki z innymi dynastiami",
+ zw:["Dobrawa, żona Mieszka I, pochodziła z czeskiej dynastii Przemyślidów.",
+  "Rycheza, żona Mieszka II, była wnuczką cesarza Ottona II.",
+  "Maria Dobroniega, żona Kazimierza Odnowiciela, była córką Włodzimierza Wielkiego z dynastii Rurykowiczów."],
+ end:"Po 1138 r. Piastowie rządzili w dzielnicach, a z linii kujawskiej wyszli królowie zjednoczonej Polski. Na tronie krakowskim dynastia skończyła się wraz ze śmiercią Kazimierza Wielkiego (1370); ostatni Piast, książę legnicko-brzeski Jerzy Wilhelm, zmarł w 1675 r.",
+ tree:P("Mieszko I","książę ok. 960–992",{s:"Dobrawa (Przemyślidka)",to:"przem",pl:"mieszko-i",q:960,o:"Książę, który przyjął chrzest w 966 r. i dokumentem Dagome iudex oddał swoje państwo pod opiekę Stolicy Apostolskiej."},[
+  P("Bolesław I Chrobry","książę 992–1025, król 1025",{pl:"boleslaw-chrobry",q:992,o:"Władca, który gościł cesarza Ottona III na zjeździe gnieźnieńskim i jako pierwszy z dynastii koronował się na króla w 1025 r."},[
+   P("Mieszko II Lambert","król 1025–1031, książę 1032–1034",{s:"Rycheza (wnuczka cesarza Ottona II)",pl:"mieszko-ii",q:1025,o:"Drugi król z dynastii, który wskutek najazdów sąsiadów i buntu braci utracił koronę i część ziem; po jego śmierci państwo pogrążyło się w kryzysie."},[
+    P("Kazimierz I Odnowiciel","książę 1039–1058",{s:"Maria Dobroniega (Rurykowiczówna)",to:"ruryk",pl:"kazimierz-odnowiciel",q:1039,o:"Książę, który po najeździe czeskim i powstaniu ludowym odbudował państwo i uczynił Kraków główną siedzibą władcy."},[
+     P("Bolesław II Szczodry (Śmiały)","książę 1058–1076, król 1076–1079",{pl:"boleslaw-smialy",q:1058,o:"Król koronowany w 1076 r., stronnik papieża w sporze o inwestyturę, wygnany z kraju po skazaniu na śmierć biskupa krakowskiego Stanisława."}),
+     P("Władysław I Herman","książę 1079–1102",{pl:"wladyslaw-herman",q:1079,o:"Książę, który nie zabiegał o koronę, a faktyczne rządy oddał palatynowi Sieciechowi, co wywołało bunt jego synów."},[
+      P("Zbigniew","książę (zm. ok. 1113)",{}),
+      P("Bolesław III Krzywousty","książę 1102–1138",{pl:"boleslaw-krzywousty",q:1102,o:"Książę, który przyłączył Pomorze, obronił kraj przed najazdem cesarza Henryka V (1109) i w testamencie podzielił państwo między synów."},[
+       P("Władysław II Wygnaniec","książę senior 1138–1146",{to:"piast-rozb",q:1138,o:"Najstarszy syn i pierwszy princeps według testamentu ojca, wypędzony przez młodszych braci; protoplasta Piastów śląskich."}),
+       P("Bolesław IV Kędzierzawy","książę senior 1146–1173",{q:1146}),
+       P("Mieszko III Stary","książę senior od 1173 (z przerwami)",{q:1173}),
+       P("Henryk Sandomierski","książę sandomierski (zm. 1166)",{w:1,}),
+       P("Kazimierz II Sprawiedliwy","książę krakowski 1177–1194",{to:"piast-rozb",q:1177,o:"Najmłodszy syn Krzywoustego, który przejął Kraków wbrew zasadzie senioratu; od niego wywodzą się późniejsi królowie z linii kujawskiej."})
+      ])
+     ])
+    ])
+   ])
+  ])
+ ])},
+
+{id:"piast-rozb",gr:"pl",n:"Piastowie w okresie rozbicia dzielnicowego",kraj:"ziemie polskie",y:"1138–1370",e:["🧩","🏰","🦅"],c:"#c0553a",
+ lead:"Linie Piastów, które po 1138 r. rządziły w dzielnicach, a w końcu – z Kujaw – ponownie zjednoczyły królestwo.",
+ pts:["Testament Krzywoustego wprowadził **zasadę senioratu**; złamali ją już młodsi bracia, wypędzając Władysława Wygnańca (1146).",
+  "Z synów Krzywoustego wywodzą się linie: **śląska** (Władysław Wygnaniec), **wielkopolska** (Mieszko Stary) i **małopolsko-mazowiecka** (Kazimierz Sprawiedliwy).",
+  "Henryk Brodaty i Henryk Pobożny opanowali dużą część ziem polskich; ich plany przerwała śmierć Pobożnego w bitwie z Mongołami pod **Legnicą (1241)**.",
+  "Przemysł II koronował się w 1295 r., a Władysław Łokietek w 1320 r.; dzieło zjednoczenia dokończył Kazimierz Wielki."],
+ zt:"Związki z innymi dynastiami",
+ zw:["Elżbieta Łokietkówna poślubiła Karola Roberta z Andegawenów – dlatego po Kazimierzu Wielkim tron objął jej syn, Ludwik Węgierski.",
+  "Ryksa Elżbieta, córka Przemysła II, została żoną Wacława II z Przemyślidów, który w 1300 r. koronował się na króla Polski."],
+ end:"Kazimierz Wielki zmarł w 1370 r. bez syna; na mocy wcześniejszych układów tron objął jego siostrzeniec Ludwik Węgierski. Piastowie śląscy i mazowieccy rządzili w swoich księstwach jeszcze długo – ostatni z nich zmarł w 1675 r.",
+ tree:P("Bolesław III Krzywousty","książę 1102–1138",{to:"piast",pl:"boleslaw-krzywousty",q:1102},[
+  P("Władysław II Wygnaniec","linia śląska; senior 1138–1146",{q:1138},[
+   P("Bolesław I Wysoki","książę śląski 1163–1201",{w:1,},[
+    P("Henryk I Brodaty","książę śląski 1201–1238, krakowski od 1232",{s:"św. Jadwiga Śląska",q:1232,o:"Książę śląski, który opanował Kraków i znaczną część ziem polskich, popierając kolonizację na prawie niemieckim."},[
+     P("Henryk II Pobożny","książę śląski i krakowski 1238–1241",{q:1238,o:"Książę śląski i krakowski, który poległ w 1241 r. w bitwie z Mongołami pod Legnicą."},[
+      G("Henryk III Biały",[
+       P("Henryk IV Probus","książę wrocławski, krakowski 1288–1290",{q:1288,o:"Książę wrocławski, który opanował Kraków i dążył do korony, ale zmarł nagle w 1290 r., zapisując dzielnicę krakowską Przemysłowi II."})
+      ])
+     ])
+    ])
+   ])
+  ]),
+  P("Mieszko III Stary","linia wielkopolska; senior od 1173",{q:1173},[
+   G("Odon, Władysław Odonic, Przemysł I",[
+    P("Przemysł II","książę wielkopolski, król Polski 1295–1296",{pl:"przemysl-ii",q:1295,o:"Książę wielkopolski, który odzyskał Pomorze Gdańskie i w 1295 r. jako pierwszy od ponad 200 lat koronował się na króla Polski; wkrótce potem został zamordowany."},[
+     P("Ryksa Elżbieta","królowa Czech i Polski",{f:1,s:"Wacław II (Przemyślidzi)",to:"przem"})
+    ])
+   ])
+  ]),
+  P("Kazimierz II Sprawiedliwy","linia małopolska i mazowiecka; Kraków 1177–1194",{q:1177},[
+   P("Leszek Biały","książę krakowski (zm. 1227)",{q:1194,o:"Książę krakowski zabity w 1227 r. podczas zjazdu książąt w Gąsawie."},[
+    P("Bolesław V Wstydliwy","książę krakowski 1243–1279",{q:1243,o:"Książę krakowski i sandomierski, za którego panowania Mongołowie najeżdżali Małopolskę, a Kraków otrzymał prawo miejskie (1257)."})
+   ]),
+   P("Konrad I Mazowiecki","książę mazowiecki (zm. 1247)",{w:1,o:"Książę mazowiecki, który w 1226 r. sprowadził zakon krzyżacki do walki z Prusami i nadał mu ziemię chełmińską."},[
+    P("Kazimierz I Kujawski","książę kujawski (zm. 1267)",{w:1,},[
+     P("Władysław I Łokietek","król Polski 1320–1333",{pl:"wladyslaw-lokietek",q:1320,o:"Książę kujawski, który po latach walk zjednoczył Wielkopolskę i Małopolskę, w 1320 r. koronował się w Krakowie i walczył z Krzyżakami pod Płowcami."},[
+      P("Kazimierz III Wielki","król Polski 1333–1370",{pl:"kazimierz-wielki",q:1333,o:"Ostatni król z dynastii, który zawarł z Krzyżakami pokój w Kaliszu, przyłączył Ruś Halicką i założył Akademię Krakowską."}),
+      P("Elżbieta Łokietkówna","królowa Węgier",{f:1,s:"Karol Robert (Andegawenowie)",to:"andeg",o:"Córka króla Polski, żona władcy Węgier i matka Ludwika Węgierskiego, w którego imieniu rządziła Polską."})
+     ])
+    ])
+   ])
+  ])
+ ])},
+
+{id:"przem",gr:"pl",n:"Przemyślidzi",kraj:"Czechy",y:"IX w. – 1306",e:["🦁","🏰","⛏️"],c:"#7a3b8f",
+ lead:"Czeska dynastia, która przez ponad cztery stulecia rządziła Czechami, a na przełomie XIII i XIV w. także Polską.",
+ pts:["Dobrawa, córka Bolesława I Srogiego, poślubiła Mieszka I (965) – jej przybycie łączy się z **chrztem Polski (966)**.",
+  "Św. Wacław, zamordowany przez brata, stał się patronem Czech.",
+  "Wratysław II jako pierwszy otrzymał koronę królewską (1085); dziedziczną godność królewską uzyskał Przemysł Ottokar I (**Złota Bulla sycylijska, 1212**).",
+  "Przemysł Ottokar II zbudował rozległe władztwo, ale zginął w bitwie z Rudolfem Habsburgiem (1278).",
+  "Wacław II, bogaty dzięki srebru z Kutnej Hory, został **królem Polski (1300)**."],
+ zt:"Związki z Polską i innymi dynastiami",
+ zw:["Dobrawa była żoną Mieszka I.",
+  "Wacław II poślubił Ryksę Elżbietę, córkę Przemysła II, i koronował się w Gnieźnie.",
+  "Po wygaśnięciu dynastii prawa do polskiej korony przejęli Luksemburgowie – Jan Luksemburski tytułował się królem Polski do 1335 r."],
+ end:"Wacław III zginął zamordowany w Ołomuńcu w 1306 r. Tron czeski przeszedł na Luksemburgów: Jan Luksemburski poślubił jego siostrę Elżbietę.",
+ tree:P("Borzywoj I","książę Czech (zm. ok. 889)",{q:870,o:"Pierwszy historycznie poświadczony książę czeski, który według tradycji przyjął chrzest z rąk arcybiskupa Metodego."},[
+  P("Wratysław I","książę Czech (zm. 921)",{},[
+   P("św. Wacław","książę Czech (zm. 929 lub 935)",{q:921,o:"Książę zamordowany przez brata, czczony jako święty i patron Czech."}),
+   P("Bolesław I Srogi","książę Czech 935–972",{q:935,o:"Książę, który zdobył władzę, zabijając brata, a córkę wydał za księcia Polan."},[
+    P("Dobrawa","księżna Polan (zm. 977)",{f:1,s:"Mieszko I (Piastowie)",to:"piast",o:"Czeska księżniczka, która w 965 r. poślubiła księcia Polan; jej przybycie łączy się z chrztem Polski."}),
+    P("Bolesław II Pobożny","książę Czech 972–999",{q:972},[
+     G("kolejne pokolenia, m.in. Wratysław II – pierwszy król Czech (1085)",[
+      P("Przemysł Ottokar I","król Czech 1198–1230",{q:1198,o:"Władca, który uzyskał dla Czech dziedziczną godność królewską, potwierdzoną Złotą Bullą sycylijską (1212)."},[
+       P("Wacław I","król Czech 1230–1253",{q:1230},[
+        P("Przemysł Ottokar II","król Czech 1253–1278",{s:"Kunegunda Halicka",q:1253,o:"Król zwany „żelaznym i złotym”, który podporządkował sobie Austrię, ale zginął w bitwie z Rudolfem Habsburgiem w 1278 r."},[
+         P("Wacław II","król Czech 1278–1305, król Polski 1300–1305",{s:"1. Guta Habsburżanka; 2. Ryksa Elżbieta (Piastówna)",pl:"waclaw-ii",q:1278,o:"Król Czech, który dzięki srebru z Kutnej Hory opanował Kraków, a w 1300 r. koronował się w Gnieźnie na króla Polski."},[
+          P("Wacław III","król Czech i Polski 1305–1306",{q:1305,o:"Ostatni z dynastii; zginął zamordowany w Ołomuńcu w 1306 r., w drodze na wyprawę do Polski."}),
+          P("Elżbieta Przemyślidka","królowa Czech",{f:1,s:"Jan Luksemburski",o:"Córka Wacława II, przez której małżeństwo tron czeski przeszedł na Luksemburgów; matka cesarza Karola IV."})
+         ])
+        ])
+       ])
+      ])
+     ])
+    ])
+   ])
+  ])
+ ])},
+
+{id:"andeg",gr:"pl",n:"Andegawenowie",kraj:"Węgry i Polska",y:"1308–1399",e:["⚜️","👑","💍"],c:"#2c6e8f",
+ lead:"Węgierska gałąź francuskiego rodu, która po Piastach na krótko objęła tron polski i doprowadziła do unii z Litwą.",
+ pts:["Pochodzili z neapolitańskiej linii Andegawenów – bocznej gałęzi francuskich Kapetyngów.",
+  "Karol Robert umocnił władzę na Węgrzech i zawarł sojusz z Władysławem Łokietkiem, poślubiając jego córkę.",
+  "Ludwik Węgierski objął tron polski po Kazimierzu Wielkim (1370); w **przywileju koszyckim (1374)** zwolnił szlachtę z większości podatków w zamian za uznanie praw jego córek do tronu.",
+  "Jadwiga, koronowana na „króla” Polski (1384), poślubiła wielkiego księcia litewskiego Jagiełłę zgodnie z **unią w Krewie (1385)**."],
+ zt:"Związki z innymi dynastiami",
+ zw:["Matka Ludwika Węgierskiego, Elżbieta Łokietkówna, była siostrą Kazimierza Wielkiego.",
+  "Maria, siostra Jadwigi, została królową Węgier i żoną Zygmunta Luksemburskiego.",
+  "Jadwiga była pierwszą żoną Władysława Jagiełły."],
+ end:"Ludwik Węgierski nie miał synów. Maria zmarła w 1395 r., a Jadwiga w 1399 r., wkrótce po porodzie, bez żyjącego potomstwa. Na Węgrzech rządził dalej Zygmunt Luksemburski, w Polsce – Władysław Jagiełło.",
+ tree:P("Karol I Robert","król Węgier 1308–1342",{s:"Elżbieta Łokietkówna (Piastówna)",to:"piast-rozb",q:1308,o:"Król Węgier z rodu wywodzącego się z Neapolu, sojusznik i zięć Władysława Łokietka."},[
+  P("Ludwik Węgierski","król Węgier 1342–1382, król Polski 1370–1382",{s:"Elżbieta Bośniaczka",pl:"ludwik-wegierski",q:1342,o:"Król Węgier i Polski, który w 1374 r. wydał przywilej koszycki, aby zapewnić tron polski jednej ze swoich córek."},[
+   P("Maria","królowa Węgier 1382–1395",{f:1,s:"Zygmunt Luksemburski",q:1382,o:"Córka króla, która odziedziczyła tron Węgier; jej mąż z rodu Luksemburgów rządził tym krajem także po jej śmierci."}),
+   P("Jadwiga","król Polski 1384–1399",{f:1,s:"Władysław Jagiełło",to:"jag",pl:"jadwiga",q:1384,o:"Koronowana na „króla” Polski w 1384 r.; jej małżeństwo z wielkim księciem litewskim zapoczątkowało unię polsko-litewską, a jej zapis umożliwił odnowienie Akademii Krakowskiej."})
+  ])
+ ])},
+
+{id:"jag",gr:"pl",n:"Jagiellonowie",kraj:"Polska, Litwa, Czechy, Węgry",y:"1386–1572",e:["👑","⚔️","🤝"],c:"#a07d22",
+ lead:"Dynastia litewskiego pochodzenia, która w XV–XVI w. rządziła Polską i Litwą, a także Czechami i Węgrami.",
+ pts:["Władysław Jagiełło przyjął chrzest i poślubił Jadwigę (1386), zapoczątkowując unię polsko-litewską; w 1410 r. pokonał Krzyżaków pod **Grunwaldem**.",
+  "Kazimierz Jagiellończyk w wojnie trzynastoletniej odzyskał Pomorze Gdańskie (**II pokój toruński, 1466**).",
+  "Jego synowie objęli trony Czech i Węgier – Jagiellonowie władali na krótko od Bałtyku po Adriatyk.",
+  "Za Zygmunta Starego doszło do **hołdu pruskiego (1525)**, a Zygmunt August doprowadził do **unii lubelskiej (1569)**."],
+ zt:"Związki z innymi dynastiami",
+ zw:["Jadwiga z Andegawenów była pierwszą żoną Jagiełły.",
+  "Zofia, córka Kazimierza Jagiellończyka, była matką Albrechta Hohenzollerna – ostatniego wielkiego mistrza krzyżackiego i pierwszego księcia w Prusach.",
+  "Anna, córka Władysława II Jagiellończyka, poślubiła Ferdynanda Habsburga – dlatego po bitwie pod Mohaczem (1526) Czechy i Węgry przejęli Habsburgowie.",
+  "Katarzyna Jagiellonka była matką Zygmunta III Wazy."],
+ end:"Zygmunt August zmarł w 1572 r. bez potomstwa – wygasła męska linia dynastii, a w Polsce zaczęły się wolne elekcje. Jego siostra Anna Jagiellonka została w 1575 r. obrana „królem” razem z mężem, Stefanem Batorym.",
+ tree:P("Władysław II Jagiełło","wielki książę litewski od 1377, król Polski 1386–1434",{s:"1. Jadwiga Andegaweńska; 4. Zofia Holszańska",to:"andeg",pl:"wladyslaw-jagiello",q:1386,o:"Wielki książę litewski, który przyjął chrzest, poślubił królową Polski i dowodził zwycięską armią pod Grunwaldem."},[
+  P("Władysław III Warneńczyk","król Polski 1434–1444, król Węgier od 1440",{pl:"wladyslaw-warnenczyk",q:1434,o:"Król Polski i Węgier, który zginął w 1444 r. w bitwie z Turkami nad Morzem Czarnym."}),
+  P("Kazimierz IV Jagiellończyk","król Polski 1447–1492",{s:"Elżbieta Rakuszanka (Habsburżanka)",pl:"kazimierz-jagiellonczyk",q:1447,o:"Król, który wydał przywileje cerekwicko-nieszawskie i w wojnie trzynastoletniej odzyskał Pomorze Gdańskie; nazywany „ojcem królów”."},[
+   P("Władysław II Jagiellończyk","król Czech 1471–1516, król Węgier 1490–1516",{q:1471,o:"Najstarszy syn króla Polski, który zasiadł na tronach Czech i Węgier."},[
+    P("Ludwik II","król Czech i Węgier 1516–1526",{q:1516,o:"Król Czech i Węgier, który zginął w 1526 r. w przegranej bitwie z Turkami pod Mohaczem."}),
+    P("Anna (córka Władysława II)","królowa Czech i Węgier",{f:1,s:"Ferdynand I Habsburg",to:"habs"})
+   ]),
+   P("Jan I Olbracht","król Polski 1492–1501",{pl:"jan-olbracht",q:1492,o:"Król, który wydał statuty piotrkowskie (1496) ograniczające prawa mieszczan i chłopów, a w 1497 r. poniósł klęskę w wyprawie mołdawskiej."}),
+   P("Aleksander Jagiellończyk","wielki książę litewski od 1492, król Polski 1501–1506",{s:"Helena Iwanowna (Rurykowiczówna)",to:"ruryk",pl:"aleksander",q:1501,o:"Król, za którego panowania sejm w Radomiu uchwalił konstytucję Nihil novi (1505)."}),
+   P("Zygmunt I Stary","król Polski 1506–1548",{s:"2. Bona Sforza",pl:"zygmunt-stary",q:1506,o:"Król, który w 1525 r. przyjął hołd pruski od swojego siostrzeńca i przyłączył Mazowsze do Korony."},[
+    P("Zygmunt II August","król Polski 1548–1572",{s:"2. Barbara Radziwiłłówna",pl:"zygmunt-august",q:1548,o:"Ostatni król z dynastii w linii męskiej, który doprowadził do zawarcia unii lubelskiej (1569) i poparł ruch egzekucyjny."}),
+    P("Anna Jagiellonka","król Polski 1575–1586",{f:1,s:"Stefan Batory",q:1575,o:"Siostra ostatniego króla z dynastii, obrana w 1575 r. na tron razem z mężem, księciem Siedmiogrodu."}),
+    P("Katarzyna Jagiellonka","królowa Szwecji",{f:1,s:"Jan III Waza",to:"waza",o:"Córka Zygmunta Starego, żona króla Szwecji i matka Zygmunta III Wazy."})
+   ]),
+   P("Zofia","margrabina brandenburska",{f:1,s:"Fryderyk Hohenzollern (Ansbach)",to:"hohen",o:"Córka Kazimierza Jagiellończyka, matka Albrechta – ostatniego wielkiego mistrza krzyżackiego i pierwszego księcia w Prusach."})
+  ])
+ ])},
+
+{id:"waza",gr:"pl",n:"Wazowie",kraj:"Szwecja i Polska",y:"1523–1668",e:["🌾","⚓","👑"],c:"#1f5f8b",
+ lead:"Szwedzka dynastia, której jedna linia rządziła Szwecją, a druga Polską; spór między nimi doprowadził do wojen polsko-szwedzkich.",
+ pts:["Gustaw I Waza uniezależnił Szwecję od Danii (koniec **unii kalmarskiej**) i wprowadził w niej luteranizm.",
+  "Zygmunt III, syn Katarzyny Jagiellonki, został królem Polski (1587) i Szwecji (1592), ale jako katolik stracił tron szwedzki na rzecz stryja, Karola IX.",
+  "Pretensje polskich Wazów do Szwecji i rywalizacja o Inflanty przyniosły wojny polsko-szwedzkie, aż po **potop (1655–1660)**; w **pokoju w Oliwie (1660)** Jan Kazimierz zrzekł się praw do tronu szwedzkiego.",
+  "Gustaw II Adolf uczynił Szwecję mocarstwem i zginął pod Lützen (1632) w wojnie trzydziestoletniej."],
+ zt:"Związki z innymi dynastiami",
+ zw:["Zygmunt III był synem Katarzyny Jagiellonki – wnukiem Zygmunta Starego.",
+  "Obie żony Zygmunta III, Anna i Konstancja, były Habsburżankami.",
+  "Karol X Gustaw, który w 1655 r. najechał Rzeczpospolitą, był siostrzeńcem Gustawa II Adolfa."],
+ end:"Jan Kazimierz abdykował w 1668 r. i zmarł we Francji w 1672 r. bez potomstwa. W Szwecji linia Wazów skończyła się abdykacją królowej Krystyny (1654); tron objął jej kuzyn Karol X Gustaw z rodu Wittelsbachów.",
+ tree:P("Gustaw I Waza","król Szwecji 1523–1560",{q:1523,o:"Król, który wyprowadził Szwecję z unii kalmarskiej z Danią i wprowadził w niej luteranizm."},[
+  P("Jan III","król Szwecji 1568–1592",{s:"Katarzyna Jagiellonka",to:"jag",q:1568,o:"Król Szwecji, mąż Katarzyny Jagiellonki i ojciec pierwszego króla Polski z tej dynastii."},[
+   P("Zygmunt III Waza","król Polski 1587–1632, król Szwecji 1592–1599",{s:"Anna i Konstancja (Habsburżanki)",to:"habs",pl:"zygmunt-iii",q:1587,o:"Król Polski i Szwecji, który przeniósł stolicę z Krakowa do Warszawy i poparł unię brzeską (1596)."},[
+    P("Władysław IV Waza","król Polski 1632–1648",{pl:"wladyslaw-iv",q:1632,o:"Król, który jako królewicz został obrany carem Rosji, a w pokoju polanowskim (1634) zrzekł się praw do tronu moskiewskiego."}),
+    P("Jan II Kazimierz Waza","król Polski 1648–1668",{pl:"jan-kazimierz",q:1648,o:"Król panujący w czasie powstania Chmielnickiego i potopu szwedzkiego, który złożył śluby lwowskie i abdykował w 1668 r."})
+   ])
+  ]),
+  P("Karol IX","król Szwecji 1604–1611",{q:1604,o:"Najmłodszy syn założyciela dynastii, który odebrał tron szwedzki bratankowi – królowi Polski."},[
+   P("Gustaw II Adolf","król Szwecji 1611–1632",{q:1611,o:"Król Szwecji, który zajął Inflanty i porty pruskie, a zginął w bitwie pod Lützen w czasie wojny trzydziestoletniej."},[
+    P("Krystyna","królowa Szwecji 1632–1654",{f:1,q:1633,o:"Królowa Szwecji, która w 1654 r. abdykowała, przeszła na katolicyzm i zamieszkała w Rzymie."})
+   ]),
+   P("Katarzyna Wazówna","księżna Palatynatu",{f:1,s:"Jan Kazimierz z Palatynatu-Zweibrücken"},[
+    P("Karol X Gustaw","król Szwecji 1654–1660",{k:"x",q:1654,o:"Król Szwecji z rodu Wittelsbachów, który w 1655 r. najechał Rzeczpospolitą, rozpoczynając potop."})
+   ])
+  ])
+ ])},
+
+{id:"wettyn",gr:"pl",n:"Wettynowie (Sasi)",kraj:"Saksonia i Polska",y:"w Polsce 1697–1763",e:["💪","🏰","👑"],c:"#2f7d5b",
+ lead:"Saska dynastia elektorów, z której dwaj władcy panowali w Rzeczypospolitej – epokę tę nazywa się „czasami saskimi”.",
+ pts:["August II Mocny wygrał elekcję w 1697 r. z poparciem Rosji i Austrii, wcześniej przechodząc na katolicyzm.",
+  "Jego udział w **wojnie północnej** sprowadził na Rzeczpospolitą wojska szwedzkie i rosyjskie; Szwedzi osadzili na tronie Stanisława Leszczyńskiego (1704).",
+  "**Sejm niemy (1717)** ograniczył armię Rzeczypospolitej i jest uznawany za początek rosyjskiej kontroli nad państwem.",
+  "August III objął tron w wyniku **wojny o sukcesję polską (1733–1735)**; za jego rządów prawie żaden sejm nie doszedł do skutku.",
+  "Konstytucja 3 maja (1791) przewidywała po śmierci Stanisława Augusta tron dziedziczny dla Wettynów – elektora saskiego Fryderyka Augusta."],
+ zt:"Związki z innymi dynastiami i z Polską",
+ zw:["August III poślubił Habsburżankę Marię Józefę, córkę cesarza Józefa I.",
+  "Maria Józefa, córka Augusta III, była matką króla Francji Ludwika XVI.",
+  "Fryderyk August I, wnuk Augusta III, był księciem warszawskim (1807–1815)."],
+ end:"Po śmierci Augusta III (1763) Wettynowie stracili tron polski – królem wybrano Stanisława Augusta Poniatowskiego. W Saksonii rządzili do 1918 r.",
+ tree:P("August II Mocny","elektor Saksonii od 1694, król Polski 1697–1706 i 1709–1733",{pl:"august-ii",q:1697,o:"Elektor saski i król Polski, który wciągnął Rzeczpospolitą do wojny północnej i na kilka lat stracił tron na rzecz Stanisława Leszczyńskiego."},[
+  P("August III Sas","król Polski 1733–1763",{s:"Maria Józefa Habsburżanka",to:"habs",pl:"august-iii",q:1733,o:"Król, który objął tron w wyniku wojny o sukcesję polską; za jego panowania prawie żaden sejm nie doszedł do skutku."},[
+   P("Fryderyk Krystian","elektor Saksonii 1763",{q:1763},[
+    P("Fryderyk August I","król Saksonii 1806–1827, książę warszawski 1807–1815",{q:1807,o:"Władca saski, któremu Konstytucja 3 maja przeznaczała tron polski, a Napoleon powierzył Księstwo Warszawskie."})
+   ]),
+   P("Maria Józefa","delfina Francji",{f:1,s:"delfin Ludwik Ferdynand (Burbon)",o:"Córka Augusta III, żona następcy tronu Francji i matka Ludwika XVI."})
+  ])
+ ])},
+
+/* ================= DYNASTIE EUROPY ================= */
+{id:"karol",gr:"eu",n:"Karolingowie",kraj:"państwo Franków",y:"751–987",e:["👑","⚔️","✝️"],c:"#6a4c93",
+ lead:"Frankijska dynastia majordomów i królów, która w 800 r. odnowiła cesarstwo na Zachodzie.",
+ pts:["Karol Młot powstrzymał Arabów w bitwie pod **Poitiers (732)**.",
+  "Pepin Krótki odsunął od władzy Merowingów i z poparciem papieża został królem (751); w zamian przekazał papiestwu ziemie, z których powstało **Państwo Kościelne**.",
+  "Karol Wielki podbił Longobardów i Sasów, a w 800 r. przyjął w Rzymie **koronę cesarską**; jego dwór był ośrodkiem renesansu karolińskiego.",
+  "Wnukowie Karola podzielili imperium **traktatem w Verdun (843)** – z części wschodniej i zachodniej wyrosły później Niemcy i Francja."],
+ end:"We wschodniej części państwa dynastia wygasła w 911 r. (później władzę przejęli Ottonowie), w zachodniej – w 987 r., gdy królem wybrano Hugona Kapeta.",
+ tree:P("Karol Młot","majordom 717–741",{q:717,o:"Majordom królestwa Franków, który w 732 r. pokonał Arabów pod Poitiers."},[
+  P("Pepin Krótki","król Franków 751–768",{q:751,o:"Pierwszy król z dynastii, koronowany za zgodą papieża; przekazał papiestwu ziemie, z których powstało Państwo Kościelne."},[
+   P("Karol Wielki","król Franków 768–814, cesarz od 800",{q:768,o:"Król Franków i Longobardów, koronowany na cesarza w Rzymie w 800 r.; tworzył marchie na granicach i reformował pismo."},[
+    P("Ludwik Pobożny","cesarz 814–840",{q:814,o:"Jedyny dziedzic wielkiego cesarza, za którego panowania synowie walczyli ze sobą o podział państwa."},[
+     P("Lotar I","cesarz 840–855",{q:840,o:"Najstarszy wnuk Karola Wielkiego, który w podziale z 843 r. otrzymał tytuł cesarski i pas ziem od Fryzji po Italię."}),
+     P("Ludwik Niemiecki","król wschodniofrankijski 843–876",{q:843,o:"Wnuk Karola Wielkiego, który w 843 r. otrzymał wschodnią część państwa – zalążek przyszłych Niemiec."}),
+     P("Karol Łysy","król zachodniofrankijski 843–877, cesarz od 875",{q:844,o:"Wnuk Karola Wielkiego, który w 843 r. otrzymał zachodnią część państwa – zalążek przyszłej Francji."})
+    ])
+   ])
+  ])
+ ])},
+
+{id:"ruryk",gr:"eu",n:"Rurykowicze",kraj:"Ruś Kijowska, księstwa ruskie, Moskwa",y:"ok. 862–1598",e:["🛶","⛪","🐻"],c:"#8e3b3b",
+ lead:"Dynastia waregskiego pochodzenia, która rządziła Rusią Kijowską, księstwami ruskimi i Moskwą aż do końca XVI w.",
+ pts:["Według latopisu Ruryk objął władzę w Nowogrodzie (862); jego następcy przenieśli ośrodek państwa do Kijowa.",
+  "Włodzimierz I Wielki przyjął **chrzest z Bizancjum (988)**.",
+  "Po najeździe mongolskim (1237–1240) księstwa ruskie płaciły daninę **Złotej Ordzie**; wśród nich wyrosło Wielkie Księstwo Moskiewskie.",
+  "Iwan III zrzucił zwierzchnictwo Ordy (1480), a Iwan IV Groźny przyjął **tytuł cara (1547)**."],
+ zt:"Związki z Polską",
+ zw:["Maria Dobroniega, córka Włodzimierza Wielkiego, była żoną Kazimierza Odnowiciela.",
+  "Helena, córka Iwana III, była żoną Aleksandra Jagiellończyka.",
+  "Ruś Halicką, rządzoną wcześniej przez książąt z tej dynastii, przyłączył do Polski Kazimierz Wielki.",
+  "Dymitr Samozwaniec, popierany przez polskich magnatów, podawał się za zmarłego syna Iwana IV i w 1605 r. zajął Moskwę."],
+ end:"Car Fiodor I zmarł bezpotomnie w 1598 r. W Rosji nastał okres smuty – walk o tron i interwencji polskiej – zakończony wyborem Michała Romanowa (1613).",
+ tree:P("Ruryk","książę Nowogrodu (zm. 879)",{q:862,o:"Według latopisu wódz Waregów powołany na księcia do Nowogrodu – legendarny założyciel dynastii."},[
+  P("Igor","książę kijowski 912–945",{s:"św. Olga",q:912},[
+   P("Światosław I","książę kijowski 945–972",{q:945,o:"Książę kijowski, który rozbił państwo Chazarów i prowadził wyprawy przeciw Bułgarom i Bizancjum."},[
+    P("Włodzimierz I Wielki","wielki książę kijowski 980–1015",{q:980,o:"Książę kijowski, który w 988 r. przyjął chrzest z Bizancjum i poślubił siostrę cesarza."},[
+     P("Jarosław Mądry","wielki książę kijowski 1019–1054",{q:1019,o:"Książę kijowski, za którego spisano pierwszy zbiór praw ruskich (Ruska Prawda), a jego córki wydano za królów Francji, Węgier i Norwegii."},[
+      G("kolejne pokolenia, m.in. Włodzimierz Monomach",[
+       P("Aleksander Newski","wielki książę włodzimierski 1252–1263",{q:1252,o:"Książę nowogrodzki, który pokonał Szwedów nad Newą (1240) i rycerzy zakonnych na lodzie jeziora Pejpus (1242)."},[
+        P("Daniel","pierwszy książę moskiewski (zm. 1303)",{w:1,},[
+         P("Iwan I Kalita","wielki książę moskiewski 1325–1340",{q:1325,o:"Książę moskiewski, który zbierał dla Złotej Ordy daninę z innych księstw ruskich i sprowadził do Moskwy metropolitę."},[
+          G("Iwan II",[
+           P("Dymitr Doński","wielki książę moskiewski 1359–1389",{q:1359,o:"Wielki książę moskiewski, który w 1380 r. pokonał Tatarów na Kulikowym Polu."},[
+            G("Wasyl I, Wasyl II",[
+             P("Iwan III Wielki","wielki książę moskiewski 1462–1505",{s:"Zofia Paleolog",q:1462,o:"Władca, który podporządkował Moskwie Nowogród, w 1480 r. zrzucił zwierzchnictwo Złotej Ordy i przyjął herb dwugłowego orła."},[
+              P("Wasyl III","wielki książę moskiewski 1505–1533",{q:1505,o:"Wielki książę moskiewski, który w 1514 r. zdobył Smoleńsk, ale w tym samym roku przegrał bitwę pod Orszą."},[
+               P("Iwan IV Groźny","wielki książę od 1533, car 1547–1584",{q:1533,o:"Pierwszy władca koronowany na cara (1547), który podbił Kazań i Astrachań, a w kraju wprowadził terror opriczniny."},[
+                P("Fiodor I","car 1584–1598",{q:1584,o:"Ostatni car z dynastii; w jego imieniu rządził szwagier Borys Godunow."}),
+                P("Dymitr","carewicz (zm. 1591)",{o:"Najmłodszy syn cara, który zginął jako dziecko w Ugliczu; po latach kilku samozwańców podawało się za niego."})
+               ])
+              ]),
+              P("Helena Iwanowna","królowa Polski",{f:1,s:"Aleksander Jagiellończyk",to:"jag"})
+             ])
+            ])
+           ])
+          ])
+         ])
+        ])
+       ])
+      ])
+     ]),
+     P("Maria Dobroniega","księżna polska",{f:1,s:"Kazimierz Odnowiciel (Piastowie)",to:"piast"})
+    ])
+   ])
+  ])
+ ])},
+
+{id:"kapet",gr:"eu",n:"Kapetyngowie i Walezjusze",kraj:"Francja",y:"987–1589",e:["⚜️","🏰","👑"],c:"#2c5f93",
+ lead:"Francuska dynastia, która w kolejnych liniach rządziła Francją przez osiem stuleci; tu linia główna i Walezjusze.",
+ pts:["Hugo Kapet został wybrany na króla w 987 r., po wygaśnięciu Karolingów; władza pierwszych Kapetyngów sięgała niewiele dalej niż okolice Paryża.",
+  "Ludwik IX Święty poprowadził dwie wyprawy krzyżowe i zmarł pod Tunisem (1270).",
+  "Filip IV Piękny zwołał pierwsze **Stany Generalne (1302)**, rozwiązał zakon templariuszy i doprowadził do przeniesienia papiestwa do **Awinionu**.",
+  "Wygaśnięcie linii głównej (1328) i spór o tron między Walezjuszami a angielskim Edwardem III wywołały **wojnę stuletnią (1337–1453)**.",
+  "Za Walezjuszów Francja toczyła wojny włoskie z Habsburgami i wojny religijne, z **nocą św. Bartłomieja (1572)**."],
+ zt:"Związki z Polską",
+ zw:["Henryk Walezy, brat Karola IX, był pierwszym królem elekcyjnym Polski (1573–1574) i zaprzysiągł artykuły henrykowskie; po roku uciekł do Francji, by objąć tron po bracie.",
+  "Andegawenowie węgierscy, którzy panowali w Polsce, wywodzili się od Kapetyngów – od Karola Andegaweńskiego, brata Ludwika IX."],
+ end:"Henryk III (Walezy) zginął zamordowany w 1589 r. bez potomstwa. Tron objął jego daleki krewny Henryk IV z Burbonów – kolejnej linii Kapetyngów.",
+ tree:P("Hugo Kapet","król Francji 987–996",{q:987,o:"Hrabia paryski, którego w 987 r. wybrano na króla, gdy wygaśli Karolingowie."},[
+  G("kolejne pokolenia, m.in. Filip II August",[
+   P("Ludwik IX Święty","król Francji 1226–1270",{q:1226,o:"Król kanonizowany przez Kościół, który poprowadził dwie wyprawy krzyżowe i zmarł w czasie drugiej z nich pod Tunisem."},[
+    P("Filip III Śmiały","król Francji 1270–1285",{q:1270},[
+     P("Filip IV Piękny","król Francji 1285–1314",{q:1285,o:"Król, który zwołał pierwsze Stany Generalne, rozwiązał zakon templariuszy i podporządkował sobie papiestwo, przenosząc je do Awinionu."},[
+      P("Ludwik X","król Francji 1314–1316",{q:1314}),
+      P("Filip V","król Francji 1316–1322",{q:1316}),
+      P("Karol IV Piękny","król Francji 1322–1328",{q:1322,o:"Ostatni król z linii głównej dynastii; po jego śmierci w 1328 r. tron objął kuzyn z linii Walezjuszów."}),
+      P("Izabela Francuska","królowa Anglii",{f:1,s:"Edward II (Plantageneci)",to:"plant",o:"Córka króla Francji i żona króla Anglii, przez którą jej syn Edward III zgłosił prawa do tronu francuskiego."})
+     ]),
+     P("Karol Walezjusz","hrabia Valois (zm. 1325)",{},[
+      P("Filip VI Walezjusz","król Francji 1328–1350",{q:1328,o:"Pierwszy król z linii Walezjuszów, za którego panowania wybuchła wojna stuletnia, a Francuzi przegrali bitwę pod Crécy."},[
+       P("Jan II Dobry","król Francji 1350–1364",{q:1350,o:"Król Francji, który dostał się do angielskiej niewoli po bitwie pod Poitiers (1356)."},[
+        P("Karol V Mądry","król Francji 1364–1380",{q:1364},[
+         P("Karol VI","król Francji 1380–1422",{q:1380},[
+          P("Karol VII","król Francji 1422–1461",{q:1422,o:"Król koronowany w Reims w 1429 r. dzięki zwycięstwom Joanny d’Arc; za jego panowania Francja wygrała wojnę stuletnią."})
+         ]),
+         P("Ludwik Orleański","książę Orleanu (zm. 1407)",{},[
+          G("linia Walezjuszów-Angoulême",[
+           P("Franciszek I","król Francji 1515–1547",{q:1515,o:"Król Francji, rywal cesarza Karola V w wojnach włoskich, który dostał się do niewoli pod Pawią (1525); mecenas Leonarda da Vinci."},[
+            P("Henryk II","król Francji 1547–1559",{s:"Katarzyna Medycejska",q:1547},[
+             P("Franciszek II","król Francji 1559–1560",{s:"Maria Stuart",q:1559}),
+             P("Karol IX","król Francji 1560–1574",{q:1560,o:"Król Francji, za którego panowania doszło do rzezi hugenotów w noc św. Bartłomieja (1572); starszy brat króla obranego w Polsce."}),
+             P("Henryk III (Henryk Walezy)","król Polski 1573–1574, król Francji 1574–1589",{pl:"henryk-walezy",q:1574,o:"Pierwszy król elekcyjny Polski, który zaprzysiągł artykuły ograniczające władzę monarchy, a po roku potajemnie wyjechał do Francji."}),
+             P("Małgorzata","królowa Francji i Nawarry",{f:1,s:"Henryk IV Burbon"})
+            ])
+           ])
+          ])
+         ])
+        ])
+       ])
+      ])
+     ])
+    ])
+   ])
+  ])
+ ])},
+
+{id:"plant",gr:"eu",n:"Plantageneci, Lancasterowie i Yorkowie",kraj:"Anglia",y:"1154–1485",e:["🦁","🌹","⚔️"],c:"#9b2335",
+ lead:"Dynastia z Andegawenii, która rządziła Anglią przez ponad trzy stulecia; jej dwie linie – Lancasterowie i Yorkowie – walczyły o tron w wojnie Dwóch Róż.",
+ pts:["Henryk II władał Anglią i połową Francji – częścią tych ziem dzięki małżeństwu z Eleonorą Akwitańską.",
+  "Ryszard Lwie Serce dowodził **III wyprawą krzyżową**; jego brat Jan bez Ziemi stracił Normandię i musiał wydać **Wielką kartę swobód (1215)**.",
+  "Za Edwarda I zebrał się parlament modelowy (1295); Edward III, wnuk Filipa IV Pięknego, zgłosił prawa do korony Francji i rozpoczął **wojnę stuletnią**.",
+  "**Wojna Dwóch Róż (1455–1485)** między Lancasterami (czerwona róża) i Yorkami (biała róża) zakończyła się zwycięstwem Henryka Tudora pod Bosworth."],
+ end:"Ryszard III zginął pod Bosworth (1485). Zwycięzca, Henryk VII Tudor, potomek Lancasterów po kądzieli, poślubił Elżbietę York i połączył roszczenia obu linii – stąd róża Tudorów.",
+ tree:P("Henryk II","król Anglii 1154–1189",{s:"Eleonora Akwitańska",q:1154,o:"Hrabia Andegawenii, który jako król Anglii władał też rozległymi ziemiami we Francji; jego rycerze zamordowali arcybiskupa Tomasza Becketa."},[
+  P("Ryszard I Lwie Serce","król Anglii 1189–1199",{q:1189,o:"Król, który większość panowania spędził poza Anglią – na III wyprawie krzyżowej i w niewoli cesarza."}),
+  P("Jan bez Ziemi","król Anglii 1199–1216",{q:1199,o:"Król, który stracił Normandię na rzecz Francji i w 1215 r. pod naciskiem baronów wydał Wielką kartę swobód."},[
+   P("Henryk III","król Anglii 1216–1272",{q:1216,o:"Król, przeciw któremu zbuntowali się baronowie Szymona de Montfort; w czasie tego konfliktu zwołano parlament z udziałem przedstawicieli miast (1265)."},[
+    P("Edward I","król Anglii 1272–1307",{q:1272,o:"Król, który podbił Walię, walczył ze Szkotami i zwołał parlament modelowy (1295)."},[
+     P("Edward II","król Anglii 1307–1327",{s:"Izabela Francuska (Kapetyngówna)",to:"kapet",q:1307,o:"Król pokonany przez Szkotów pod Bannockburn, obalony w spisku żony i jej faworyta."},[
+      P("Edward III","król Anglii 1327–1377",{q:1327,o:"Król, który jako wnuk Filipa IV Pięknego zażądał korony Francji, rozpoczynając wojnę stuletnią; zwycięzca spod Crécy."},[
+       P("Edward, Czarny Książę","książę Walii (zm. 1376)",{o:"Najstarszy syn króla, zwycięzca spod Poitiers (1356), który zmarł przed ojcem."},[
+        P("Ryszard II","król Anglii 1377–1399",{q:1377,o:"Król, za którego panowania wybuchło powstanie Wata Tylera, a który w 1399 r. został obalony przez kuzyna."})
+       ]),
+       P("Jan z Gandawy","książę Lancaster (zm. 1399)",{},[
+        P("Henryk IV","król Anglii 1399–1413",{q:1399,o:"Pierwszy król z linii Lancasterów, który w 1399 r. obalił swojego kuzyna."},[
+         P("Henryk V","król Anglii 1413–1422",{q:1413,o:"Król, który rozbił Francuzów pod Azincourt (1415) i w traktacie w Troyes uzyskał prawo do korony Francji."},[
+          P("Henryk VI","król Anglii 1422–1461 i 1470–1471",{q:1422,o:"Król z linii Lancasterów, który utracił niemal wszystkie posiadłości we Francji, a potem tron w wojnie Dwóch Róż."})
+         ])
+        ]),
+        G("Beaufortowie (do Małgorzaty Beaufort)",[
+         P("Henryk VII Tudor","król Anglii 1485–1509",{k:"x",s:"Elżbieta York",q:1485,o:"Zwycięzca spod Bosworth (1485), założyciel nowej dynastii, który połączył dziedzictwo Lancasterów i Yorków."})
+        ])
+       ]),
+       P("Edmund z Langley","książę Yorku (zm. 1402)",{},[
+        G("Ryszard, hrabia Cambridge",[
+         P("Ryszard, książę Yorku","(zm. 1460)",{o:"Możnowładca, który rozpoczął walkę o tron z Henrykiem VI i zginął pod Wakefield (1460)."},[
+          P("Edward IV","król Anglii 1461–1470 i 1471–1483",{q:1461,o:"Pierwszy król z linii Yorków, który dwukrotnie odebrał tron Henrykowi VI."},[
+           P("Elżbieta York","królowa Anglii",{f:1,s:"Henryk VII Tudor"})
+          ]),
+          P("Ryszard III","król Anglii 1483–1485",{q:1483,o:"Ostatni król z dynastii, podejrzewany o zgładzenie bratanków w Tower; zginął pod Bosworth (1485)."})
+         ])
+        ])
+       ])
+      ])
+     ])
+    ])
+   ])
+  ])
+ ])},
+
+{id:"habs",gr:"eu",n:"Habsburgowie",kraj:"Austria, Hiszpania, Rzesza, Czechy, Węgry",y:"1273–1918",e:["🦅","💍","👑"],c:"#5a4fa0",
+ lead:"Dynastia, która dzięki małżeństwom zbudowała imperium od Hiszpanii po Węgry; od 1438 r. niemal nieprzerwanie dawała Rzeszy cesarzy.",
+ pts:["Rudolf I pokonał Przemysła Ottokara II (1278) i przejął Austrię – odtąd główne władztwo rodu.",
+  "Dzięki małżeństwom Maksymiliana I i jego syna Filipa Habsburgowie zyskali Niderlandy i Hiszpanię, a po bitwie pod Mohaczem (1526) – **Czechy i Węgry**.",
+  "Karol V władał imperium, „nad którym nie zachodziło słońce”; po jego abdykacji (1556) ród podzielił się na **linię hiszpańską** i **austriacką**.",
+  "Austriaccy Habsburgowie przewodzili katolikom w **wojnie trzydziestoletniej**; w 1683 r. ich stolicę przed Turkami uratowała odsiecz Jana III Sobieskiego.",
+  "Maria Teresa wzięła udział w **I rozbiorze Polski (1772)**; Franciszek Józef I rządził monarchią austro-węgierską aż do 1916 r."],
+ zt:"Związki z Polską",
+ zw:["Na zjeździe wiedeńskim (1515) Maksymilian I i Jagiellonowie ustalili małżeństwa, które dały Habsburgom prawa do Czech i Węgier.",
+  "Habsburżankami były żony Zygmunta III Wazy i Augusta III; Habsburgowie wielokrotnie kandydowali w wolnych elekcjach.",
+  "Austria uczestniczyła w I i III rozbiorze; Galicja, która należała do monarchii od 1772 r., uzyskała w latach 60. XIX w. autonomię."],
+ end:"Linia hiszpańska wygasła w 1700 r., co wywołało wojnę o sukcesję hiszpańską. W Austrii ród kontynuowali potomkowie Marii Teresy i Franciszka Lotaryńskiego (Habsburgowie-Lotaryńscy), którzy rządzili do upadku monarchii w 1918 r.",
+ tree:P("Rudolf I","król niemiecki 1273–1291",{q:1273,o:"Pierwszy król niemiecki z dynastii, który pokonał Przemysła Ottokara II i uczynił Austrię ośrodkiem władzy rodu."},[
+  G("kolejne pokolenia",[
+   P("Fryderyk III","cesarz 1452–1493",{q:1452},[
+    P("Maksymilian I","cesarz 1493–1519",{s:"Maria Burgundzka",q:1493,o:"Cesarz, który przez małżeństwo zdobył Niderlandy, a na zjeździe wiedeńskim (1515) uzgodnił z Jagiellonami związki małżeńskie, które dały jego rodowi Czechy i Węgry."},[
+     P("Filip I Piękny","król Kastylii 1506",{w:1,s:"Joanna Szalona",o:"Syn cesarza, który przez małżeństwo z dziedziczką Kastylii i Aragonii zapewnił swoim synom Hiszpanię."},[
+      P("Karol V","król Hiszpanii 1516–1556, cesarz 1519–1556",{q:1516,o:"Władca Hiszpanii, Niderlandów i Rzeszy, przeciwnik Lutra na sejmie w Wormacji (1521) i Franciszka I w wojnach włoskich; abdykował w 1556 r."},[
+       P("Filip II","król Hiszpanii 1556–1598",{q:1556,o:"Król Hiszpanii, przeciw któremu zbuntowały się Niderlandy i którego Wielka Armada przegrała z Anglią (1588)."},[
+        G("Filip III, Filip IV",[
+         P("Karol II","król Hiszpanii 1665–1700",{q:1665,o:"Ostatni hiszpański władca z dynastii; jego bezpotomna śmierć wywołała wojnę o sukcesję hiszpańską."})
+        ])
+       ])
+      ]),
+      P("Ferdynand I","król Czech i Węgier od 1526, cesarz 1556–1564",{s:"Anna (córka Władysława II Jagiellończyka)",to:"jag",q:1526,o:"Brat Karola V, który po śmierci szwagra pod Mohaczem przejął Czechy i Węgry."},[
+       G("Karol II Styryjski",[
+        P("Ferdynand II","cesarz 1619–1637",{q:1619,o:"Cesarz, którego kontrreformacja w Czechach doprowadziła do wybuchu wojny trzydziestoletniej; szwagier Zygmunta III Wazy."},[
+         G("Ferdynand III",[
+          P("Leopold I","cesarz 1658–1705",{q:1658,o:"Cesarz, którego stolicę oblężoną przez Turków uratowała w 1683 r. odsiecz Jana III Sobieskiego."},[
+           P("Karol VI","cesarz 1711–1740",{q:1711,o:"Ostatni męski potomek rodu, który sankcją pragmatyczną (1713) zapewnił dziedzictwo córce."},[
+            P("Maria Teresa","władczyni monarchii habsburskiej 1740–1780",{f:1,s:"Franciszek I Lotaryński (cesarz)",q:1740,o:"Władczyni, która obroniła dziedzictwo w wojnie o sukcesję austriacką, przeprowadziła reformy oświeceniowe i wzięła udział w I rozbiorze Polski."},[
+             P("Józef II","cesarz 1765–1790",{q:1765,o:"Syn i współregent wielkiej monarchini, zwolennik absolutyzmu oświeconego, który wydał patent tolerancyjny i zniósł poddaństwo osobiste chłopów."}),
+             P("Leopold II","cesarz 1790–1792",{q:1790},[
+              P("Franciszek II (I)","cesarz rzymski 1792–1806, cesarz Austrii 1804–1835",{q:1792,o:"Ostatni cesarz rzymski, który w 1806 r. rozwiązał Rzeszę, a jako cesarz Austrii współtworzył Święte Przymierze."},[
+               G("arcyksiążę Franciszek Karol",[
+                P("Franciszek Józef I","cesarz Austrii 1848–1916",{s:"Elżbieta Bawarska (Sissi)",q:1848,o:"Cesarz, który rządził niemal 70 lat, zgodził się na powstanie Austro-Węgier (1867) i autonomię Galicji, a w 1914 r. wypowiedział wojnę Serbii."})
+               ])
+              ])
+             ]),
+             P("Maria Antonina","królowa Francji",{f:1,s:"Ludwik XVI",o:"Córka cesarzowej, królowa Francji stracona na gilotynie w 1793 r."})
+            ])
+           ])
+          ])
+         ])
+        ])
+       ])
+      ])
+     ])
+    ])
+   ])
+  ])
+ ])},
+
+{id:"hohen",gr:"eu",n:"Hohenzollernowie",kraj:"Brandenburgia, Prusy, Niemcy",y:"1415–1918",e:["🦅","⚔️","🪖"],c:"#3f4b5c",
+ lead:"Ród z Frankonii, który z elektorów brandenburskich stał się królami Prus i cesarzami Niemiec.",
+ pts:["Fryderyk I otrzymał w 1415 r. Brandenburgię i godność elektora.",
+  "Albrecht, wielki mistrz krzyżacki, zsekularyzował zakon i złożył **hołd pruski (1525)**; w 1618 r. Prusy Książęce odziedziczyli elektorzy brandenburscy.",
+  "Wielki Elektor uzyskał w **traktatach welawsko-bydgoskich (1657)** zwolnienie Prus z zależności od Polski; jego syn koronował się na króla w Prusach (1701).",
+  "Fryderyk II Wielki zdobył Śląsk i współtworzył **I rozbiór Polski (1772)**; Prusy wzięły udział we wszystkich trzech rozbiorach.",
+  "Wilhelm I został w 1871 r. **cesarzem zjednoczonych Niemiec**; jego wnuk Wilhelm II abdykował w 1918 r."],
+ zt:"Związki z Polską",
+ zw:["Zofia, matka Albrechta, była córką Kazimierza Jagiellończyka – Albrecht złożył hołd swojemu wujowi, Zygmuntowi Staremu.",
+  "Prusy Książęce pozostawały lennem Polski do traktatów welawsko-bydgoskich (1657).",
+  "Prusy zajęły w rozbiorach m.in. Pomorze Gdańskie, Wielkopolskę i Warszawę; w XIX w. prowadziły germanizację (Kulturkampf, rugi pruskie)."],
+ end:"Wilhelm II abdykował w listopadzie 1918 r., po klęsce Niemiec w I wojnie światowej i wybuchu rewolucji; Niemcy stały się republiką.",
+ tree:P("Fryderyk I (elektor)","elektor brandenburski 1415–1440",{q:1415,o:"Burgrabia Norymbergi, który w 1415 r. otrzymał od cesarza Brandenburgię i godność elektora."},[
+  P("Albrecht Achilles","elektor brandenburski 1470–1486",{q:1470},[
+   P("Jan Cicero","elektor 1486–1499",{q:1486},[
+    G("Joachim I, Joachim II, Jan Jerzy, Joachim Fryderyk",[
+     P("Jan Zygmunt","elektor 1608–1619",{s:"Anna Pruska (wnuczka Albrechta)",q:1608,o:"Elektor brandenburski, który przez małżeństwo odziedziczył w 1618 r. Prusy Książęce i połączył je z Brandenburgią."},[
+      P("Jerzy Wilhelm","elektor 1619–1640",{q:1619},[
+       P("Fryderyk Wilhelm, Wielki Elektor","elektor 1640–1688",{q:1640,o:"Elektor, który w czasie potopu zmieniał strony, a w traktatach welawsko-bydgoskich (1657) uzyskał suwerenność Prus Książęcych."},[
+        P("Fryderyk I (król w Prusach)","elektor od 1688, król w Prusach 1701–1713",{q:1688,o:"Elektor, który w 1701 r. koronował się w Królewcu na króla w Prusach."},[
+         P("Fryderyk Wilhelm I","król w Prusach 1713–1740",{q:1713,o:"„Król-sierżant”, który rozbudował armię i oszczędną administrację państwa."},[
+          P("Fryderyk II Wielki","król Prus 1740–1786",{q:1740,o:"Król, który zabrał Austrii Śląsk, był przykładem absolutyzmu oświeconego i współtworzył I rozbiór Polski."}),
+          P("August Wilhelm","książę pruski (zm. 1758)",{},[
+           P("Fryderyk Wilhelm II","król Prus 1786–1797",{q:1786,o:"Król Prus, który zawarł przymierze z Rzecząpospolitą (1790), a potem wziął udział w II i III rozbiorze."},[
+            P("Fryderyk Wilhelm III","król Prus 1797–1840",{q:1797,o:"Król Prus pokonany przez Napoleona pod Jeną (1806), a później jeden z twórców Świętego Przymierza."},[
+             P("Wilhelm I","król Prus 1861–1888, cesarz niemiecki od 1871",{q:1861,o:"Król Prus, który z kanclerzem Bismarckiem zjednoczył Niemcy i w 1871 r. został ogłoszony cesarzem w Wersalu."},[
+              P("Fryderyk III","cesarz niemiecki 1888",{q:1888},[
+               P("Wilhelm II","cesarz niemiecki 1888–1918",{q:1889,o:"Ostatni cesarz niemiecki, który odsunął Bismarcka, prowadził „politykę światową” i abdykował w 1918 r."})
+              ])
+             ])
+            ])
+           ])
+          ])
+         ])
+        ])
+       ])
+      ])
+     ])
+    ])
+   ]),
+   P("Fryderyk (Ansbach)","margrabia Ansbach (zm. 1536)",{w:1,s:"Zofia Jagiellonka",to:"jag"},[
+    P("Albrecht","wielki mistrz krzyżacki 1511–1525, książę w Prusach 1525–1568",{q:1525,o:"Ostatni wielki mistrz zakonu krzyżackiego w Prusach, który przyjął luteranizm i w 1525 r. złożył w Krakowie hołd królowi Polski."},[
+     P("Albrecht Fryderyk","książę w Prusach 1568–1618",{q:1568},[
+      P("Anna Pruska","elektorowa brandenburska",{f:1,s:"Jan Zygmunt",o:"Wnuczka pierwszego księcia w Prusach, przez której małżeństwo Prusy Książęce przypadły elektorom brandenburskim."})
+     ])
+    ])
+   ])
+  ])
+ ])},
+
+{id:"roman",gr:"eu",n:"Romanowowie",kraj:"Rosja",y:"1613–1917",e:["🦅","❄️","👑"],c:"#7a5a1f",
+ lead:"Dynastia, która objęła tron po smucie i przez trzy stulecia rządziła Rosją – od carów moskiewskich po cesarzy imperium.",
+ pts:["Sobór ziemski wybrał w 1613 r. na cara Michała Romanowa – zakończyło to smutę i interwencję polską w Moskwie.",
+  "Piotr I Wielki zmodernizował państwo na wzór zachodni, zbudował Petersburg i po wygranej wojnie północnej przyjął **tytuł imperatora (1721)**.",
+  "Katarzyna II Wielka, niemiecka księżniczka z pochodzenia, poszerzyła imperium o Krym i ziemie Rzeczypospolitej w **trzech rozbiorach**.",
+  "Aleksander I pokonał Napoleona i jako król Polski nadał Królestwu Polskiemu konstytucję (1815); jego następcy stłumili **powstanie listopadowe** i **styczniowe**.",
+  "Mikołaj II abdykował po **rewolucji lutowej (1917)**; w 1918 r. bolszewicy zamordowali go wraz z rodziną."],
+ zt:"Związki z Polską",
+ zw:["Rozejm andruszowski (1667) dał Rosji Smoleńszczyznę i lewobrzeżną Ukrainę z Kijowem.",
+  "Od czasów Piotra I Rosja wpływała na polskie elekcje i sprawy wewnętrzne Rzeczypospolitej.",
+  "Aleksander I i Mikołaj I byli jednocześnie królami Polski (Królestwa Polskiego); sejm zdetronizował Mikołaja I w 1831 r.",
+  "Wielki książę Konstanty, brat Aleksandra I, dowodził wojskiem Królestwa Polskiego – atak na Belweder w noc listopadową był wymierzony w niego."],
+ end:"Mikołaj II abdykował w marcu 1917 r. Rodzinę carską zamordowano w Jekaterynburgu w lipcu 1918 r.",
+ tree:P("Michał I","car 1613–1645",{q:1613,o:"Pierwszy car z dynastii, wybrany przez sobór ziemski po okresie smuty."},[
+  P("Aleksy I","car 1645–1676",{q:1645,o:"Car, który poparł powstanie kozackie (ugoda perejasławska, 1654) i odebrał Rzeczypospolitej Kijów i lewobrzeżną Ukrainę."},[
+   P("Piotr I Wielki","car od 1682, imperator 1721–1725",{s:"2. Katarzyna I",q:1682,o:"Car, który zbudował nową stolicę nad Bałtykiem, pokonał Szwedów pod Połtawą (1709) i przyjął tytuł imperatora."},[
+    P("Elżbieta","cesarzowa 1741–1762",{f:1,q:1741,o:"Córka cara-reformatora, cesarzowa Rosji w czasie wojny siedmioletniej."}),
+    P("Anna Piotrowna","księżna Holsztynu",{f:1,s:"Karol Fryderyk, książę Holsztynu-Gottorp"},[
+     P("Piotr III","cesarz 1762",{q:1762,o:"Cesarz, który wycofał Rosję z wojny z Prusami i po pół roku rządów został obalony przez własną żonę.",
+       sp:{n:"Katarzyna II Wielka",t:"cesarzowa 1762–1796",f:1,k:"x",q:1763,o:"Niemiecka księżniczka, która obaliła męża i jako cesarzowa wzięła udział we wszystkich trzech rozbiorach Polski."}},[
+      P("Paweł I","cesarz 1796–1801",{q:1796,o:"Cesarz, który uwolnił Tadeusza Kościuszkę z niewoli i zginął w spisku dworskim (1801)."},[
+       P("Aleksander I","cesarz 1801–1825, król Polski od 1815",{q:1801,o:"Cesarz, który pokonał Napoleona, utworzył Święte Przymierze i nadał Królestwu Polskiemu konstytucję."}),
+       P("Konstanty","wielki książę (zm. 1831)",{o:"Wielki książę, wódz naczelny wojska Królestwa Polskiego, na którego w noc listopadową uderzyli spiskowcy."}),
+       P("Mikołaj I","cesarz 1825–1855",{q:1825,o:"Cesarz, który stłumił powstanie dekabrystów i powstanie listopadowe, a w czasie Wiosny Ludów pomógł Austrii pokonać rewolucję na Węgrzech."},[
+        P("Aleksander II","cesarz 1855–1881",{q:1855,o:"Cesarz, który zniósł poddaństwo chłopów (1861), stłumił powstanie styczniowe i zginął w zamachu."},[
+         P("Aleksander III","cesarz 1881–1894",{q:1881,o:"Cesarz, za którego panowania nasiliła się rusyfikacja i zawarto sojusz z Francją."},[
+          P("Mikołaj II","cesarz 1894–1917",{s:"Aleksandra Heska (wnuczka królowej Wiktorii)",q:1894,o:"Ostatni cesarz Rosji, który przegrał wojnę z Japonią, po rewolucji 1905 r. zgodził się na Dumę i abdykował w 1917 r."})
+         ])
+        ])
+       ])
+      ])
+     ])
+    ])
+   ])
+  ])
+ ])}
+];
+
+(function(){
+const root=document.getElementById("v-dynastie"); if(!root) return;
+const W=root.querySelector(".dyz");
+const esc=t=>String(t??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
+const pick=(a,n)=>shuf(a).slice(0,n);
+const BY={}; DYD.forEach(d=>BY[d.id]=d);
+const GR=[["pl","Dynastie na tronie polskim","Rody, z których wywodzili się władcy Polski od Mieszka I do Augusta III."],["eu","Inne dynastie europejskie","Najważniejsze rody panujące w Europie – od Karolingów po Romanowów."]];
+const pic=(d,sz)=>`<span class="pic pic-${sz}" style="--c:${d.c}" aria-hidden="true"><span class="p1">${d.e[0]}</span><span class="p2">${d.e[1]}</span><span class="p3">${d.e[2]}</span></span>`;
+
+/* ---------- osoby ---------- */
+const PERS={};
+DYD.forEach(d=>{
+  const L=[]; const walk=(n,par)=>{ if(n.g){ n.c.forEach(c=>walk(c,null)); return; }
+    const p=Object.assign({},n,{d:d.id,par}); delete p.c; delete p.sp; L.push(p); n._i=L.length-1;
+    if(n.sp){ const s=Object.assign({},n.sp,{d:d.id,par:null,spouseOf:p}); L.push(s); n.sp._i=L.length-1; }
+    n.c.forEach(c=>walk(c,p)); };
+  walk(d.tree,null); PERS[d.id]=L;
+});
+const ALL=DYD.flatMap(d=>PERS[d.id]);
+const nameCount={}; ALL.forEach(p=>nameCount[p.n]=(nameCount[p.n]||0)+1);
+
+/* ---------- widok główny ---------- */
+function home(){
+  W.innerHTML=`<header class="dy-vhead"><span class="dy-ey">Moduł · Dynastie Europy</span><h1>Dynastie Europy</h1>
+  <p>Drzewa genealogiczne rodów panujących w Polsce i w Europie. Wybierz dynastię, aby zobaczyć jej drzewo, najważniejsze informacje i związki z innymi rodami. Dotknij osoby na drzewie, aby przeczytać jej opis.</p></header>
+  ${GR.map(([g,t,s])=>`<section class="dy-grp"><h2>${t}</h2><p class="dy-grp-s">${s}</p><div class="dy-tiles">${DYD.filter(d=>d.gr===g).map(d=>`<button type="button" class="dy-tile" data-go="${d.id}" style="--c:${d.c}">${pic(d,"m")}<span class="dy-tb"><b>${esc(d.n)}</b><small>${esc(d.y)} · ${esc(d.kraj)}</small><span>${esc(d.lead)}</span></span></button>`).join("")}</div></section>`).join("")}
+  <section class="dy-grp"><h2>Sprawdź się – wszystkie dynastie</h2><p class="dy-grp-s">Ćwiczenia z osób ze wszystkich drzew w module.</p>
+   <div class="dy-modes"><button type="button" class="dy-mode" data-m="pary"><span class="dy-mi" aria-hidden="true">🔗</span><span><b>Połącz osobę z dynastią</b><small>5 par w serii</small></span></button>
+   <button type="button" class="dy-mode" data-m="kim"><span class="dy-mi" aria-hidden="true">❓</span><span><b>Kim jestem?</b><small>10 pytań z różnych dynastii</small></span></button></div>
+   <div class="dy-gq"></div></section>`;
+  W.querySelectorAll(".dy-tile").forEach(b=>b.onclick=()=>go("dynastia-"+b.dataset.go));
+  W.querySelectorAll(".dy-mode").forEach(b=>b.onclick=()=>{ W.querySelectorAll(".dy-mode").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+    const box=W.querySelector(".dy-gq"); runQuiz(box, b.dataset.m==="pary"?globalPairs:globalKim, b.dataset.m==="pary"?"dy:all:pary":"dy:all:kim", b.dataset.m==="pary"?"Dynastie – połącz osobę z dynastią":"Dynastie – Kim jestem?"); box.scrollIntoView({behavior:"smooth",block:"start"}); });
+}
+
+/* ---------- drzewo ---------- */
+function nodeBox(n,d){
+  if(n.g) return `<div class="dy-n g"><span>⋯</span><small>${esc(n.n)}</small></div>`;
+  const cls=["dy-n"]; if((n.q||n.w) && n.k!=="x") cls.push("r"); if(n.k==="x") cls.push("x"); if(n.f) cls.push("f");
+  const box=(p,i,c)=>`<button type="button" class="${c.join(" ")}" data-p="${i}"><b>${esc(p.n)}${p.pl?` <span class="pl" title="Biogram w Poczcie władców">📜</span>`:""}</b>${p.t?`<small>${esc(p.t)}</small>`:""}${p.s?`<i>∞ ${esc(p.s)}</i>`:""}${p.to?`<em>→ ${esc(BY[p.to].n)}</em>`:""}</button>`;
+  if(n.sp){ const sc=["dy-n"]; if(n.sp.k==="x") sc.push("x"); else if(n.sp.q) sc.push("r"); if(n.sp.f) sc.push("f");
+    return `<div class="dy-cp">${box(n,n._i,cls)}<span class="dy-amp">∞</span>${box(n.sp,n.sp._i,sc)}</div>`; }
+  return box(n,n._i,cls);
+}
+function treeHTML(n,d){ return `<li>${nodeBox(n,d)}${n.c&&n.c.length?`<ul>${n.c.map(c=>treeHTML(c,d)).join("")}</ul>`:""}</li>`; }
+
+function info(d,i){
+  const p=PERS[d.id][i]; if(!p) return `<div class="dy-info empty">Dotknij osoby na drzewie, aby przeczytać jej opis.</div>`;
+  const par=p.par?`<p class="dy-par">${p.f?"Córka":"Syn"}: ${esc(p.par.n)}</p>`:"";
+  return `<div class="dy-info" style="--c:${d.c}"><button type="button" class="x" aria-label="Zamknij opis">×</button><b>${esc(p.n)}</b>${p.t?`<span class="t">${esc(p.t)}</span>`:""}
+  ${p.o?`<p>${esc(p.o)}</p>`:`<p class="dy-no">Bez osobnego opisu – postać ważna dla ciągłości drzewa.</p>`}${p.s?`<p class="dy-sp">∞ ${esc(p.s)}</p>`:""}${par}
+  <div class="dy-acts">${p.pl?`<a class="dy-btn" href="#${p.pl}">📜 Biogram w Poczcie władców</a>`:""}${p.to?`<a class="dy-btn" href="#dynastia-${p.to}">🌳 Dynastia: ${esc(BY[p.to].n)}</a>`:""}</div></div>`;
+}
+
+function dyn(id){
+  const d=BY[id], k=DYD.indexOf(d), prev=DYD[k-1], next=DYD[k+1]; W.style.setProperty("--dc",d.c);
+  W.innerHTML=`<button type="button" class="dy-back">← Wszystkie dynastie</button>
+  <div class="dy-hero" style="--c:${d.c}">${pic(d,"l")}<div><span class="dy-ey">${esc(d.kraj)}</span><h1>${esc(d.n)}</h1><div class="dy-range">${esc(d.y)}</div><p>${esc(d.lead)}</p></div></div>
+  <section class="dy-sec"><h2>Najważniejsze informacje: ${esc(d.n)}</h2><ul class="dy-pts">${d.pts.map(p=>`<li>${md(p)}</li>`).join("")}</ul></section>
+  <section class="dy-sec"><h2>Drzewo genealogiczne: ${esc(d.n)}</h2>
+   <div class="dy-leg"><span><i class="r"></i>władca z dynastii (król, książę, elektor)</span><span><i></i>członek rodu</span><span><i class="x"></i>władca spoza rodu</span><span><i class="g"></i>pominięte pokolenia</span><span>∞ małżonek · → inna dynastia w module · 📜 biogram w Poczcie władców</span></div>
+   <div class="dy-tw"><ul class="dy-tree">${treeHTML(d.tree,d)}</ul></div>
+   <p class="dy-hint">Drzewo przewiniesz w bok. Pokazano tylko najważniejsze osoby – bez wielu dzieci i bocznych gałęzi.</p>
+   <div class="dy-infobox">${info(d,-1)}</div></section>
+  ${d.zw?`<section class="dy-sec dy-zw" style="--c:${d.c}"><h2>${esc(d.zt||"Związki z Polską")}</h2><ul>${d.zw.map(p=>`<li>${md(p)}</li>`).join("")}</ul></section>`:""}
+  <section class="dy-sec dy-end"><h2>Koniec dynastii: ${esc(d.n)}</h2><p>${esc(d.end)}</p></section>
+  <section class="dy-sec"><h2>Zadania: ${esc(d.n)}</h2><div class="dy-q1"></div></section>
+  <div class="dy-pager"><button type="button" data-go="${prev?prev.id:""}" ${prev?"":"disabled"}><small>← poprzednia</small><span>${prev?esc(prev.n):"—"}</span></button><button type="button" data-go="${next?next.id:""}" ${next?"":"disabled"}><small>następna →</small><span>${next?esc(next.n):"—"}</span></button></div>`;
+  W.querySelector(".dy-back").onclick=()=>go("dynastie");
+  W.querySelectorAll(".dy-pager button[data-go]").forEach(b=>{ if(b.dataset.go) b.onclick=()=>go("dynastia-"+b.dataset.go); });
+  const ib=W.querySelector(".dy-infobox"), tw=W.querySelector(".dy-tw");
+  tw.addEventListener("click",e=>{ const b=e.target.closest(".dy-n[data-p]"); if(!b) return; const i=+b.dataset.p, on=b.getAttribute("aria-pressed")==="true";
+    tw.querySelectorAll(".dy-n[data-p]").forEach(x=>x.setAttribute("aria-pressed","false"));
+    if(!on) b.setAttribute("aria-pressed","true"); ib.innerHTML=info(d,on?-1:i);
+    if(!on){ const r=ib.getBoundingClientRect(); if(r.bottom>innerHeight||r.top<0) ib.scrollIntoView({behavior:"smooth",block:"nearest"}); } });
+  ib.addEventListener("click",e=>{ if(e.target.closest(".x")){ tw.querySelectorAll(".dy-n[data-p]").forEach(x=>x.setAttribute("aria-pressed","false")); ib.innerHTML=info(d,-1); } });
+  const center=()=>{ const r=tw.querySelector(".dy-tree>li>.dy-n, .dy-tree>li>.dy-cp"); if(!r||!tw.clientWidth) return false; const a=r.getBoundingClientRect(), b=tw.getBoundingClientRect(); tw.scrollLeft+=a.left+a.width/2-(b.left+b.width/2); return true; };
+  if(window.ResizeObserver){ const ro=new ResizeObserver(()=>{ if(center()) ro.disconnect(); }); ro.observe(tw); } else requestAnimationFrame(center);
+  runQuiz(W.querySelector(".dy-q1"),()=>dynItems(d),"dy:"+d.id,"Dynastie – "+d.n);
+}
+
+/* ---------- generatory pytań ---------- */
+function kimItem(p,pool){
+  const others=pick(pool.filter(x=>x.n!==p.n && x.o),3);
+  if(others.length<3) others.push(...pick(ALL.filter(x=>x.o && x.n!==p.n && !others.some(o=>o.n===x.n)),3-others.length));
+  const opts=shuf([p,...others]);
+  return {k:"abcd",q:"Kim jestem? "+p.o,opts:opts.map(x=>x.n),a:opts.indexOf(p),ex:`${p.n}${p.t?" – "+p.t:""}.`};
+}
+function parItem(c,L){
+  const par=c.par; const same=x=>!!x.f===!!par.f;
+  let pool=L.filter(x=>x!==par && x!==c && x.n!==par.n && same(x));
+  let o=pick(pool,3); if(o.length<3) o.push(...pick(ALL.filter(x=>x.n!==par.n && x.n!==c.n && same(x) && !o.includes(x)),3-o.length));
+  const opts=shuf([par,...o]);
+  return {k:"abcd",q:`${c.n} (${c.t}). Kto był ${c.f?"jej":"jego"} ${par.f?"matką":"ojcem"}?`,opts:opts.map(x=>x.n),a:opts.indexOf(par),ex:`${par.f?"Matką":"Ojcem"} był${par.f?"a":""}: ${par.n}${par.t?" – "+par.t:""}.`};
+}
+function ordItem(d,L){
+  const seen=new Set(), R=L.filter(p=>p.q && p.k!=="x" && !seen.has(p.q) && seen.add(p.q));
+  if(R.length<4) return null;
+  const s=pick(R,4), good=[...s].sort((a,b)=>a.q-b.q);
+  return {k:"ord",q:`Ułóż władców z dynastii ${d.n} w kolejności, w jakiej obejmowali rządy – od najwcześniejszego.`,items:s.map(x=>x.n),good:good.map(x=>s.indexOf(x)),ex:good.map(x=>`${x.n} (${x.t})`).join(" → ")};
+}
+function dynItems(d){
+  const L=PERS[d.id], wO=L.filter(p=>p.o);
+  const it=pick(wO,5).map(p=>kimItem(p,wO));
+  pick(L.filter(c=>c.par && c.t),3).forEach(c=>it.push(parItem(c,L)));
+  const o=ordItem(d,L); if(o) it.push(o);
+  return shuf(it.slice(0,-1)).concat(it.slice(-1));
+}
+const uniq=()=>{ const s=new Set(); return ALL.filter(p=>p.o && nameCount[p.n]===1 && !s.has(p.n) && s.add(p.n)); };
+function globalKim(){ const U=uniq(); return pick(U,10).map(p=>kimItem(p,U)); }
+function globalPairs(){ const ds=pick(DYD,5); const ps=ds.map(d=>pick(PERS[d.id].filter(p=>p.o && p.k!=="x" && nameCount[p.n]===1),1)[0]).filter(Boolean);
+  return [{k:"pary",q:"Połącz każdą osobę z dynastią, z której pochodziła. Dotknij osoby, a potem dynastii.",L:ps.map(p=>p.n),R:shuf(ps.map(p=>p.d)),good:ps.map(p=>p.d)}]; }
+
+/* ---------- silnik zadań ---------- */
+function runQuiz(box,gen,key,label){
+  let items=gen(), i=0, ok=0, n=0, st=null;
+  const total=()=>items.reduce((s,x)=>s+(x.k==="pary"?x.L.length:1),0);
+  const draw=()=>{
+    if(i>=items.length){ const N=total(); box.innerHTML=`<div class="dy-res"><span class="dy-big">${ok} / ${N}</span><p>${ok===N?"Bezbłędnie!":ok>=N*0.6?"Dobry wynik.":"Warto jeszcze raz przejrzeć drzewo."}</p><button type="button" class="dy-btn pri dy-again">Nowa seria</button></div>`;
+      try{ window.HPROG && HPROG.rec(key,label,ok,N,"inne"); }catch(e){}
+      box.querySelector(".dy-again").onclick=()=>{ items=gen(); i=0; ok=0; draw(); }; return; }
+    const q=items[i]; st={done:false,sel:[],pairs:{},cur:null,bad:{}};
+    const head=`<div class="dy-qh"><span>${items.length>1?`Pytanie ${i+1} z ${items.length}`:"Seria 5 par"}</span><span>Wynik: ${ok}</span></div><p class="dy-qq">${esc(q.q)}</p>`;
+    if(q.k==="abcd") box.innerHTML=`<div class="dy-qz">${head}<div class="dy-opts">${q.opts.map((o,j)=>`<button type="button" data-j="${j}">${esc(o)}</button>`).join("")}</div><div class="dy-fb"></div></div>`;
+    if(q.k==="ord") box.innerHTML=`<div class="dy-qz">${head}<div class="dy-ord">${q.items.map((o,j)=>`<button type="button" data-j="${j}"><span class="nr"></span>${esc(o)}</button>`).join("")}</div><div class="dy-ordb"><button type="button" class="dy-btn dy-clr">Wyczyść</button><button type="button" class="dy-btn pri dy-chk" disabled>Sprawdź</button></div><div class="dy-fb"></div></div>`;
+    if(q.k==="pary") box.innerHTML=`<div class="dy-qz">${head}<div class="dy-pr"><div class="l">${q.L.map((o,j)=>`<button type="button" data-l="${j}">${esc(o)}</button>`).join("")}</div><div class="r">${q.R.map((o,j)=>`<button type="button" data-r="${j}">${esc(BY[o].n)}</button>`).join("")}</div></div><div class="dy-fb"></div></div>`;
+    bind(q);
+  };
+  const fb=(good,ex)=>{ box.querySelector(".dy-fb").innerHTML=`<p class="${good?"ok":"bad"}"><b>${good?"Dobrze!":"Niestety nie."}</b> ${esc(ex||"")}</p><button type="button" class="dy-btn pri dy-next">${i+1<items.length?"Dalej →":"Zobacz wynik"}</button>`;
+    box.querySelector(".dy-next").onclick=()=>{ i++; draw(); box.scrollIntoView({behavior:"smooth",block:"nearest"}); }; };
+  function bind(q){
+    if(q.k==="abcd") box.querySelectorAll(".dy-opts button").forEach(b=>b.onclick=()=>{ if(st.done) return; st.done=true; const j=+b.dataset.j;
+      box.querySelectorAll(".dy-opts button").forEach(x=>{ x.disabled=true; if(+x.dataset.j===q.a) x.classList.add("ok"); }); if(j!==q.a) b.classList.add("bad"); else ok++; fb(j===q.a,q.ex); });
+    if(q.k==="ord"){ const bs=[...box.querySelectorAll(".dy-ord button")], chk=box.querySelector(".dy-chk");
+      const paint=()=>{ bs.forEach(b=>{ const p=st.sel.indexOf(+b.dataset.j); b.querySelector(".nr").textContent=p<0?"":p+1; b.setAttribute("aria-pressed",String(p>=0)); }); chk.disabled=st.sel.length!==q.items.length; };
+      bs.forEach(b=>b.onclick=()=>{ if(st.done) return; const j=+b.dataset.j, p=st.sel.indexOf(j); if(p<0) st.sel.push(j); else st.sel=st.sel.slice(0,p); paint(); });
+      box.querySelector(".dy-clr").onclick=()=>{ if(st.done) return; st.sel=[]; paint(); };
+      chk.onclick=()=>{ if(st.done) return; st.done=true; const good=st.sel.every((j,k)=>j===q.good[k]); if(good) ok++;
+        bs.forEach(b=>{ b.disabled=true; const j=+b.dataset.j; b.classList.add(st.sel.indexOf(j)===q.good.indexOf(j)?"ok":"bad"); }); chk.disabled=true; box.querySelector(".dy-clr").disabled=true; fb(good,"Poprawna kolejność: "+q.ex); }; }
+    if(q.k==="pary"){ const Ls=[...box.querySelectorAll(".dy-pr .l button")], Rs=[...box.querySelectorAll(".dy-pr .r button")]; let done=0;
+      Ls.forEach(b=>b.onclick=()=>{ if(b.disabled) return; st.cur=+b.dataset.l; Ls.forEach(x=>x.setAttribute("aria-pressed",String(x===b))); });
+      Rs.forEach(b=>b.onclick=()=>{ if(st.cur==null||b.disabled) return; const l=st.cur, r=+b.dataset.r, lb=Ls[l];
+        if(q.R[r]===q.good[l]){ lb.disabled=true; b.disabled=true; lb.classList.add(st.bad[l]?"warn":"ok"); b.classList.add(st.bad[l]?"warn":"ok"); lb.setAttribute("aria-pressed","false"); if(!st.bad[l]) ok++; st.cur=null; done++;
+          if(done===q.L.length) fb(Object.keys(st.bad).length===0,Object.keys(st.bad).length?"Za drugim razem trafione pary liczą się bez punktu.":"Wszystkie pary trafione za pierwszym razem."); }
+        else { st.bad[l]=1; b.classList.add("bad"); setTimeout(()=>b.classList.remove("bad"),600); } }); }
+  }
+  draw();
+}
+
+/* ---------- routing ---------- */
+const go=h=>{ if(location.hash.slice(1)!==h) location.hash=h; else route(); };
+function route(){ const h=location.hash.slice(1);
+  if(h==="dynastie"){ home(); return true; }
+  if(h.startsWith("dynastia-") && BY[h.slice(9)]){ dyn(h.slice(9)); return true; }
+  return false; }
+const owns=h=>h==="dynastie"||(h.startsWith("dynastia-")&&!!BY[h.slice(9)]);
+window.APPS=window.APPS||{}; window.APPS["dynastie"]={owns};
+window.DYN_EU=DYD;
+addEventListener("hashchange",()=>{ if(owns(location.hash.slice(1))){ route(); scrollTo({top:0}); } });
+if(!route()) home();
+const stt=document.querySelector('[data-stat="dynastie"]'); if(stt) stt.textContent=DYD.length+" dynastii · "+ALL.length+" osób na drzewach";
+})();
+
+})();
+</script>
+
 <section id="v-matura" hidden>
 <div class="app" id="m-app" data-view="list">
   <nav class="col side" aria-label="Kategorie">
@@ -7682,7 +8485,7 @@ window.APPS["symbole"] = { owns: h => { const id = ID(h); return !!id && (id==="
 <script>
 
 (function(){
-  const views = { start: document.getElementById("v-start"), symbole: document.getElementById("v-symbole"), chrono: document.getElementById("v-chrono"), poczet: document.getElementById("v-poczet"), matura: document.getElementById("v-matura"), przywileje: document.getElementById("v-przywileje"), traktaty: document.getElementById("v-traktaty"), bitwy: document.getElementById("v-bitwy"), postaci: document.getElementById("v-postaci"), pojecia: document.getElementById("v-pojecia"), granice: document.getElementById("v-granice"), europa: document.getElementById("v-europa"), zadania: document.getElementById("v-zadania"), zm: document.getElementById("v-zm"), sztuka: document.getElementById("v-sztuka"), wojny: document.getElementById("v-wojny"), rewolucje: document.getElementById("v-rewolucje"), katalog: document.getElementById("v-katalog"), ustroj: document.getElementById("v-ustroj"), konstytucje: document.getElementById("v-konstytucje"), instytucje: document.getElementById("v-instytucje"), zabory: document.getElementById("v-zabory"), gospodarka: document.getElementById("v-gospodarka"), zrodla: document.getElementById("v-zrodla"), tematy: document.getElementById("v-tematy") };
+  const views = { start: document.getElementById("v-start"), dynastie: document.getElementById("v-dynastie"), symbole: document.getElementById("v-symbole"), chrono: document.getElementById("v-chrono"), poczet: document.getElementById("v-poczet"), matura: document.getElementById("v-matura"), przywileje: document.getElementById("v-przywileje"), traktaty: document.getElementById("v-traktaty"), bitwy: document.getElementById("v-bitwy"), postaci: document.getElementById("v-postaci"), pojecia: document.getElementById("v-pojecia"), granice: document.getElementById("v-granice"), europa: document.getElementById("v-europa"), zadania: document.getElementById("v-zadania"), zm: document.getElementById("v-zm"), sztuka: document.getElementById("v-sztuka"), wojny: document.getElementById("v-wojny"), rewolucje: document.getElementById("v-rewolucje"), katalog: document.getElementById("v-katalog"), ustroj: document.getElementById("v-ustroj"), konstytucje: document.getElementById("v-konstytucje"), instytucje: document.getElementById("v-instytucje"), zabory: document.getElementById("v-zabory"), gospodarka: document.getElementById("v-gospodarka"), zrodla: document.getElementById("v-zrodla"), tematy: document.getElementById("v-tematy") };
   const tabs = document.querySelectorAll(".tabs button");
   let frame = null;
   const bar = document.querySelector(".topbar");
@@ -7729,7 +8532,7 @@ window.APPS["symbole"] = { owns: h => { const id = ID(h); return !!id && (id==="
     const h = location.hash.slice(1);
     if (h === "granice") { show("granice"); return; }
     if (h.startsWith("granice-")) { show("granice"); goEra(h.slice(8)); return; }
-    for (const k of ["europa","poczet","chrono","tematy","matura","zm","zrodla","symbole","zabory","gospodarka","ustroj","konstytucje","instytucje","przywileje","postaci","pojecia","wojny","traktaty","bitwy","rewolucje","katalog","sztuka","zadania"]) if (APPS[k].owns(h)) { show(k); return; }
+    for (const k of ["europa","dynastie","poczet","chrono","tematy","matura","zm","zrodla","symbole","zabory","gospodarka","ustroj","konstytucje","instytucje","przywileje","postaci","pojecia","wojny","traktaty","bitwy","rewolucje","katalog","sztuka","zadania"]) if (APPS[k].owns(h)) { show(k); return; }
   }
   tabs.forEach(t => t.onclick = () => {
     show(t.dataset.v);
