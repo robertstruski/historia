@@ -3338,6 +3338,7 @@ const DYD=[
   "Karol X Gustaw, który w 1655 r. najechał Rzeczpospolitą, był siostrzeńcem Gustawa II Adolfa."],
  end:"Jan Kazimierz abdykował w 1668 r. i zmarł we Francji w 1672 r. bez potomstwa. W Szwecji linia Wazów skończyła się abdykacją królowej Krystyny (1654); tron objął jej kuzyn Karol X Gustaw z rodu Wittelsbachów.",
  tree:P("Gustaw I Waza","król Szwecji 1523–1560",{q:1523,o:"Król, który wyprowadził Szwecję z unii kalmarskiej z Danią i wprowadził w niej luteranizm."},[
+  P("Eryk XIV","król Szwecji 1560–1568",{q:1560,o:"Najstarszy syn założyciela dynastii, który zajął część Estonii, a potem został pozbawiony tronu przez brata."}),
   P("Jan III","król Szwecji 1568–1592",{s:"Katarzyna Jagiellonka",to:"jag",q:1568,o:"Król Szwecji, mąż Katarzyny Jagiellonki i ojciec pierwszego króla Polski z tej dynastii."},[
    P("Zygmunt III Waza","król Polski 1587–1632, król Szwecji 1592–1599",{s:"Anna i Konstancja (Habsburżanki)",to:"habs",pl:"zygmunt-iii",q:1587,o:"Król Polski i Szwecji, który przeniósł stolicę z Krakowa do Warszawy i poparł unię brzeską (1596)."},[
     P("Władysław IV Waza","król Polski 1632–1648",{pl:"wladyslaw-iv",q:1632,o:"Król, który jako królewicz został obrany carem Rosji, a w pokoju polanowskim (1634) zrzekł się praw do tronu moskiewskiego."}),
@@ -3468,10 +3469,17 @@ const DYD=[
        P("Jan II Dobry","król Francji 1350–1364",{q:1350,o:"Król Francji, który dostał się do angielskiej niewoli po bitwie pod Poitiers (1356)."},[
         P("Karol V Mądry","król Francji 1364–1380",{q:1364},[
          P("Karol VI","król Francji 1380–1422",{q:1380},[
-          P("Karol VII","król Francji 1422–1461",{q:1422,o:"Król koronowany w Reims w 1429 r. dzięki zwycięstwom Joanny d’Arc; za jego panowania Francja wygrała wojnę stuletnią."})
+          P("Karol VII","król Francji 1422–1461",{q:1422,o:"Król koronowany w Reims w 1429 r. dzięki zwycięstwom Joanny d’Arc; za jego panowania Francja wygrała wojnę stuletnią."},[
+           P("Ludwik XI","król Francji 1461–1483",{q:1461,o:"Król, który pokonał wielkich feudałów, przyłączył do korony Burgundię i wzmocnił władzę monarszą."},[
+            P("Karol VIII","król Francji 1483–1498",{q:1483,o:"Król, który w 1494 r. najechał Italię, rozpoczynając wojny włoskie; zmarł bezpotomnie."})
+           ])
+          ])
          ]),
          P("Ludwik Orleański","książę Orleanu (zm. 1407)",{},[
-          G("linia Walezjuszów-Angoulême",[
+          P("Karol Orleański","książę Orleanu (zm. 1465)",{},[
+           P("Ludwik XII","król Francji 1498–1515",{q:1498,o:"Król z linii orleańskiej, który objął tron po bezpotomnym Karolu VIII i kontynuował wojny włoskie."})
+          ]),
+          G("Jan i Karol z Angoulême (linia Walezjuszów-Angoulême)",[
            P("Franciszek I","król Francji 1515–1547",{q:1515,o:"Król Francji, rywal cesarza Karola V w wojnach włoskich, który dostał się do niewoli pod Pawią (1525); mecenas Leonarda da Vinci."},[
             P("Henryk II","król Francji 1547–1559",{s:"Katarzyna Medycejska",q:1547},[
              P("Franciszek II","król Francji 1559–1560",{s:"Maria Stuart",q:1559}),
@@ -3522,6 +3530,7 @@ const DYD=[
         G("Ryszard, hrabia Cambridge",[
          P("Ryszard, książę Yorku","(zm. 1460)",{o:"Możnowładca, który rozpoczął walkę o tron z Henrykiem VI i zginął pod Wakefield (1460)."},[
           P("Edward IV","król Anglii 1461–1470 i 1471–1483",{q:1461,o:"Pierwszy król z linii Yorków, który dwukrotnie odebrał tron Henrykowi VI."},[
+           P("Edward V","król Anglii 1483",{w:1,o:"Małoletni król, odsunięty od tronu przez stryja i uwięziony w Tower, gdzie zaginął wraz z bratem."}),
            P("Elżbieta York","królowa Anglii",{f:1,s:"Henryk VII Tudor"})
           ]),
           P("Ryszard III","król Anglii 1483–1485",{q:1483,o:"Ostatni król z dynastii, podejrzewany o zgładzenie bratanków w Tower; zginął pod Bosworth (1485)."})
@@ -3560,17 +3569,22 @@ const DYD=[
        ])
       ]),
       P("Ferdynand I","król Czech i Węgier od 1526, cesarz 1556–1564",{s:"Anna (córka Władysława II Jagiellończyka)",to:"jag",q:1526,o:"Brat Karola V, który po śmierci szwagra pod Mohaczem przejął Czechy i Węgry."},[
-       G("Karol II Styryjski",[
+       G("Karol II Styryjski (cesarzami byli wtedy kolejno Maksymilian II, Rudolf II i Maciej)",[
         P("Ferdynand II","cesarz 1619–1637",{q:1619,o:"Cesarz, którego kontrreformacja w Czechach doprowadziła do wybuchu wojny trzydziestoletniej; szwagier Zygmunta III Wazy."},[
          G("Ferdynand III",[
           P("Leopold I","cesarz 1658–1705",{q:1658,o:"Cesarz, którego stolicę oblężoną przez Turków uratowała w 1683 r. odsiecz Jana III Sobieskiego."},[
+           P("Józef I","cesarz 1705–1711",{q:1705}),
            P("Karol VI","cesarz 1711–1740",{q:1711,o:"Ostatni męski potomek rodu, który sankcją pragmatyczną (1713) zapewnił dziedzictwo córce."},[
             P("Maria Teresa","władczyni monarchii habsburskiej 1740–1780",{f:1,s:"Franciszek I Lotaryński (cesarz)",q:1740,o:"Władczyni, która obroniła dziedzictwo w wojnie o sukcesję austriacką, przeprowadziła reformy oświeceniowe i wzięła udział w I rozbiorze Polski."},[
              P("Józef II","cesarz 1765–1790",{q:1765,o:"Syn i współregent wielkiej monarchini, zwolennik absolutyzmu oświeconego, który wydał patent tolerancyjny i zniósł poddaństwo osobiste chłopów."}),
              P("Leopold II","cesarz 1790–1792",{q:1790},[
               P("Franciszek II (I)","cesarz rzymski 1792–1806, cesarz Austrii 1804–1835",{q:1792,o:"Ostatni cesarz rzymski, który w 1806 r. rozwiązał Rzeszę, a jako cesarz Austrii współtworzył Święte Przymierze."},[
+               P("Ferdynand I Dobrotliwy","cesarz Austrii 1835–1848",{q:1835,o:"Cesarz Austrii, który w czasie Wiosny Ludów zrzekł się tronu na rzecz bratanka."}),
                G("arcyksiążę Franciszek Karol",[
-                P("Franciszek Józef I","cesarz Austrii 1848–1916",{s:"Elżbieta Bawarska (Sissi)",q:1848,o:"Cesarz, który rządził niemal 70 lat, zgodził się na powstanie Austro-Węgier (1867) i autonomię Galicji, a w 1914 r. wypowiedział wojnę Serbii."})
+                P("Franciszek Józef I","cesarz Austrii 1848–1916",{s:"Elżbieta Bawarska (Sissi)",q:1848,o:"Cesarz, który rządził niemal 70 lat, zgodził się na powstanie Austro-Węgier (1867) i autonomię Galicji, a w 1914 r. wypowiedział wojnę Serbii."}),
+                G("arcyksiążę Karol Ludwik, arcyksiążę Otto",[
+                 P("Karol I","cesarz Austrii 1916–1918",{q:1916,o:"Ostatni cesarz Austrii, który próbował zawrzeć osobny pokój z ententą i w listopadzie 1918 r. zrzekł się udziału w rządach."})
+                ])
                ])
               ])
              ]),
@@ -3601,6 +3615,7 @@ const DYD=[
   "Prusy zajęły w rozbiorach m.in. Pomorze Gdańskie, Wielkopolskę i Warszawę; w XIX w. prowadziły germanizację (Kulturkampf, rugi pruskie)."],
  end:"Wilhelm II abdykował w listopadzie 1918 r., po klęsce Niemiec w I wojnie światowej i wybuchu rewolucji; Niemcy stały się republiką.",
  tree:P("Fryderyk I (elektor)","elektor brandenburski 1415–1440",{q:1415,o:"Burgrabia Norymbergi, który w 1415 r. otrzymał od cesarza Brandenburgię i godność elektora."},[
+  P("Fryderyk II Żelazny","elektor brandenburski 1440–1470",{q:1440}),
   P("Albrecht Achilles","elektor brandenburski 1470–1486",{q:1470},[
    P("Jan Cicero","elektor 1486–1499",{q:1486},[
     G("Joachim I, Joachim II, Jan Jerzy, Joachim Fryderyk",[
@@ -3613,6 +3628,7 @@ const DYD=[
           P("August Wilhelm","książę pruski (zm. 1758)",{},[
            P("Fryderyk Wilhelm II","król Prus 1786–1797",{q:1786,o:"Król Prus, który zawarł przymierze z Rzecząpospolitą (1790), a potem wziął udział w II i III rozbiorze."},[
             P("Fryderyk Wilhelm III","król Prus 1797–1840",{q:1797,o:"Król Prus pokonany przez Napoleona pod Jeną (1806), a później jeden z twórców Świętego Przymierza."},[
+             P("Fryderyk Wilhelm IV","król Prus 1840–1861",{q:1840,o:"Król Prus, który w czasie Wiosny Ludów odrzucił koronę cesarską ofiarowaną mu przez parlament frankfurcki (1849); bezdzietny – po nim panował jego brat."}),
              P("Wilhelm I","król Prus 1861–1888, cesarz niemiecki od 1871",{q:1861,o:"Król Prus, który z kanclerzem Bismarckiem zjednoczył Niemcy i w 1871 r. został ogłoszony cesarzem w Wersalu."},[
               P("Fryderyk III","cesarz niemiecki 1888",{q:1888},[
                P("Wilhelm II","cesarz niemiecki 1888–1918",{q:1889,o:"Ostatni cesarz niemiecki, który odsunął Bismarcka, prowadził „politykę światową” i abdykował w 1918 r."})
@@ -3653,7 +3669,18 @@ const DYD=[
  end:"Mikołaj II abdykował w marcu 1917 r. Rodzinę carską zamordowano w Jekaterynburgu w lipcu 1918 r.",
  tree:P("Michał I","car 1613–1645",{q:1613,o:"Pierwszy car z dynastii, wybrany przez sobór ziemski po okresie smuty."},[
   P("Aleksy I","car 1645–1676",{q:1645,o:"Car, który poparł powstanie kozackie (ugoda perejasławska, 1654) i odebrał Rzeczypospolitej Kijów i lewobrzeżną Ukrainę."},[
-   P("Piotr I Wielki","car od 1682, imperator 1721–1725",{s:"2. Katarzyna I",q:1682,o:"Car, który zbudował nową stolicę nad Bałtykiem, pokonał Szwedów pod Połtawą (1709) i przyjął tytuł imperatora."},[
+   P("Fiodor III","car 1676–1682",{q:1676}),
+   P("Iwan V","współcar 1682–1696",{w:1},[
+    P("Anna Iwanowna","cesarzowa 1730–1740",{f:1,q:1730,o:"Cesarzowa Rosji, która wsparła Augusta III w wojnie o sukcesję polską."}),
+    G("Katarzyna Iwanowna, Anna Leopoldowna",[
+     P("Iwan VI","cesarz 1740–1741",{q:1740,o:"Niemowlę na tronie, obalone w 1741 r. przez córkę Piotra I i uwięzione do końca życia."})
+    ])
+   ]),
+   P("Piotr I Wielki","car od 1682, imperator 1721–1725",{q:1682,o:"Car, który zbudował nową stolicę nad Bałtykiem, pokonał Szwedów pod Połtawą (1709) i przyjął tytuł imperatora.",
+     sp:{n:"Katarzyna I",t:"cesarzowa 1725–1727",f:1,k:"x",q:1725,o:"Druga żona cara-reformatora, z pochodzenia prosta kobieta z Inflant, która po jego śmierci objęła tron."}},[
+    P("Aleksy Piotrowicz","carewicz (zm. 1718)",{o:"Syn cara-reformatora, przeciwnik jego reform, który zmarł w więzieniu po procesie o zdradę."},[
+     P("Piotr II","cesarz 1727–1730",{q:1727})
+    ]),
     P("Elżbieta","cesarzowa 1741–1762",{f:1,q:1741,o:"Córka cara-reformatora, cesarzowa Rosji w czasie wojny siedmioletniej."}),
     P("Anna Piotrowna","księżna Holsztynu",{f:1,s:"Karol Fryderyk, książę Holsztynu-Gottorp"},[
      P("Piotr III","cesarz 1762",{q:1762,o:"Cesarz, który wycofał Rosję z wojny z Prusami i po pół roku rządów został obalony przez własną żonę.",
@@ -3676,6 +3703,63 @@ const DYD=[
  ])}
 ];
 
+const DY_EXTRA={
+"piast|Mieszko I":"Utworzył biskupstwo misyjne w Poznaniu (968), a w 972 r. pokonał margrabiego Hodona pod Cedynią.",
+"piast|Bolesław I Chrobry":"W 1000 r. powstało arcybiskupstwo gnieźnieńskie z biskupstwami w Krakowie, Wrocławiu i Kołobrzegu. Prowadził wojny z cesarzem Henrykiem II, zakończone pokojem w Budziszynie (1018), i wyprawił się na Kijów.",
+"piast|Kazimierz I Odnowiciel":"Odzyskał Mazowsze i Śląsk, a z pomocą cesarza i Rusi przywrócił organizację kościelną.",
+"piast|Bolesław II Szczodry (Śmiały)":"Odnowił arcybiskupstwo w Gnieźnie i wspierał papieża Grzegorza VII przeciw cesarzowi Henrykowi IV.",
+"piast|Bolesław III Krzywousty":"Walczył o władzę z bratem Zbigniewem, którego kazał oślepić. W 1109 r. Głogów odparł oblężenie wojsk cesarskich.",
+"piast-rozb|Henryk I Brodaty":"Wraz z synem stworzył tzw. monarchię Henryków śląskich. Jego żona Jadwiga została ogłoszona świętą.",
+"piast-rozb|Konrad I Mazowiecki":"Przez lata rywalizował z innymi książętami o Kraków. Krzyżacy zbudowali na ziemiach zdobytych na Prusach własne państwo.",
+"piast-rozb|Przemysł II":"Koronował się w Gnieźnie w 1295 r., a już w 1296 r. został zamordowany w Rogoźnie, prawdopodobnie z inspiracji Brandenburczyków.",
+"piast-rozb|Władysław I Łokietek":"W latach 1308–1309 Krzyżacy zajęli Pomorze Gdańskie. Wydał córkę za króla Węgier, zyskując ważnego sojusznika.",
+"piast-rozb|Kazimierz III Wielki":"Ujednolicił prawo w statutach wiślickim i piotrkowskim, rozbudował sieć zamków i miast; mówi się, że zastał Polskę drewnianą, a zostawił murowaną.",
+"przem|Przemysł Ottokar II":"Jego potęga zaniepokoiła książąt Rzeszy, którzy na króla niemieckiego wybrali Rudolfa Habsburga.",
+"przem|Wacław II":"Wprowadził w Polsce urząd starosty. Bity za jego panowania grosz praski był popularną monetą w całej Europie Środkowej.",
+"andeg|Ludwik Węgierski":"W Polsce bywał rzadko – w jego imieniu rządziła matka, Elżbieta Łokietkówna.",
+"andeg|Jadwiga":"Ufundowała szpitale i kościoły; w 1997 r. została ogłoszona świętą.",
+"jag|Władysław II Jagiełło":"Po Grunwaldzie zawarł z zakonem I pokój toruński (1411), a unią w Horodle (1413) umocnił związek z Litwą. Nadał szlachcie przywileje, m.in. jedlneńsko-krakowski.",
+"jag|Kazimierz IV Jagiellończyk":"Przed objęciem tronu polskiego był wielkim księciem litewskim. Jego synowie zasiadali na tronach Polski, Litwy, Czech i Węgier.",
+"jag|Zygmunt I Stary":"Za jego panowania na Wawelu powstał renesansowy zamek i Kaplica Zygmuntowska; w 1537 r. musiał stawić czoła wojnie kokoszej.",
+"jag|Zygmunt II August":"Za jego panowania Polska i Litwa przyłączyły Inflanty (1561) i walczyły o nie z Iwanem Groźnym. Słynął z tolerancji religijnej.",
+"waza|Gustaw I Waza":"Został wybrany na króla po powstaniu przeciw Duńczykom; przejął majątki Kościoła.",
+"waza|Zygmunt III Waza":"Prowadził wojny ze Szwecją i Rosją – w 1610 r. wojska polskie zajęły Moskwę. Jego politykę zakwestionował rokosz Zebrzydowskiego (1606–1609).",
+"waza|Jan II Kazimierz Waza":"Wcześniej był jezuitą i kardynałem. Za jego panowania doszło też do rokoszu Lubomirskiego (1665–1666).",
+"waza|Gustaw II Adolf":"Zreformował armię szwedzką i wprowadził nowoczesną taktykę; pokonał wojska cesarskie pod Breitenfeld (1631).",
+"wettyn|August II Mocny":"Słynął z siły fizycznej i wystawnego dworu w Dreźnie. Tron odzyskał po klęsce Szwedów pod Połtawą (1709), ale Rzeczpospolita coraz bardziej zależała od Rosji.",
+"wettyn|August III Sas":"Większość czasu spędzał w Dreźnie; w Rzeczypospolitej rywalizowały wtedy stronnictwa Czartoryskich i Potockich.",
+"karol|Pepin Krótki":"Wyprawił się do Italii przeciw Longobardom w obronie papieża.",
+"karol|Karol Wielki":"Jego stolicą był Akwizgran, a na dworze działała szkoła pałacowa Alkuina. Władał ziemiami dzisiejszej Francji, Niemiec, Beneluksu, Szwajcarii i północnych Włoch.",
+"ruryk|Włodzimierz I Wielki":"Wcześniej czcił bogów pogańskich; po chrzcie szerzył na Rusi chrześcijaństwo w obrządku wschodnim.",
+"ruryk|Aleksander Newski":"Uznał zwierzchnictwo Złotej Ordy, by chronić swoje ziemie; Cerkiew prawosławna uznała go za świętego.",
+"ruryk|Iwan III Wielki":"Ożenił się z bratanicą ostatniego cesarza bizantyjskiego, co pozwalało przedstawiać Moskwę jako „trzeci Rzym”.",
+"ruryk|Iwan IV Groźny":"Prowadził wojnę inflancką z Polską, Litwą i Szwecją, zakończoną po wyprawach Stefana Batorego rozejmem w Jamie Zapolskim (1582).",
+"kapet|Hugo Kapet":"Jego potomkowie w linii męskiej rządzili Francją aż do 1848 r.",
+"kapet|Ludwik IX Święty":"Słynął jako sprawiedliwy sędzia i rozjemca; ufundował kaplicę Sainte-Chapelle w Paryżu.",
+"kapet|Filip IV Piękny":"Jego konflikt z papieżem Bonifacym VIII zakończył się upokorzeniem papieża w Anagni (1303).",
+"kapet|Franciszek I":"Szukał sojuszu z sułtanem Sulejmanem Wspaniałym przeciw Habsburgom; jego dwór był ośrodkiem renesansu.",
+"kapet|Henryk III (Henryk Walezy)":"We Francji walczył w wojnach religijnych; zginął z ręki mnicha-fanatyka w 1589 r.",
+"plant|Henryk II":"Wzmocnił sądownictwo królewskie; jego żona Eleonora i synowie wielokrotnie się przeciw niemu buntowali.",
+"plant|Jan bez Ziemi":"Wielka karta swobód gwarantowała m.in., że żaden wolny człowiek nie zostanie uwięziony bez wyroku sądu, a nadzwyczajne podatki wymagają zgody rady królestwa.",
+"plant|Edward III":"Za jego panowania Anglię dotknęła epidemia czarnej śmierci, a parlament podzielił się na Izbę Lordów i Izbę Gmin.",
+"habs|Karol V":"Za jego panowania w Rzeszy rozwinęła się reformacja; po porażce z protestantami zgodził się na pokój augsburski (1555).",
+"habs|Maria Teresa":"Miała szesnaścioro dzieci; córki wydawała za władców Europy, m.in. Marię Antoninę za Ludwika XVI.",
+"habs|Józef II":"Jego reformy, m.in. podporządkowanie Kościoła państwu (józefinizm), wywołały opór w wielu krajach monarchii.",
+"habs|Franciszek Józef I":"Na początku panowania stłumił z pomocą Rosji rewolucję na Węgrzech. Zamach w Sarajewie (1914) na jego bratanka i następcę tronu, Franciszka Ferdynanda, stał się iskrą I wojny światowej.",
+"hohen|Albrecht":"Założył uniwersytet w Królewcu (1544) i wspierał druk książek, także po polsku i litewsku.",
+"hohen|Fryderyk Wilhelm, Wielki Elektor":"Zbudował silną armię i scentralizowaną administrację – podstawę przyszłej potęgi Prus.",
+"hohen|Fryderyk II Wielki":"Przetrwał wojnę siedmioletnią, korespondował z Wolterem i przeprowadzał reformy w duchu oświecenia, zachowując władzę absolutną.",
+"hohen|Wilhelm I":"Prusy pod jego rządami pokonały Danię (1864), Austrię (1866) i Francję (1870–1871).",
+"hohen|Wilhelm II":"Rozbudowywał flotę wojenną, rywalizując z Wielką Brytanią; po abdykacji zamieszkał w Holandii.",
+"roman|Piotr I Wielki":"Odbył podróż po Europie Zachodniej, by poznać jej technikę i wojsko; zniósł patriarchat, podporządkowując Cerkiew państwu.",
+"roman|Katarzyna II Wielka":"Korespondowała z filozofami oświecenia, ale umocniła poddaństwo chłopów i stłumiła powstanie Pugaczowa. Doprowadziła do wyboru Stanisława Augusta Poniatowskiego na króla Polski.",
+"roman|Aleksander I":"Na kongresie wiedeńskim (1815) uzyskał większość ziem Księstwa Warszawskiego, z których utworzono Królestwo Polskie.",
+"roman|Mikołaj I":"W 1829 r. koronował się w Warszawie na króla Polski; po powstaniu listopadowym zniósł konstytucję Królestwa i wprowadził Statut organiczny (1832).",
+"roman|Aleksander II":"Przeprowadził też reformy sądów, samorządu i wojska; w Królestwie Polskim uwłaszczył chłopów w 1864 r.",
+"roman|Mikołaj II":"W 1914 r. zarządził mobilizację, a w 1915 r. objął naczelne dowództwo armii."
+};
+const DY_PS={"karol|Karol Młot":"karol-mlot","karol|Karol Wielki":"karol-wielki","ruryk|Włodzimierz I Wielki":"wlodzimierz-wielki","kapet|Filip IV Piękny":"filip-iv","jag|Anna Jagiellonka":"anna-jagiellonka","habs|Karol V":"karol-v","ruryk|Iwan IV Groźny":"iwan-iv","waza|Gustaw II Adolf":"gustaw-adolf","roman|Piotr I Wielki":"piotr-i","hohen|Fryderyk II Wielki":"fryderyk-ii","habs|Maria Teresa":"maria-teresa","roman|Katarzyna II Wielka":"katarzyna-ii","habs|Józef II":"jozef-ii","roman|Aleksander I":"aleksander-i","roman|Mikołaj I":"mikolaj-i","hohen|Wilhelm I":"wilhelm-i","roman|Aleksander II":"aleksander-ii","habs|Franciszek Józef I":"franciszek-jozef","hohen|Wilhelm II":"wilhelm-ii","roman|Mikołaj II":"mikolaj-ii"};
+
 (function(){
 const root=document.getElementById("v-dynastie"); if(!root) return;
 const W=root.querySelector(".dyz");
@@ -3691,8 +3775,8 @@ const pic=(d,sz)=>`<span class="pic pic-${sz}" style="--c:${d.c}" aria-hidden="t
 const PERS={};
 DYD.forEach(d=>{
   const L=[]; const walk=(n,par)=>{ if(n.g){ n.c.forEach(c=>walk(c,null)); return; }
-    const p=Object.assign({},n,{d:d.id,par}); delete p.c; delete p.sp; L.push(p); n._i=L.length-1;
-    if(n.sp){ const s=Object.assign({},n.sp,{d:d.id,par:null,spouseOf:p}); L.push(s); n.sp._i=L.length-1; }
+    const p=Object.assign({},n,{d:d.id,par}); delete p.c; delete p.sp; p.m=DY_EXTRA[d.id+"|"+n.n]; p.ps=DY_PS[d.id+"|"+n.n]; n.ps=p.ps; L.push(p); n._i=L.length-1;
+    if(n.sp){ const s=Object.assign({},n.sp,{d:d.id,par:null,spouseOf:p}); s.m=DY_EXTRA[d.id+"|"+n.sp.n]; s.ps=DY_PS[d.id+"|"+n.sp.n]; n.sp.ps=s.ps; L.push(s); n.sp._i=L.length-1; }
     n.c.forEach(c=>walk(c,p)); };
   walk(d.tree,null); PERS[d.id]=L;
 });
@@ -3717,7 +3801,7 @@ function home(){
 function nodeBox(n,d){
   if(n.g) return `<div class="dy-n g"><span>⋯</span><small>${esc(n.n)}</small></div>`;
   const cls=["dy-n"]; if((n.q||n.w) && n.k!=="x") cls.push("r"); if(n.k==="x") cls.push("x"); if(n.f) cls.push("f");
-  const box=(p,i,c)=>`<button type="button" class="${c.join(" ")}" data-p="${i}"><b>${esc(p.n)}${p.pl?` <span class="pl" title="Biogram w Poczcie władców">📜</span>`:""}</b>${p.t?`<small>${esc(p.t)}</small>`:""}${p.s?`<i>∞ ${esc(p.s)}</i>`:""}${p.to?`<em>→ ${esc(BY[p.to].n)}</em>`:""}</button>`;
+  const box=(p,i,c)=>`<button type="button" class="${c.join(" ")}" data-p="${i}"><b>${esc(p.n)}${p.pl?` <span class="pl" title="Biogram w Poczcie władców">📜</span>`:""}${p.ps?` <span class="pl" title="Biogram w Ważnych postaciach">👤</span>`:""}</b>${p.t?`<small>${esc(p.t)}</small>`:""}${p.s?`<i>∞ ${esc(p.s)}</i>`:""}${p.to?`<em>→ ${esc(BY[p.to].n)}</em>`:""}</button>`;
   if(n.sp){ const sc=["dy-n"]; if(n.sp.k==="x") sc.push("x"); else if(n.sp.q) sc.push("r"); if(n.sp.f) sc.push("f");
     return `<div class="dy-cp">${box(n,n._i,cls)}<span class="dy-amp">∞</span>${box(n.sp,n.sp._i,sc)}</div>`; }
   return box(n,n._i,cls);
@@ -3726,10 +3810,10 @@ function treeHTML(n,d){ return `<li>${nodeBox(n,d)}${n.c&&n.c.length?`<ul>${n.c.
 
 function info(d,i){
   const p=PERS[d.id][i]; if(!p) return `<div class="dy-info empty">Dotknij osoby na drzewie, aby przeczytać jej opis.</div>`;
-  const par=p.par?`<p class="dy-par">${p.f?"Córka":"Syn"}: ${esc(p.par.n)}</p>`:"";
+  
   return `<div class="dy-info" style="--c:${d.c}"><button type="button" class="x" aria-label="Zamknij opis">×</button><b>${esc(p.n)}</b>${p.t?`<span class="t">${esc(p.t)}</span>`:""}
-  ${p.o?`<p>${esc(p.o)}</p>`:`<p class="dy-no">Bez osobnego opisu – postać ważna dla ciągłości drzewa.</p>`}${p.s?`<p class="dy-sp">∞ ${esc(p.s)}</p>`:""}${par}
-  <div class="dy-acts">${p.pl?`<a class="dy-btn" href="#${p.pl}">📜 Biogram w Poczcie władców</a>`:""}${p.to?`<a class="dy-btn" href="#dynastia-${p.to}">🌳 Dynastia: ${esc(BY[p.to].n)}</a>`:""}</div></div>`;
+  ${p.o?`<p>${esc(p.o)}${p.m?" "+esc(p.m):""}</p>`:`<p class="dy-no">Bez osobnego opisu – postać ważna dla ciągłości drzewa.</p>`}${p.s?`<p class="dy-sp">∞ ${esc(p.s)}</p>`:""}
+  <div class="dy-acts">${p.pl?`<a class="dy-btn" href="#${p.pl}">📜 Biogram w Poczcie władców</a>`:""}${p.ps?`<a class="dy-btn" href="#postac-${p.ps}">👤 Biogram w Ważnych postaciach</a>`:""}${p.to?`<a class="dy-btn" href="#dynastia-${p.to}">🌳 Dynastia: ${esc(BY[p.to].n)}</a>`:""}</div></div>`;
 }
 
 function dyn(id){
@@ -3738,7 +3822,7 @@ function dyn(id){
   <div class="dy-hero" style="--c:${d.c}">${pic(d,"l")}<div><span class="dy-ey">${esc(d.kraj)}</span><h1>${esc(d.n)}</h1><div class="dy-range">${esc(d.y)}</div><p>${esc(d.lead)}</p></div></div>
   <section class="dy-sec"><h2>Najważniejsze informacje: ${esc(d.n)}</h2><ul class="dy-pts">${d.pts.map(p=>`<li>${md(p)}</li>`).join("")}</ul></section>
   <section class="dy-sec"><h2>Drzewo genealogiczne: ${esc(d.n)}</h2>
-   <div class="dy-leg"><span><i class="r"></i>władca z dynastii (król, książę, elektor)</span><span><i></i>członek rodu</span><span><i class="x"></i>władca spoza rodu</span><span><i class="g"></i>pominięte pokolenia</span><span>∞ małżonek · → inna dynastia w module · 📜 biogram w Poczcie władców</span></div>
+   <div class="dy-leg"><span><i class="r"></i>władca z dynastii (król, książę, elektor)</span><span><i></i>członek rodu</span><span><i class="x"></i>władca spoza rodu</span><span><i class="g"></i>pominięte pokolenia</span><span>∞ małżonek · → inna dynastia w module · 📜 Poczet władców · 👤 Ważne postaci</span></div>
    <div class="dy-tw"><ul class="dy-tree">${treeHTML(d.tree,d)}</ul></div>
    <p class="dy-hint">Drzewo przewiniesz w bok. Pokazano tylko najważniejsze osoby – bez wielu dzieci i bocznych gałęzi.</p>
    <div class="dy-infobox">${info(d,-1)}</div></section>
