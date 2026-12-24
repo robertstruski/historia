@@ -3419,6 +3419,16 @@ body::before{ content:""; position:fixed; inset:0 0 auto; height:env(safe-area-i
 #v-wojny .legend .krok{flex:1 0 100%;box-sizing:border-box;margin-top:4px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font-weight:700;text-decoration:none;text-align:center} #v-wojny .legend .krok:hover{border-color:var(--gold)}
 .me-map .em .sea, #v-tematy .tm-rmi.sv .em .sea, .me-map .em .lake, #v-tematy .tm-rmi.sv .em .lake{fill:#1f5673} .me-map .em .land, #v-tematy .tm-rmi.sv .em .land{fill:#e9dfc8} .me-map .em .riv, #v-tematy .tm-rmi.sv .em .riv{stroke:#86aec4} .me-map .em .sea-l{fill:#d3e6ef;stroke:#1f5673;stroke-width:3px;paint-order:stroke;stroke-linejoin:round} .me-map .em .es{stroke:#fffdf6}
 </style>
+<style>
+/* POJ-KAFLE: pojecia i ustroj */
+#v-pojecia .lit{display:flex;flex-wrap:wrap;gap:6px;padding:0 28px 12px} #v-pojecia .lit:empty{display:none}
+#v-pojecia .lit button{min-width:40px;min-height:40px;padding:6px 10px;border:1px solid var(--line);border-radius:9px;background:var(--panel);font-weight:700;font-size:16px;cursor:pointer} #v-pojecia .lit button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--panel)}
+#v-pojecia .eps .po-b{border-color:transparent;background:none;color:var(--muted);padding-left:0} #v-pojecia .eps:empty{display:none}
+#v-pojecia.po-start .grid{display:block;padding:0} #v-pojecia.po-start .bar label, #v-pojecia.po-start .info{display:none} #v-pojecia .po-hub{padding-top:10px}
+#v-pojecia .c h3{font-size:23px} #v-pojecia .grid{align-items:start}
+@media (max-width:700px){#v-pojecia .lit{padding:0 14px 10px} #v-pojecia .po-hub{padding:6px 14px 18px} #v-pojecia .po-hub .hub-h{font-size:27px;margin-bottom:12px} #v-pojecia .po-hub .hub-c{flex-direction:row;padding:13px 14px} #v-pojecia .c{padding:11px 14px} #v-pojecia .c h3{font-size:21px;margin-bottom:3px} #v-pojecia .grid{gap:9px} #v-pojecia .eps{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none} #v-pojecia .eps::-webkit-scrollbar{display:none} #v-pojecia .eps button{flex:none}}
+@media (min-width:861px){ :is(#v-ustroj,#v-konstytucje,#v-instytucje) .app[data-view="list"]{grid-template-columns:minmax(0,1fr)} :is(#v-ustroj,#v-konstytucje,#v-instytucje) .app[data-view="list"] .side{display:none} :is(#v-ustroj,#v-konstytucje,#v-instytucje) .back{display:inline-block} }
+</style>
 <script>
 /* nazwy na mapach wojen: tak rozstawione, żeby na siebie nie nachodziły */
 window.WMLAB=function(svg,fig){
@@ -4851,13 +4861,14 @@ const stt=document.querySelector('[data-stat="dynastie"]'); if(stt) stt.textCont
   <div class="hero">
     <span class="eyebrow">Słowniczek</span>
     <h2>Pojęcia</h2>
-    <p>Najważniejsze terminy z historii, podzielone na epoki. Można wyszukiwać, a po włączeniu trybu nauki definicje są ukryte – kliknij pojęcie, by sprawdzić odpowiedź.</p>
+    <p>Najważniejsze terminy z historii. Wybierz epokę albo wpisz szukane słowo. W trybie nauki definicje są ukryte i odsłaniasz je kliknięciem.</p>
   </div>
   <div class="eps" id="poEps" role="group" aria-label="Epoka"></div>
   <div class="bar">
     <input type="search" id="poQ" placeholder="Szukaj pojęcia…" aria-label="Szukaj pojęcia">
     <label><input type="checkbox" id="poHide"> tryb nauki (ukryj definicje)</label>
   </div>
+  <div class="lit" id="poLit" role="group" aria-label="Litera"></div>
   <div class="info" id="poInfo"></div>
   <div class="grid" id="poGrid"></div>
 </div></div>
@@ -6456,33 +6467,50 @@ const D = window.MATURA_DATA || [];
 const esc = t => String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 const $ = s => ROOT.querySelector(s);
 const total = D.reduce((a,e)=>a+e.concepts.length,0);
-const ST = { ep:"all", q:"", hide:false, shown:new Set() };
+const ST = { ep:"", q:"", lit:"", hide:false, shown:new Set() }; /* POJ-KAFLE */
+const PO_D = {starozytnosc:"polis, demokracja, pryncypat, legion",sredniowiecze:"lenno, inwestytura, lokacja, uniwersalizm",nowozytnosc:"humanizm, kontrreformacja, merkantylizm, liberum veto",xix:"liberalizm, imperializm, germanizacja, praca organiczna","1914-1945":"totalitaryzm, sanacja, Holokaust, appeasement",po1945:"zimna wojna, dekolonizacja, odwilż, transformacja"};
+const letter = t => { const x=(t.replace(/[^\p{L}\d]/gu,"")[0]||"#").toUpperCase(); return /\d/.test(x)?"0–9":x; };
 const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ł/g,"l");
 function draw(){
-  $("#poEps").innerHTML = `<button type="button" data-e="all" aria-pressed="${ST.ep==="all"}">Wszystkie<b>${total}</b></button>` +
-    D.map(e=>`<button type="button" data-e="${e.id}" aria-pressed="${ST.ep===e.id}">${esc(e.name)}<b>${e.concepts.length}</b></button>`).join("");
-  ROOT.querySelectorAll("#poEps button").forEach(b=>b.onclick=()=>{ ST.ep=b.dataset.e; ST.shown=new Set(); draw(); try{ history.replaceState(null,"", b.dataset.e==="all"?"#pojecia":"#pojecia-"+b.dataset.e); }catch(e){} });
-  const q = norm(ST.q.trim());
+  const q = norm(ST.q.trim()), H = window.HOB, start = !ST.ep && !q;
+  ROOT.classList.toggle("po-start", start);
+  const setEp = (e,push) => { ST.ep=e; ST.lit=""; ST.q=""; $("#poQ").value=""; ST.shown=new Set(); draw(); try{ history.replaceState(null,"", !e||e==="all"?"#pojecia":"#pojecia-"+e); }catch(x){} if(push) ROOT.scrollIntoView(); };
+  $("#poEps").innerHTML = start ? "" : `<button type="button" class="po-b" data-e="">← Wszystkie epoki</button>` +
+    D.map(e=>`<button type="button" data-e="${e.id}" aria-pressed="${ST.ep===e.id}">${esc(e.name)}<b>${e.concepts.length}</b></button>`).join("") + `<button type="button" data-e="all" aria-pressed="${ST.ep==="all"}">Od A do Z<b>${total}</b></button>`;
+  ROOT.querySelectorAll("#poEps button").forEach(b=>b.onclick=()=>setEp(b.dataset.e, !b.dataset.e));
+  if (start){
+    const tile = (id,n,d,c,p,k) => `<button type="button" class="hub-c" data-e="${id}" style="--k:${k}">${H?H.pic(p,k,"m"):""}<span class="hub-x"><b>${esc(n)}</b>${d?`<em>${esc(d)}</em>`:""}<span class="hub-n">${c} ${c%10>1&&c%10<5&&(c%100<12||c%100>14)?"pojęcia":"pojęć"}</span></span></button>`;
+    $("#poInfo").textContent = ""; $("#poLit").innerHTML = "";
+    $("#poGrid").innerHTML = `<div class="hub po-hub"><h3 class="hub-h">Wybierz epokę</h3><div class="hub-t">${D.map(e=>tile(e.id,e.name,PO_D[e.id]?"np. "+PO_D[e.id]:"",e.concepts.length,(H&&H.OB.ep[e.id])||["📖","📜","💡"],(H&&H.OB.epc[e.id])||"#56606f")).join("")}${tile("all","Od A do Z","Wszystkie epoki razem, według liter.",total,["🔤","📖","🔍"],"#0f7f8c")}</div></div>`;
+    ROOT.querySelectorAll(".po-hub .hub-c").forEach(b=>b.onclick=()=>setEp(b.dataset.e,true));
+    return;
+  }
   let list = [];
-  D.forEach(e=>{ if(ST.ep!=="all" && ST.ep!==e.id) return; e.concepts.forEach(c=>list.push({...c, ep:e.name, key:e.id+"|"+c.term})); });
+  D.forEach(e=>{ if(ST.ep && ST.ep!=="all" && ST.ep!==e.id) return; e.concepts.forEach(c=>list.push({...c, ep:e.name, key:e.id+"|"+c.term})); });
   if (q) list = list.filter(c=>norm(c.term).includes(q) || (!ST.hide && norm(c.def).includes(q)));
-  list.sort((a,b)=> ST.ep==="all" ? a.term.localeCompare(b.term,"pl") : 0);
+  list.sort((a,b)=> a.term.localeCompare(b.term,"pl"));
+  const LT = q ? [] : [...new Set(list.map(c=>letter(c.term)))].sort((a,b)=>a.localeCompare(b,"pl")), each = ST.ep==="all" || !ST.ep;
+  $("#poLit").innerHTML = LT.length>1 ? (each?"":`<button type="button" data-l="" aria-pressed="${!ST.lit}">Wszystkie</button>`) + LT.map(l=>`<button type="button" data-l="${l}" aria-pressed="${ST.lit===l}">${l}</button>`).join("") : "";
+  ROOT.querySelectorAll("#poLit button").forEach(b=>b.onclick=()=>{ ST.lit=b.dataset.l; draw(); });
+  if (!q && ST.lit) list = list.filter(c=>letter(c.term)===ST.lit);
+  if (!q && each && !ST.lit){ $("#poInfo").textContent = ""; $("#poGrid").innerHTML = `<div class="empty">Wybierz literę albo wpisz pojęcie w wyszukiwarkę.</div>`; return; }
   $("#poInfo").textContent = `Pojęć: ${list.length}`;
   $("#poGrid").innerHTML = list.length ? list.map((c,i)=>{
     const open = !ST.hide || ST.shown.has(c.key);
-    const inner = `<h3>${esc(c.term)}</h3>${open?`<p>${esc(c.def)}</p>`:`<p class="hidden">Kliknij, aby zobaczyć definicję</p>`}${ST.ep==="all"?`<span class="ep">${esc(c.ep)}</span>`:""}`;
+    const inner = `<h3>${esc(c.term)}</h3>${open?`<p>${esc(c.def)}</p>`:`<p class="hidden">Kliknij, aby zobaczyć definicję</p>`}${ST.ep==="all"||!ST.ep?`<span class="ep">${esc(c.ep)}</span>`:""}`;
     return ST.hide ? `<button type="button" class="c" data-k="${esc(c.key)}">${inner}</button>` : `<div class="c">${inner}</div>`;
   }).join("") : `<div class="empty">Nie znaleziono pojęć.</div>`;
   ROOT.querySelectorAll("button.c").forEach(b=>b.onclick=()=>{ const k=b.dataset.k; ST.shown.has(k)?ST.shown.delete(k):ST.shown.add(k); draw(); });
 }
 $("#poQ").oninput = e=>{ ST.q=e.target.value; draw(); const i=$("#poQ"); };
 $("#poHide").onchange = e=>{ ST.hide=e.target.checked; ST.shown=new Set(); draw(); };
-function fromHash(){ const h=location.hash.slice(1); if(h.startsWith("pojecia-")){ const id=h.slice(8); if(D.some(e=>e.id===id)){ ST.ep=id; draw(); } } else if(h==="pojecia"){ ST.ep="all"; draw(); } }
+function fromHash(){ const h=location.hash.slice(1); if(h.startsWith("pojecia-")){ const id=h.slice(8); if(D.some(e=>e.id===id)){ ST.ep=id; ST.lit=""; draw(); } } else if(h==="pojecia"){ ST.ep=""; ST.lit=""; ST.q=""; $("#poQ").value=""; draw(); } }
 function pojeciaOwns(h){ return h==="pojecia" || h.startsWith("pojecia-"); }
 draw(); fromHash();
 addEventListener("hashchange", fromHash);
 
 window.APPS["pojecia"] = { owns: h => pojeciaOwns(h) };
+addEventListener("DOMContentLoaded", draw);
 })();
 </script>
 <script>
@@ -8033,7 +8061,7 @@ function mod(cfg){
     view.innerHTML = `<div class="hero"><button type="button" class="back">← ${esc(cfg.backLabel)}</button>${cfg.hero(r)}</div>
       <div class="blocks">${cfg.body(r)}</div>
       <div class="pager"><button type="button" class="pv" ${prev?"":"disabled"}><small>← poprzedni</small><span>${prev?esc(prev.n):"—"}</span></button><button type="button" class="nx" ${next?"":"disabled"}><small>następny →</small><span>${next?esc(next.n):"—"}</span></button></div>`;
-    view.querySelector(".back").onclick = () => { app.dataset.view = "list"; scrollTo({top:0}); };
+    view.querySelector(".back").onclick = () => { app.dataset.view = "list"; cur = -1; renderList(); overview(); try{ history.replaceState(null,"","#"+cfg.view); }catch(e){} scrollTo({top:0}); };
     if (prev) view.querySelector(".pv").onclick = () => open(i-1, true);
     if (next) view.querySelector(".nx").onclick = () => open(i+1, true);
     if (user){ app.dataset.view = "ep"; scrollTo({top:0}); try{ history.replaceState(null,"","#"+cfg.one+"-"+r.id); }catch(e){} }
@@ -8043,23 +8071,24 @@ function mod(cfg){
     if (h.startsWith(cfg.one+"-")){ const i = R.findIndex(r => cfg.one+"-"+r.id === h); if (i >= 0){ open(i,false); app.dataset.view = "ep"; return; } }
     if (h === cfg.view){ cur = -1; renderList(); overview(); app.dataset.view = "list"; }
   }
+  if (window.USTR_LEAD) window.USTR_LEAD[cfg.view] = R.map(r => [r.zak || r.yl, r.lead]);
   renderList(); overview(); fromHash();
   addEventListener("hashchange", fromHash);
   window.APPS = window.APPS || {};
   window.APPS[cfg.view] = { owns: h => h === cfg.view || (h.startsWith(cfg.one+"-") && R.some(r => cfg.one+"-"+r.id === h)) };
 }
 
+window.USTR_LEAD = {};
 const ovtl = R => `<ol class="ovtl">${R.map((r,i)=>`<li><button type="button" data-i="${i}" style="${r.c?`--ic:${r.c}`:""}"><span class="oy${r.zak?" zk":""}">${esc(r.zak||r.y0)}</span><span class="od"></span><span><b>${esc(r.n)}</b>${r.zak?(r.typ?`<small>${esc(r.typ)}</small>`:""):`<small>${esc(r.yl)}${r.typ?" · "+esc(r.typ):""}</small>`}</span></button></li>`).join("")}</ol>`;
 
 mod({ view:"ustroj", one:"etap", items:D.etapy, backLabel:"Wszystkie etapy",
-  overview: R => `<div class="ov"><span class="eyebrow">Oś czasu ustroju</span><h2>Od Mieszka I do III Rzeczypospolitej</h2><p>Dziewięć etapów ustroju Polski. Kliknij etap na wstędze, osi albo liście, aby zobaczyć, kto rządził, jakie były cechy ustroju i najważniejsze wydarzenia.</p>
-    <div class="ribbon">${R.map((r,i)=>`<button type="button" data-i="${i}" style="--ic:${r.c}"><small>${esc(r.zak||r.y0)}</small><b>${esc(SHORT[r.id]||r.n)}</b></button>`).join("")}</div>${ovtl(R)}</div>`,
+  overview: () => PICK("Wybierz etap",""),
   hero: r => `<span class="eyebrow">Etap ustroju</span><h2>${esc(r.n)}</h2><div class="range">${esc(r.yl)}</div><p class="lead">${esc(r.lead)}</p>
     <div class="sym">${ic("crown")}<span><small>Kto rządzi</small><b style="font-size:19px">${esc(r.wladza)}</b></span></div>`,
   body: r => blk("cech","cech","Cechy ustroju",pts(r.cechy)) + blk("inst","col","Najważniejsze instytucje",`<ul class="chips">${r.instytucje.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`) + blk("os","os","Przełomowe wydarzenia – oś czasu",tl(r.os)) + blk("end","end","Co zakończyło ten etap?",`<p class="endp">${esc(r.koniec)}</p>`)
 });
 mod({ view:"konstytucje", one:"konstytucja", items:D.konst, backLabel:"Wszystkie konstytucje",
-  overview: R => `<div class="ov"><span class="eyebrow">Oś czasu</span><h2>Konstytucje i akty ustrojowe 1573–1997</h2><p>Kliknij akt na osi albo na liście, aby zobaczyć okoliczności uchwalenia, najważniejsze postanowienia i znaczenie.</p>${ovtl(R)}</div>`,
+  overview: () => PICK("Wybierz akt",""),
   hero: r => `<span class="eyebrow">${esc(r.typ)}</span><h2>${esc(r.n)}</h2><div class="range">${esc(r.yl)}</div><p class="lead">${esc(r.lead)}</p>
     <div class="who"><span><b>Kto:</b> ${esc(r.kto)}</span></div>`,
   body: r => blk("why","why","Okoliczności uchwalenia",pts(r.okol)) + blk("tre","tre","Najważniejsze postanowienia",pts(r.post)) + blk("eff","eff","Znaczenie",pts(r.znacz)) + `<div class="sym zas">${ic(r.cytat?"quote":"scale")}<span><small>${r.cytat?"Cytat z konstytucji":"Kluczowa zasada"}</small><b class="${r.cytat?"q":""}">${r.cytat?"„"+esc(r.zasada)+"”":esc(r.zasada)}</b></span></div>`
@@ -9622,6 +9651,10 @@ window.APPS["symbole"] = { owns: h => { const id = ID(h); return !!id && (id==="
     {v:"#ppBio",l:"#ppEpoki",l2:"#ppRul",app:"#pp-app",t:"Wybierz epokę",p:"Potem wybierzesz postać i przeczytasz jej biografię.",t2:"Wybierz postać",
       d:b=>({e:by(window.HUB_PP,b).d,n:pl(+tx(b,".count"),"postać","postacie","postaci")})},
     {v:"#wView",l:"#wList",c:"row",w:"270px",t:"Wybierz wojnę",p:"Zobaczysz mapę, przyczyny, przebieg i skutki.",d:()=>({})},
+    {v:"#v-ustroj .view",l:"#v-ustroj .r-list",w:"270px",t:"Od Mieszka I do III Rzeczypospolitej",p:"Wybierz etap, a zobaczysz, kto rządził i jak działało państwo.",
+      d:b=>{ const x=((window.USTR_LEAD||{}).ustroj||[])[+b.dataset.i]||[]; return {s:x[0],e:x[1]}; }},
+    {v:"#v-konstytucje .view",l:"#v-konstytucje .r-list",w:"270px",t:"Konstytucje i akty ustrojowe 1573–1997",p:"Wybierz akt, a zobaczysz okoliczności uchwalenia i najważniejsze postanowienia.",
+      d:b=>{ const x=((window.USTR_LEAD||{}).konstytucje||[])[+b.dataset.i]||[]; return {s:x[0],e:x[1]}; }},
     {v:"#zView",l:"#zList",c:"row",w:"290px",t:"Wybierz zadanie",p:"Za każdym razem losuje się inny zestaw.",
       d:b=>{ const r=b.querySelector(".t-pct:not(.none)"); return {e:tx(b,"em"),n:r?r.textContent.trim():""}; }}
   ];
@@ -9638,7 +9671,7 @@ window.APPS["symbole"] = { owns: h => { const id = ID(h); return !!id && (id==="
       const pic=b.querySelector(".pic"), k=second?(b.style.getPropertyValue("--c")||"#56606f"):(pic&&pic.style.getPropertyValue("--c")||"#56606f");
       const sm=b.querySelector("small"), tag=sm&&sm.querySelector(".tag"), date=sm?(tag?sm.textContent.replace(tag.textContent,"").trim()+" · "+tag.textContent.trim():sm.textContent.trim()):"";
       const x=second?{e:tx(b,".who")}:h.d(b);
-      out+=`<button type="button" class="hub-c" data-h="${src.push(b)-1}" style="--k:${k}">${!second&&pic?pic.outerHTML:""}<span class="hub-x"><b>${esc(tx(b,"b"))}</b>${date?`<small>${esc(date)}</small>`:""}${x.e?`<em>${esc(x.e)}</em>`:""}${x.n?`<span class="hub-n">${esc(x.n)}</span>`:""}</span></button>`;
+      out+=`<button type="button" class="hub-c" data-h="${src.push(b)-1}" style="--k:${k}">${!second&&pic?pic.outerHTML:""}<span class="hub-x"><b>${esc(tx(b,"b"))}</b>${date||x.s?`<small>${esc(x.s||date)}</small>`:""}${x.e?`<em>${esc(x.e)}</em>`:""}${x.n?`<span class="hub-n">${esc(x.n)}</span>`:""}</span></button>`;
     });
     if(open) out+="</div>";
     if(!src.length) return;
