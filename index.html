@@ -9032,7 +9032,7 @@ window.GF={"fronty": "<svg viewBox=\"0 0 380 853\" role=\"img\" aria-label=\"Map
 function gfH(t,i){ return (t.gf||[]).filter(g=>g.i===i).map(g=>`<figure class="tm-gf${window.GF[g.k+"_h"]?" dwa":""}"><figcaption>${esc(g.t)}</figcaption><div class="gf-v">${window.GF[g.k]||""}</div>${window.GF[g.k+"_h"]?`<div class="gf-h">${window.GF[g.k+"_h"]}</div>`:""}</figure>`).join(""); }
 function rmH(t,i){ const L=(t.rm||[]).filter(r=>r.i===i); if(!L.length) return "";
   const isM=r=>/^[ew]:/.test(r.img||"")&&!!rmSvg(r.img,r.h), M=L.filter(isM), O=L.filter(r=>!isM(r));
-  const mh=M.map(r=>{ const st=/~(\d+)$/.exec(r.img||""); return `<figure class="tm-mx" style="--tc:${tCol(t)}"><button type="button" class="tm-mx-v" data-fs="${r.h}"${st?` data-st="${st[1]}"`:""} data-img="${r.img}" data-t="${esc(r.n)}" aria-label="Powiększ mapę: ${esc(r.n)}"><span class="tm-mx-ph">🗺️</span></button><figcaption><small>${esc(r.k)}</small><b>${esc(r.n)}</b>${r.o?`<span class="tm-mx-o">${esc(r.o)}</span>`:""}<span class="tm-mx-a"><button type="button" class="tm-mx-z">⤢ Dotknij, aby powiększyć</button><span aria-hidden="true">·</span><a href="#${r.h}">Otwórz w module →</a></span></figcaption></figure>`; }).join("");
+  const mh=M.map(r=>{ const st=/~(\d+)$/.exec(r.img||""); return `<figure class="tm-mx" style="--tc:${tCol(t)}"><div class="tm-mx-v" role="img" data-fs="${r.h}"${st?` data-st="${st[1]}"`:""} data-img="${r.img}" data-t="${esc(r.n)}" aria-label="Mapa: ${esc(r.n)}"><span class="tm-mx-ph">🗺️</span></div><figcaption><small>${esc(r.k)}</small><b>${esc(r.n)}</b>${r.o?`<span class="tm-mx-o">${esc(r.o)}</span>`:""}<span class="tm-mx-a"><a href="#${r.h}">Otwórz w module →</a></span></figcaption></figure>`; }).join("");
   const oh=O.length?`<div class="tm-rm">${O.map(r=>{ const src=/^[zsa]:/.test(r.img||"")?rmSrc(r.img):""; return `<a class="tm-rmb" href="#${r.h}">${src?`<span class="tm-rmi${/^s:/.test(r.img)?" ct":""}"><img src="${src}" alt="" loading="lazy"></span>`:pic(r.e||["🗺️","📍","⚔️"],tCol(t),"m")}<span class="tm-rmt"><small>${esc(r.k)}</small><b>${esc(r.n)}</b><span class="tm-rmo">${esc(r.o)}</span><span class="tm-rmg">Otwórz w module →</span></span></a>`; }).join("")}</div>`:"";
   return mh+oh; }
 function topic(tid){
@@ -10075,7 +10075,7 @@ addEventListener("load",()=>{ if(/^#temat-/.test(location.hash)&&!scrollY&&docum
 (()=>{
   const css = document.createElement("style"); css.textContent = `
   #v-tematy .tm-mx{margin:16px 0 6px;border:1px solid color-mix(in srgb,var(--tc,#2c5f93) 28%,var(--s-line,#dcdfe6));border-radius:14px;overflow:hidden;background:var(--tc-soft,#f6f7fa)}
-  #v-tematy .tm-mx-v{display:block;width:100%;padding:0;border:0;margin:0;background:#1f5674;cursor:zoom-in;min-height:180px;position:relative}
+  #v-tematy .tm-mx-v{display:block;width:100%;padding:0;border:0;margin:0;background:#1f5674;min-height:180px;position:relative}
   #v-tematy .tm-mx-ph{display:grid;place-items:center;height:220px;font-size:40px;opacity:.5}
   #v-tematy .tm-mx-v .tm-rmi{width:100%!important;height:auto!important;border:0!important;border-radius:0!important;display:block!important;overflow:visible}
   #v-tematy .tm-mx-v svg{display:block;width:100%!important;height:auto!important;max-height:78vh}
@@ -10084,7 +10084,7 @@ addEventListener("load",()=>{ if(/^#temat-/.test(location.hash)&&!scrollY&&docum
   #v-tematy .tm-mx-v .tm-rmi.sv .er{stroke-width:2!important}#v-tematy .tm-mx-v .tm-rmi.sv .etor{stroke-width:1.4}
   #v-tematy .tm-mx-v .tm-rmi.sv .ewz .ewz-bd{stroke-width:.9}#v-tematy .tm-mx-v .tm-rmi.sv .ewz-m{display:inline}
   #v-tematy .tm-mx-v .tm-rmi.sv .em{height:auto}
-  #v-tematy .tm-mx-v .ks{pointer-events:none}
+  #v-tematy .tm-mx-v .ks,#v-tematy .tm-mx-v svg{pointer-events:none}
   #v-tematy .tm-mx figcaption{padding:10px 14px 12px;border-left:4px solid var(--tc,#2c5f93);display:flex;flex-direction:column;gap:2px}
   #v-tematy .tm-mx figcaption small{font:500 11px var(--f-mono,monospace);letter-spacing:.1em;text-transform:uppercase;color:var(--s-muted,#6b7280)}
   #v-tematy .tm-mx figcaption b{font:700 17px/1.2 var(--f-display,Georgia,serif)}
@@ -10235,41 +10235,15 @@ addEventListener("load",()=>{ if(/^#temat-/.test(location.hash)&&!scrollY&&docum
   const scan = () => document.querySelectorAll("#v-tematy .tm-mx-v:not([data-io])").forEach(b => { b.dataset.io = 1; io.observe(b); });
   const tv = document.getElementById("v-tematy"); if(tv) new MutationObserver(scan).observe(tv, {childList:true, subtree:true}); scan();
 
-  /* --- pełny ekran: ta sama mapa w module --- */
-  let pend = null, back = null, card = null, act = null, lastY = 0, reY = 0;
-  // moduł może przerysować mapę (np. zmiana etapu wojny) – wtedy przenosimy pełny ekran na nową kartę
-  new MutationObserver(() => { if(act && card && !card.isConnected){ const a = act; reY = lastY; card = null; open(a.h, a.t); } })
-    .observe(document.body, {childList:true, subtree:true});
-  const cardFor = h => /^wojna-/.test(h) ? document.querySelector("#v-wojny .mapbox") : document.querySelector("#v-europa .me-card");
-  function close(keep){ if(!keep) act = null; if(!card) return; card.classList.remove("fsmap"); card.querySelectorAll(".fsm-top,.fsm-bot").forEach(x=>x.remove()); card = null; document.documentElement.classList.remove("fsmap-on"); }
-  function open(h, title, st, tries){
-    const c = cardFor(h);
-    if(!c || !c.offsetParent){ if((tries||0) < 20) setTimeout(()=>open(h, title, st, (tries||0)+1), 50); return; }
-    const y = reY; reY = 0; close(true); act = {h, t:title}; card = c; c.classList.add("fsmap"); document.documentElement.classList.add("fsmap-on");
-    const top = document.createElement("div"); top.className = "fsm-top";
-    top.innerHTML = `<b></b><button type="button">× Wróć do tematu</button>`; top.querySelector("b").textContent = title;
-    const bot = document.createElement("div"); bot.className = "fsm-bot";
-    bot.innerHTML = `<button type="button">Otwórz w module →</button>`;
-    c.prepend(top); c.append(bot); c.scrollTop = y; c.addEventListener("scroll", () => { lastY = c.scrollTop; }, {passive:true});
-    top.querySelector("button").onclick = () => { close(); history.back(); };
-    bot.querySelector("button").onclick = () => { close(); scrollTo({top:0}); };
-    if(st != null){ const b = c.querySelector(`.etapy [data-st="${st}"]`); if(b && b.getAttribute("aria-selected") !== "true") b.click(); }
-  }
-  document.addEventListener("click", e => {
-    const f = e.target.closest("#v-tematy .tm-mx-v, #v-tematy .tm-mx-z"); if(!f) return;
-    const v = f.classList.contains("tm-mx-v") ? f : f.closest(".tm-mx").querySelector(".tm-mx-v");
-    e.preventDefault(); e.stopPropagation();
-    back = { h: location.hash.slice(1), y: scrollY };
-    pend = { h: v.dataset.fs, t: v.dataset.t || "Mapa", st: v.dataset.st };
-    location.hash = v.dataset.fs;
-  }, true);
-  addEventListener("hashchange", () => {
-    const h = location.hash.slice(1);
-    if(pend && h === pend.h){ const p = pend; pend = null; setTimeout(()=>open(p.h, p.t, p.st), 60); return; }
-    close();
-    if(back && h === back.h){ const y = back.y; back = null; setTimeout(()=>scrollTo({top:y}), 80); setTimeout(()=>scrollTo({top:y}), 250); setTimeout(()=>scrollTo({top:y}), 600); }
-  });
-  addEventListener("keydown", e => { if(e.key === "Escape" && card){ close(); history.back(); } });
+  /* --- „Otwórz w module”: ten sam etap co w temacie, a po powrocie to samo miejsce tekstu --- */
+  let back = null;
+  function etap(st, n){ const b = document.querySelector(`#v-wojny .mapbox .etapy [data-st="${st}"]`);
+    if(!b || !b.offsetParent){ if(n < 20) setTimeout(()=>etap(st, n+1), 50); return; }
+    if(b.getAttribute("aria-selected") !== "true") b.click(); }
+  document.addEventListener("click", e => { const f = e.target.closest("#v-tematy .tm-mx-a a"); if(!f) return;
+    back = { h: location.hash.slice(1), y: scrollY }; const st = f.closest(".tm-mx").querySelector(".tm-mx-v").dataset.st;
+    if(st != null) setTimeout(()=>etap(st, 0), 60); }, true);
+  addEventListener("hashchange", () => { if(back && location.hash.slice(1) === back.h){ const y = back.y; back = null; [80,250,600].forEach(ms => setTimeout(()=>scrollTo({top:y}), ms)); } });
 })();
 /*>>MAPFS*/</script>
 </body>
